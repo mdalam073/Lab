@@ -1,0 +1,529 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MDE Lab Test Report Maker</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#111;--line:#777;--blue:#175e96;--in:#fffbe6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#11161c;--card:#1b222b;--ink:#eee;--line:#778;--blue:#7cc0f0;--in:#2a2c22}}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px Arial,sans-serif}
+nav{position:sticky;top:0;background:var(--card);padding:8px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--blue)}
+button,select{padding:6px 10px;font:inherit}button.on{background:var(--blue);color:var(--card);font-weight:700}
+main{max-width:200mm;margin:10px auto;background:var(--card);padding:8mm;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-bottom:6px}td,th{border:1px solid var(--line);padding:2px 4px;text-align:center}
+input,td select{width:100%;box-sizing:border-box;border:0;background:var(--in);color:inherit;font:inherit;text-align:center;padding:2px}
+h1{font-size:18px;color:var(--blue);margin:0}h2{font-size:13px;margin:10px 0 3px}.top{display:flex;gap:10px;align-items:center;justify-content:space-between}.top img{height:48px}.top table{width:auto;font-size:11px}
+.info td:nth-child(odd){text-align:left;font-weight:700;width:18%}.req td{font-size:11px;font-style:italic}.bad{color:#d22;font-weight:700}.sign{display:flex;justify-content:space-between;margin-top:36px;text-align:center}.sign input{text-align:center;width:260px}
+@media print{::placeholder{color:transparent}}
+@media print{@page{size:A4;margin:9mm}:root{color-scheme:light;--card:#fff;--ink:#000;--line:#555;--blue:#175e96;--in:#fff}body{background:#fff;font-size:11px}nav,.noprint,.off,.empty{display:none!important}main{margin:0;padding:0;max-width:none}section,.sign{break-inside:avoid}select{appearance:none}td,th{padding:0 3px;line-height:1.25}h2{font-size:11px;margin:4px 0 1px}table{margin-bottom:2px}td input,td select{padding:0;font-size:10.5px}.sign{margin-top:18px}.sign hr{margin:2px 0}.top img{height:36px}}
+body.fit main{width:192mm;margin:0;padding:0;max-width:none}body.fit .noprint,body.fit .off,body.fit .empty{display:none}body.fit{--card:#fff;--ink:#000;--line:#555;--blue:#175e96;--in:#fff;font-size:11px}body.fit main{background:#fff;color:#000}body.fit td,body.fit th{padding:0 3px;line-height:1.25}body.fit h2{font-size:11px;margin:4px 0 1px}body.fit table{margin-bottom:2px}body.fit td input,body.fit td select{padding:0;font-size:10.5px}body.fit .sign{margin-top:18px}body.fit .sign hr{margin:2px 0}body.fit .top img{height:36px}
+#find{max-width:200mm;margin:8px auto}#q{border:1px solid var(--blue);padding:8px;text-align:left}#hits button{display:block;width:100%;text-align:left;margin-top:3px}
+@media print{#find{display:none}}
+
+.top{border-bottom:3px solid var(--blue);padding-bottom:6px;margin-bottom:8px}.top>div{flex:1;text-align:center}
+.info td:nth-child(odd){width:17%;background:var(--head)}.info td:nth-child(even){width:33%;text-align:left}.info input{text-align:left}
+h2{background:var(--blue);color:var(--card);padding:3px 6px;margin:9px 0 0}.res{table-layout:fixed}th,.lab{background:var(--head)}.lab{font-weight:700}
+.sign{margin-top:44px;align-items:flex-end;text-align:center}.sign>div{width:240px}.sign hr{border:0;border-top:1px solid var(--line)}.sign input{width:100%}
+:root{--head:#e8f0f8}@media(prefers-color-scheme:dark){:root{--head:#26333f}}@media print{:root{--head:#e8f0f8}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+body.fit{--head:#e8f0f8}body.fit h2{margin:7px 0 0;padding:2px 6px}body.fit td,body.fit th{padding:1.5px 4px}body.fit .sign{margin-top:36px}
+#final.bad{background:#fff;padding:0 6px}
+.top table input{width:112px}
+h2,body.fit h2{background:none;color:var(--ink);padding:0;font-weight:700}
+th,.lab,.info td:nth-child(odd){background:none}.bad{color:inherit}
+.final,body.fit .final{width:auto;margin-top:10px;border:2px solid var(--ink);font-weight:700;font-size:13px}.final td,body.fit .final td{border:1px solid var(--ink);padding:4px 14px}
+.end{text-align:center;margin-top:28px;break-inside:avoid}.end b{color:var(--blue);font-size:18px}
+#sum input{width:auto;border:1px solid var(--line);text-align:left}#sum{background:var(--card);padding:6px 10px;overflow-x:auto}
+.item,body.fit .item{font-size:20px;font-weight:800;text-transform:uppercase;margin:2px 0;color:var(--ink)}
+#find{max-width:min(1100px,96vw)}.log th{background:#1f3264;color:#fff}.log td{font-size:12px}.log .ng{background:#f6c4c4;color:#900}#sum td select,#sum td input{min-width:110px}#sum td input[type=checkbox]{min-width:0;width:auto}
+#pick,#osp{background:var(--card);color:var(--ink);padding:8px;margin-top:6px}#pick input,#osp input[type=number]{width:200px;border:1px solid var(--line)}#map label{display:inline-block;margin:0 10px 6px 0}
+.warn{color:#c00;font-weight:700}
+#mail,#bak{max-width:200mm;margin:8px auto}#mail{background:var(--card);padding:10px}#mail label{display:block;margin:5px 0}#mail input,#mail textarea,#mail select{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line)}#mail button{margin:2px}#bak{color:#c60;font-weight:700}
+.cards{display:flex;flex-wrap:wrap;gap:8px}.cards div{border:1px solid var(--line);padding:8px;flex:1;min-width:90px;text-align:center}.cards b{display:block;font-size:22px}.bar i{display:block;height:8px;background:var(--blue)}
+@media(max-width:700px){button,select,input{min-height:40px}main{padding:8px}}@media print{#mail,#bak{display:none}}
+input.rq,div.rq{font-size:9px;font-style:italic;font-weight:400}td.ng{font-weight:700;text-decoration:underline}
+#lmsbar,#lmsreg{max-width:min(1100px,96vw);margin:8px auto;background:var(--card);padding:8px 10px;border-top:4px solid var(--blue)}#lmsbar>div{margin:5px 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.step{border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:11px}.step.on{background:var(--blue);color:var(--card);font-weight:700}#lmsreg label{display:inline-block;margin:4px 8px 4px 0}.scroll{overflow-x:auto}button:disabled{opacity:.45}@media print{#lmsbar,#lmsreg{display:none}}
+#lmsbar{display:none}body.lk #lmsbar{display:block}
+body.dash>:not(#nav):not(#find){display:none!important}body.dash #find>:not(#sum){display:none!important}
+#rep{max-width:200mm;margin:8px auto;padding:8px 10px;border:2px solid #c60;background:var(--card);color:var(--ink)}@media print{#rep{display:none}}
+#ds,#fw{display:none}#prod{display:none;max-width:1200px;margin:8px auto;padding:0 8px}body.pd #prod{display:block}body.pd>:not(#nav):not(#prod){display:none!important}#prod textarea{width:100%;box-sizing:border-box}
+#recv{display:none;max-width:1200px;margin:8px auto;padding:0 8px}body.rc #recv{display:block}body.rc>:not(#nav):not(#recv){display:none!important}
+#recv label{display:inline-block;width:200px;margin:4px 8px 4px 0}#recv label input,#recv textarea{display:block;width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line)}
+</style>
+<nav id="nav"></nav><datalist id="stages"><option>Production</option><option>Lot-wise</option><option>Sample Stage</option><option>Sample / General</option></datalist><div id="find"><div id="pick" hidden><b>Fill from order sheet:</b> <span id="kl">Order No</span> <input id="po" list="pol" autocomplete="off"><datalist id="pol"></datalist> <select id="pl"></select></div>
+<div id="osp" hidden><h2 id="ost"></h2><p>Open the sheet or packing list (Google Sheets or Excel), select the heading row and data, press Ctrl+C, click in the box and press Ctrl+V.</p><textarea id="paste" rows="5" style="width:100%" placeholder="Paste here"></textarea><p>Heading row number <input id="hr" type="number" min="1" style="width:60px"> <label><input type="checkbox" id="down"> Blank cells in matched columns repeat the value above (merged cells)</label></p><div id="map"></div><p>If the list has no column for these, type them once: Invoice No <input id="xinv" style="border:1px solid var(--line)"> Supplier <input id="xsup" style="border:1px solid var(--line)"></p><p><label><input type="checkbox" id="wipe"> Replace the whole saved list instead of adding to it</label></p><button id="oss">Save order sheet</button></div><input id="q" type="search" placeholder="Search saved reports: order no, article, color, buyer, report no…"><div id="hits"></div><div id="sum" hidden><p>From <input type="date" id="from"> To <input type="date" id="to"> <button id="csv">Export to Excel</button></p><div id="out"></div></div></div><main id="doc"></main>
+<script>
+const LOGO='data:image/png;base64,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';
+const g=(n,r)=>[n,r,'g'],n=(n,r)=>[n,r||'','n'],t=(n,r)=>[n,r||'','t'];
+const fibres=(s,c,x)=>[...['Acetate','Cotton','Nylon','Polyester','Acrylic','Wool'].map(f=>g(f,s)),g('Color Change',c),g('Cross Staining',x)];
+const lot=(label,req)=>({title:label,multi:1,cols:[t('Lot No'),t('Color'),t('Foam (mm)'),n('Result',req)]});
+const T={
+width:{title:'Fabric Width / Dia (ISO 22198:2006)',cols:[n('Width (cm)','152.5 to 157.5')]},
+gsm:{title:'GSM (ISO 3801 / EN 12127)',cols:[n('g/m²','95 to 105')]},
+dim:{title:'Dimensional Stability to Household Laundering (H&M TM LA: 03), 40°C, flat dry',rows:['After 1 wash','After 5 washes'],cols:[n('Length %','-3 to 3'),n('Width %','-3 to 3')]},
+app:{title:'Appearance After Wash (H&M TM LA: 05)',rows:['1 wash, inside','1 wash, outer','5 washes, inside','5 washes, outer'],cols:[g('Wrinkle level (1-5)','4'),t('Observation')]},
+rub:{title:'Color Fastness to Rubbing (ISO 105 X12)',cols:[g('Before wash dry','3-4'),g('After wash dry','3-4'),g('Before wash wet','2-3')]},
+wash:{title:'Color Fastness to Household Laundering (H&M TM CF: 03), 40°C',cols:fibres('3-4','4','4-5')},
+water:{title:'Color Fastness to Water (ISO 105 E01)',cols:fibres('3-4','4','4-5')},
+persp:{title:'Color Fastness to Perspiration (ISO 105 E04)',rows:['Acidic','Alkaline'],cols:fibres('3','3','4-5')},
+dye:{title:'Color Fastness to Dye Transfer in Storage (AATCC 163 Op-1)',cols:fibres('4','4','4-5')},
+phen:{title:'Color Fastness to Phenolic Yellowing (ISO 105 X18)',cols:[g('Color change','4')]},
+ph:{title:'pH of Aqueous Extract (ISO 3071)',cols:[n('pH','4.5 to 7.0')]},
+fphen:{title:'Color Fastness to Phenolic Yellowing (ISO 105 X18)',multi:1,cols:[t('Lot No'),t('Color'),t('Foam (mm)'),g('Color change','4')]},
+fph:{title:'pH of Aqueous Extract (ISO 3071)',multi:1,cols:[t('Lot No'),t('Color'),t('Foam (mm)'),n('pH','4.5 to 7.0')]},
+nickel:{title:'Nickel Spot Test (CR 12471)',cols:[t('Result','Negative')]},
+thick:lot('Foam Thickness Test (in-house)'),hard:lot('Foam Hardness Test, Asker-F (in-house)','80 to 95'),dens:lot('Foam Density Test, kg/m³ (in-house)','27 to 33'),
+aging:{title:'PU Foam Aging Test (GT-7017)',multi:1,cols:[t('Lot No'),t('Color'),g('Grade')]},
+yellow:{title:'PU Foam Yellowing Resistance (GT-7035)',multi:1,cols:[t('Lot No'),t('Color'),g('Grade')]}};
+for(const k of['thick','hard','dens','aging','yellow','fphen','fph'])T[k]={...T[k],cols:[...T[k].cols,t('Roll No'),t('Article No')]};
+const ord=d=>{const a=d.cols.map((c,j)=>[c,j]);return d.multi?[a[0],...a.slice(-2),...a.slice(1,-2)]:a};
+const ITEMS={'H&E':'water persp phen wash dye nickel ph','Foam Cup':'dim app rub wash water persp dye phen ph','Ring & Slider':'nickel phen','Bow':'wash water persp dye ph','Metal Hook & Eye':'nickel phen','Fabric':'width gsm rub wash water persp dye phen ph dim app','Foam':'thick hard dens yellow aging fphen fph'};
+const INFO=['Buyer Name','Supplier','Report No','Order No','Article No','Color Name','Cup Size','Composition','Lot / Invoice No','Sample Type','Log In Date','Report Date','Light Source'];
+const infoFor=item=>item==='Fabric'?INFO.map(f=>f==='Order No'?'Lot No':f==='Lot / Invoice No'?'Invoice No':f):INFO;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const keep=v=>{const old=get('reports',{});for(const no in v){const o=old[no],n=v[no];if(!o)continue;const same=o.item===n.item;if(same){n.follow=n.follow||o.follow;n.mail=n.mail||o.mail}const h=o.history||[];n.history=JSON.stringify([o.info,o.v,o.item])===JSON.stringify([n.info,n.v,n.item])?h:[{...o,history:undefined},...h].slice(0,5)}};
+const put=(k,v)=>{try{if(k==='reports'){if(window.lms)guard(v);keep(v)}localStorage.setItem(k,JSON.stringify(v));return 1}catch(e){alert('Could not save in this browser. Use Backup.')}};
+let S;
+const bkey=b=>'buy:'+(String(b||'').toLowerCase().replace(/\s+/g,'')||'*');
+const preset=b=>get(bkey(b),null)?bkey(b):get('buy:*',null)?'buy:*':'';
+const reqFor=(item,b)=>({...get('def:'+item,{}),...get(preset(b),{})});
+const fresh=item=>({doc:{...get('doc:'+item,{no:'MDETL-I-F-009',rev:'00 / 01',date:'10/01/2027'})},item,info:{'Light Source':'D65','Report Date':iso(new Date()).split('-').reverse().join('-')},off:{},v:{},rows:{},req:reqFor(item,''),sign:{by:'',chk:'Md. Alam',title:'Deputy Manager',dept:'Laboratory Dept.'}});
+const num=s=>{s=String(s).trim();const m=s.match(/^([1-5])\s*-\s*([1-5])$/);return m?(+m[1]+ +m[2])/2:s===''?NaN:Number(s)};
+function judge(type,val,req){if(!val||val==='/'||/^n\/?a$/i.test(val.trim())||!req)return'';
+if(type==='t')return val.trim().toLowerCase()===req.trim().toLowerCase();
+if(type==='g')return isNaN(num(val))||isNaN(num(req))?false:num(val)>=num(req);
+const pm=req.match(/^\s*([\d.]+)\s*±\s*([\d.]+)\s*(%?)/),r=pm?(d=>[+pm[1]-d,+pm[1]+d])(pm[3]?pm[1]*pm[2]/100:+pm[2]):req.split(/\s+to\s+|(?<=\d)\s*-\s*(?=\d)/).map(Number),x=val.split(/(?<=\d)\s*-\s*/).map(Number);
+return r.length<2?false:x.every(a=>a>=r[0]&&a<=r[1])}
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inp=(p,val,ph)=>`<input data-p="${p}" value="${e(val)}" placeholder="${ph||''}">`;
+const OBS={5:'No Wrinkle LV-5, Satisfactory, No Shape Change, No Delamination',4:'Slightly Wrinkle LV-4, Satisfactory, No Shape Change, No Delamination',3:'Moderate Wrinkle LV-3, Not Satisfactory',2:'Noticeable Wrinkle LV-2, Not Satisfactory',1:'Severe Wrinkle LV-1, Not Satisfactory'};
+const val=(k,i,j)=>S.v[`${k}.${i}.${j}`]||(k==='app'&&j===1?OBS[String(S.v[`app.${i}.0`]||'').trim()]||'':'');
+const box=res=>`<table class="final"><tr><td>Final Result${res==='Incomplete'?' (Incomplete)':''}<td>Acceptable ${res==='Acceptable'?'☒':'☐'}<td>Not Acceptable ${res==='Not Acceptable'?'☒':'☐'}</table>`;
+function status(k){const d=T[k],c=S.rows[k]||(d.multi?2:(d.rows||[1]).length);let fail=0,ok=0,open=0,out=[],has=[];
+for(let i=0;i<c;i++){let f=0,p=0,miss=0,used=0;d.cols.forEach(([name,def,type],j)=>{const v=S.v[`${k}.${i}.${j}`]||'',rq=(FCOL[k]&&j===fidx(k).res&&S.req[`${k}.${i}.r`])||(S.req[`${k}.${j}`]??def);if(v.trim())used=1;if(!rq)return;const r=judge(type,v,rq);if(r===false)f=1;if(r===true)p=1;if(!v&&name!=='Acetate')miss=1});
+const m=S.v[`${k}.${i}.m`]||'';let res=m||(f?'Not OK':p&&!miss?'OK':'');out.push(res);has.push(used);
+if(res==='Not OK')fail=1;else if(res==='OK')ok=1;else if(used)open=1}
+return{c,out,has,fail,open,used:has.some(x=>x)}}
+function load(r){if(r.item==='Fabric'&&r.info['Lot / Invoice No']&&!r.info['Lot No']){r.info['Lot No']=r.info['Lot / Invoice No'];delete r.info['Lot / Invoice No']}if(r.item==='Foam')for(const k of['phen','ph']){const nk='f'+k;for(const key of Object.keys(r.v)){const m=key.match(new RegExp('^'+k+'\\.(\\d+)\\.(0|m)$'));if(m){r.v[`${nk}.${m[1]}.${m[2]==='m'?'m':3}`]=r.v[key];delete r.v[key]}}
+if(r.req[k+'.0']!==undefined){r.req[nk+'.3']=r.req[k+'.0'];delete r.req[k+'.0']}if(r.off[k]){r.off[nk]=true;delete r.off[k]}}r.doc=r.doc||{no:'MDETL-I-F-009',rev:'00 / 01',date:'01/10/2018'};if(r.item==='Raw Metal Hook & Eye')r.item='Metal Hook & Eye';if(r.sign.title===undefined){const[n,t,d]=String(r.sign.chk||'').split(', ');Object.assign(r.sign,{chk:n||'',title:t||'',dept:d||''})}return r}
+const ID=['Order No','Lot No','Invoice No','Color Name','Article No','Cup Size'];
+function used(){const no=String(S.info['Report No']||'').trim().toLowerCase();return no&&Object.entries(get('reports',{})).find(([k])=>k.trim().toLowerCase()===no)}
+function clash(){const hit=used();if(!hit)return false;const[k,r]=hit,n=x=>String(x||'').trim().toLowerCase();
+if(r.item===S.item&&ID.every(f=>n(r.info[f])===n(S.info[f])))return false;
+const msg='Report No '+k+' is ALREADY USED for: '+[r.item,r.info['Order No']||r.info['Lot No'],r.info['Color Name'],r.info['Article No']].filter(Boolean).join(' | ')+'.';
+if(S.opened===k)return!confirm(msg+'\nYou opened that report and changed its details.\nOK = replace it. Cancel = go back.');
+alert(msg+'\nNothing was saved. Change the Report No first.');return true}
+// Foam report: sample details typed once, one results table. Data keys stay as before.
+const FCOL={thick:'Thickness (mm)',hard:'Hardness (Asker-F)',dens:'Density (kg/m³)',yellow:'Yellowing (GT-7035)',aging:'Aging (GT-7017)',fphen:'Phenolic (ISO 105 X18)',fph:'pH (ISO 3071)'};
+const FF=[['lot','Lot No'],['roll','Roll No'],['art','Article No'],['color','Color'],['mm','Foam (mm)']];
+const fidx=k=>k==='yellow'||k==='aging'?{lot:0,color:1,res:2,roll:3,art:4}:{lot:0,color:1,mm:2,res:3,roll:4,art:5};
+function foamPrep(){if(!S.foam){const list=[],v={};S.foam={};
+for(const k in FCOL){const x=fidx(k),used=new Set(),rows=new Set(Object.keys(S.v).filter(p=>p.startsWith(k+'.')&&S.v[p]).map(p=>+p.split('.')[1]));
+for(const i of[...rows].sort((a,b)=>a-b)){const g=f=>x[f]===undefined?'':(S.v[`${k}.${i}.${x[f]}`]||'').trim();const id=['lot','roll','art','color'].map(g).join('|').toLowerCase(),mm=g('mm');
+let n=list.findIndex((s,j)=>!used.has(j)&&s.id===(id==='|||'?'row'+i:id)&&(!s.mm||!mm||s.mm===mm));
+if(n<0){n=list.length;list.push({id:id==='|||'?'row'+i:id,mm:''})}used.add(n);list[n].mm=list[n].mm||mm;
+for(const[f]of FF)if(g(f))S.foam[`${n}.${f}`]=g(f);
+for(const j of[x.res,'m'])if(S.v[`${k}.${i}.${j}`])v[`${k}.${n}.${j}`]=S.v[`${k}.${i}.${j}`]}}
+S.v=v;S.n=Math.max(2,list.length)}
+for(const k in FCOL){const x=fidx(k);S.rows[k]=S.n;for(let i=0;i<S.n;i++){const has=(S.v[`${k}.${i}.${x.res}`]||'').trim();for(const[f]of FF){if(x[f]===undefined)continue;const p=`${k}.${i}.${x[f]}`;if(has&&S.foam[`${i}.${f}`])S.v[p]=S.foam[`${i}.${f}`];else delete S.v[p]}}}
+S.auto=S.auto||{};for(const[f,h]of[['art','Article No'],['color','Color Name']]){const t=[...new Set([...Array(S.n)].map((_,i)=>S.foam[`${i}.${f}`]).filter(Boolean))].join(', ');if(!S.info[h]||S.info[h]===S.auto[h]){S.info[h]=t;S.auto[h]=t}}}
+function foamHtml(){const keys=Object.keys(FCOL).filter(k=>!S.off[k]),st={};keys.forEach(k=>st[k]=status(k));const rows=[...Array(S.n).keys()];
+const filled=i=>FF.some(([f])=>S.foam[`${i}.${f}`])||keys.some(k=>st[k].has[i]);
+const em=b=>b?'':'empty',colHas=f=>rows.some(i=>S.foam[`${i}.${f}`]);
+let h=`<section><h2>Sample Details</h2><table><tr><th>No${FF.map(([f,n])=>`<th class="${em(colHas(f))}">${n}`).join('')}`;
+rows.forEach(i=>h+=`<tr class="${em(filled(i))}"><td class="lab">${i+1}`+FF.map(([f])=>`<td class="${em(colHas(f))}">${inp(`foam|${i}.${f}`,S.foam[`${i}.${f}`])}`).join(''));
+h+=`</table><button class="noprint" data-more="1">+ Add sample</button></section>`;
+const used=k=>em(st[k].used);
+h+=`<section><h2>Test Results (in-house unless a method is shown)</h2><table><tr><th>No${keys.map(k=>`<th class="${used(k)}">${FCOL[k]}`).join('')}<th>Remark`;
+rows.forEach(i=>{const out=keys.map(k=>st[k].out[i]),has=keys.filter(k=>st[k].has[i]),man=has.map(k=>S.v[`${k}.${i}.m`]).find(Boolean)||'';
+const auto=out.includes('Not OK')?'Not OK':has.length&&has.every(k=>st[k].out[i]==='OK')?'OK':'';
+h+=`<tr class="${em(filled(i))}"><td class="lab">${i+1}`+keys.map(k=>{const x=fidx(k),own=S.req[`${k}.${i}.r`];return`<td class="${used(k)} ${st[k].out[i]==='Not OK'?'ng':''}">${inp(`v|${k}.${i}.${x.res}`,S.v[`${k}.${i}.${x.res}`])}<input class="rq ${em(own)}" data-p="req|${k}.${i}.r" value="${e(own)}" placeholder="own req.">`}).join('')+`<td><select data-row="${i}"><option value="">${man?'Auto':auto}</option>${['OK','Not OK'].map(o=>`<option ${man===o?'selected':''}>${o}</option>`).join('')}</select>`});
+h+=`<tr class="req"><td class="lab">Req.${keys.map(k=>{const j=fidx(k).res,c=T[k].cols[j];return`<td class="${used(k)}">${inp(`req|${k}.${j}`,S.req[`${k}.${j}`]??c[1],'req.')}`}).join('')}<td></table></section>`;return h}
+function redraw(){setTimeout(()=>{const f=document.activeElement?.dataset?.p;render();if(f)doc.querySelector(`[data-p="${f}"]`)?.focus()})}
+function render(){if(S.item==='Foam')foamPrep();const keys=ITEMS[S.item].split(' ');let fail=0,open=0,any=0;
+nav.innerHTML=Object.keys(ITEMS).map(i=>`<button data-item="${e(i)}" class="${i===S.item?'on':''}">${e(i)}</button>`).join('')+`<span style="flex-basis:100%"></span><button data-a="new">New</button><button data-a="save">Save</button><select data-a="open"><option value="">Open saved…</option>${Object.keys(get('reports',{})).map(r=>`<option>${e(r)}</option>`).join('')}</select><button data-a="def">Save buyer requirements</button><button data-a="os">Order sheet</button><button data-a="sum">Dashboard</button><button data-a="equip">Equipment</button><button data-a="sop">SOPs</button><button data-a="backup">Backup</button><button data-a="restore">Restore</button><button data-a="pdf" class="on">Save PDF</button><button data-a="preview">Preview</button><button data-a="mail">Email PDF</button><button data-a="dup">Duplicate</button><button data-a="print">Print</button>`;
+let h=`<div class="top"><img src="${LOGO}" alt="mde"><div><h1>Maheen Dizayn Etiket (BD) Unit-2 Ltd.</h1><div class="item">${e(S.item)}</div><b>Test Report</b></div><table><tr><td>Doc No<td>${inp('doc|no',S.doc.no)}<tr><td>Rev / Issue<td>${inp('doc|rev',S.doc.rev)}<tr><td>Effective<td>${inp('doc|date',S.doc.date)}</table></div><table class="info">`;
+const F=infoFor(S.item);
+for(let i=0;i<F.length;i+=2)h+=`<tr class="${[0,1].some(a=>S.info[F[i+a]])?'':'empty'}">`+[0,1].map(a=>{const f=F[i+a];return f?`<td>${f}<td>${inp('info|'+f,S.info[f])}`:'<td><td>'}).join('');
+h+='</table><div class="noprint">Requirements: <b>'+(preset(S.info['Buyer Name'])==='buy:*'?'Other buyers preset':preset(S.info['Buyer Name'])?e(S.info['Buyer Name'])+' preset':'standard')+'</b><br><b>Tests on this report:</b> '+keys.map(k=>`<label><input type="checkbox" style="width:auto" data-t="${k}" ${S.off[k]?'':'checked'}>${e(T[k].title.split(/ \(|,/)[0])}</label> `).join('')+'</div>';
+keys.filter(k=>!S.off[k]).forEach(k=>{const d=T[k],s=status(k);any|=s.used;fail|=s.fail;open|=s.open;
+if(S.item==='Foam')return;h+=`<section class="${s.used?'':'off'}"><h2>${e(d.title)}</h2><table class="res"><colgroup><col style="width:${d.multi?6:16}%">${ord(d).map(([c])=>c[0]==='Observation'?'<col style="width:52%">':'<col>').join('')}<col style="width:11%"></colgroup><tr><th>${d.rows?'Test stage':d.multi?'No':''}${ord(d).map(([c])=>'<th>'+c[0]).join('')}<th>Remark`;
+for(let i=0;i<s.c;i++)h+=`<tr class="${s.has[i]?'':'empty'}">`+'<td class="lab">'+(d.rows?d.rows[i]:d.multi?i+1:'Result')+ord(d).map(([c,j])=>'<td>'+inp(`v|${k}.${i}.${j}`,val(k,i,j))).join('')+`<td class="${s.out[i]==='Not OK'?'bad':''}"><select data-p="v|${k}.${i}.m"><option value="">${S.v[`${k}.${i}.m`]?'Auto':s.out[i]}</option>`+['OK','Not OK'].map(o=>`<option ${S.v[`${k}.${i}.m`]===o?'selected':''}>${o}</option>`).join('')+'</select>';
+h+=`<tr class="req"><td class="lab">${d.multi?'Req.':'Requirement'}`+ord(d).map(([c,j])=>'<td>'+inp(`req|${k}.${j}`,S.req[`${k}.${j}`]??c[1],'req.')).join('')+`<td></table>${d.multi?`<button class="noprint" data-add="${k}">+ Add lot</button>`:''}</section>`});
+if(S.item==='Foam')h+=foamHtml();const res=!any?'Incomplete':fail?'Not Acceptable':open?'Incomplete':'Acceptable';
+h+=`<div id="final">${box(res)}</div><div class="sign"><div>${inp('sign|by',S.sign.by,'name')}<hr><b>Tested By</b></div><div>${inp('sign|chk',S.sign.chk,'name')}${inp('sign|title',S.sign.title,'designation')}${inp('sign|dept',S.sign.dept,'department')}<hr><b>Checked By</b></div></div><div class="end"><b>THE END</b><br>Maheen Dizayn Etiket (BD.) Unit-2 Testing Lab<br>Plot No. 261 &amp; 276, Adamjee EPZ, Bangladesh.</div>`;
+doc.innerHTML=h;pickbar();doc.querySelector('[data-p="info|Sample Type"]').setAttribute('list','stages');document.body.dataset.res=res;if(window.lms)lms()}
+doc.addEventListener('change',ev=>{const x=ev.target;if(x.dataset.t){S.off[x.dataset.t]=!x.checked}else if(x.dataset.p){const[o,k]=x.dataset.p.split('|');S[o][k]=x.value;if(o==='doc')put('doc:'+S.item,S.doc)}else return;
+if(x.dataset.p==='info|Report No'){const h=used();if(h&&S.opened!==h[0])alert('Report No '+h[0]+' is already used. Use a new number, or open the saved report if you want to correct it.')}
+if(x.dataset.p==='info|Buyer Name'){S.req=reqFor(S.item,x.value);setTimeout(()=>{const f=document.activeElement?.dataset?.p;render();if(f)doc.querySelector(`[data-p="${f}"]`)?.focus()})}else if(x.dataset.t)render();else if(S.item==='Foam')redraw();else update()});
+function update(){let fail=0,open=0,any=0;ITEMS[S.item].split(' ').filter(k=>!S.off[k]).forEach(k=>{const s=status(k);any|=s.used;fail|=s.fail;open|=s.open;
+s.out.forEach((r,i)=>{const q=doc.querySelector(`[data-p="v|${k}.${i}.m"]`);q.options[0].text=q.value?'Auto':r;q.parentNode.className=r==='Not OK'?'bad':'';const tr=q.closest('tr');tr.className=s.has[i]?'':'empty';q.closest('section').className=s.used?'':'off';if(k==='app')doc.querySelector(`[data-p="v|app.${i}.1"]`).value=val(k,i,1)})});
+const res=!any?'Incomplete':fail?'Not Acceptable':open?'Incomplete':'Acceptable';final.innerHTML=box(res);document.body.dataset.res=res;
+doc.querySelectorAll('.info tr').forEach(r=>r.className=[...r.querySelectorAll('input')].some(i=>i.value)?'':'empty')}
+doc.addEventListener('change',ev=>{const i=ev.target.dataset.row;if(i===undefined)return;Object.keys(FCOL).forEach(k=>{if(S.v[`${k}.${i}.${fidx(k).res}`])S.v[`${k}.${i}.m`]=ev.target.value});render()});
+doc.addEventListener('click',ev=>{if(ev.target.dataset.more){S.n++;return render()}const k=ev.target.dataset.add;if(k){S.rows[k]=status(k).c+1;render()}});
+nav.addEventListener('change',ev=>{const x=ev.target;if(x.dataset.a==='open'&&x.value){S=load(get('reports',{})[x.value]);S.opened=x.value;render()}});
+nav.addEventListener('click',ev=>{const{item,a}=ev.target.dataset;
+if(item&&item!==S.item){const i=S.info;S=fresh(item);S.info=i;S.req=reqFor(item,i['Buyer Name']);render()}
+if(a==='new'&&confirm('Clear the form? Unsaved entries are lost.')){S=fresh(S.item);render()}
+if(a==='save'){if(clash())return;const no=S.info['Report No'];if(!no)return alert('Enter a Report No first.');const r=get('reports',{});if(r[no]&&!confirm('Replace saved report '+no+'?'))return;r[no]=S;r[no].at=Date.now();const was=get('reports',{})[no];if(was&&was.item===S.item)r[no]={...r[no],follow:was.follow};if(put('reports',r)){render();alert('Saved '+no)}}
+if(a==='def'){const b=(S.info['Buyer Name']||'').trim(),who=b||'all other buyers';if(!confirm('Save the requirements on this '+S.item+' report as the preset for '+who+'?'))return;const d=get(bkey(b),{});ITEMS[S.item].split(' ').forEach(k=>T[k].cols.forEach((c,j)=>d[`${k}.${j}`]=S.req[`${k}.${j}`]??c[1]));if(put(bkey(b),d)){render();alert('Saved requirements for '+who)}}
+if(a==='pdf'||a==='print'||a==='mail'||a==='preview'){if(clash())return;const out=[];ITEMS[S.item].split(' ').filter(k=>!S.off[k]).forEach(k=>{const st=status(k),name=T[k].title.split(/ \(|,/)[0];if(!st.used)out.push(name);else if(T[k].rows)st.has.forEach((h,i)=>{if(!h)out.push(name+': '+T[k].rows[i])})});
+const res=document.body.dataset.res;const miss=['Report No','Buyer Name','Color Name',S.item==='Fabric'?'Lot No':'Article No'].filter(f=>!(S.info[f]||'').trim());if(!S.sign.by)miss.push('Tested by');if(!S.sign.chk)miss.push('Checked by');if(res==='Not Acceptable')miss.push('Note: final result is Not Acceptable');let msg=(miss.length?'Check before export: '+miss.join(', ')+'\n\n':'')+out.length?'These are empty and will NOT appear in the PDF:\n- '+out.join('\n- ')+'\n':'';if(res==='Incomplete')msg+='\nThe final result is Incomplete.';if(msg&&!confirm(msg+'\nContinue?'))return;
+const name=[...['Report No','Order No','Lot No','Invoice No','Buyer Name','Color Name'].filter(f=>infoFor(S.item).includes(f)).map(f=>(S.info[f]||'').trim()),S.item].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]/g,'-');if(a==='print'){const o=document.title;document.title=name;print();document.title=o}else if(a==='preview'){const w=window.open('','_blank');build().then(b=>{if(w)w.location=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));else alert('Allow pop-ups to preview.')});return}else if(a==='pdf')savePDF(name);const no=S.info['Report No'];if(no){const r=get('reports',{});if(!r[no]||r[no].item===S.item||confirm('Another '+r[no].item+' report is saved as '+no+'. Replace it?')){r[no]={...S,at:Date.now(),follow:r[no]&&r[no].item===S.item?r[no].follow:undefined};put('reports',r);render()}}else alert('No Report No, so this report is not saved for search.');if(a==='mail')emailPanel(name)}
+if(a==='backup'){const d={};for(const k in localStorage)if(k==='reports'||k.startsWith('def:')||k.startsWith('doc:')||k.startsWith('sheet:')||k.startsWith('buy:')||k.startsWith('mail:')||k.startsWith('lms:'))d[k]=get(k);const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(d)]));l.download='lab-reports-backup '+new Date().toISOString().slice(0,16).replace(/[T:]/g,'-')+'.json';l.click();put('lastBackup',Date.now());remind()}
+if(a==='restore'){const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());const rs=Object.values(d.reports||{});if(Object.keys(d).some(k=>!/^(reports$|def:|doc:|sheet:|buy:|mail:|lms:)/.test(k))||rs.some(r=>!r||!r.info||!r.v))throw 0;if(!confirm('Restore '+rs.length+' report(s)? Reports with the same Report No are replaced (the current version is kept as history).'))return;for(const k in d)put(k,k==='reports'?{...get(k,{}),...d[k]}:k==='lms:prodmark'?{...get(k,{}),...d[k]}:k==='lms:receive'||k==='lms:prod'?Object.values(Object.fromEntries([...get(k,[]),...d[k]].map(x=>[x.id,x]))):d[k]);render()}catch(e){alert('Not a valid backup file.')}};f.click()}});
+onbeforeprint=()=>{doc.style.zoom=1;document.body.classList.add('fit');const max=274*96/25.4,h=doc.offsetHeight;document.body.classList.remove('fit');doc.style.zoom=h>max?max/h:1};
+onafterprint=()=>doc.style.zoom='';
+async function savePDF(name){try{save(await build(),name+'.pdf')}catch(err){alert('Could not create the PDF. Use Print and choose "Save as PDF".')}}
+async function build(){const c=doc.cloneNode(true);c.removeAttribute('id');c.style.zoom=1;
+c.querySelectorAll('.noprint,.off,.empty').forEach(x=>x.remove());const live=[...doc.querySelectorAll('input,select')].filter(x=>!x.closest('.noprint,.off,.empty'));
+c.querySelectorAll('input,select').forEach((x,i)=>{const o=live[i],d=document.createElement('div');d.className=o.className;d.textContent=o.tagName==='SELECT'?o.options[o.selectedIndex].text:o.value||'\u00a0';x.replaceWith(d)});
+const t=c.querySelector('.info'),f=[...t.querySelectorAll('td')],pairs=[];for(let i=0;i<f.length;i+=2)if(f[i+1]&&f[i+1].textContent.trim())pairs.push([f[i],f[i+1]]);t.textContent='';
+for(let i=0;i<pairs.length;i+=2){const tr=t.insertRow();tr.append(...pairs[i],...(pairs[i+1]||[document.createElement('td'),document.createElement('td')]))}
+document.body.classList.add('fit');document.body.append(c);
+const H=c.offsetHeight+4,W=c.offsetWidth;
+try{const x=new XMLSerializer(),css=document.querySelector('style').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*3}" height="${H*3}" viewBox="0 0 ${W} ${H}"><foreignObject width="${W}" height="${H}"><html xmlns="http://www.w3.org/1999/xhtml"><style>${css}#final.bad{background:#fff;padding:0 6px}
+.warn{color:#c00;font-weight:700}
+</style><body class="fit" style="margin:0;background:#fff">${x.serializeToString(c)}</body></html></foreignObject></svg>`;
+const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();await new Promise(r=>setTimeout(r,200));
+const cv=document.createElement('canvas');cv.width=W*3;cv.height=H*3;const q=cv.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,cv.width,cv.height);q.drawImage(im,0,0);
+return makePDF(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),cv.width,cv.height)}
+finally{c.remove();document.body.classList.remove('fit')}}
+function makePDF(jpg,pw,ph){const mm=72/25.4;let w=192,h=w*ph/pw;if(h>277){w*=277/h;h=277}
+const draw=`q ${w*mm} 0 0 ${h*mm} ${(210-w)/2*mm} ${(297-9-h)*mm} cm /I Do Q`;
+const objs=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>',
+`<</Type/XObject/Subtype/Image/Width ${pw}/Height ${ph}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>
+stream
+${jpg}
+endstream`,`<</Length ${draw.length}>>
+stream
+${draw}
+endstream`];
+let out='%PDF-1.4\n';const at=objs.map((o,i)=>{const p=out.length;out+=`${i+1} 0 obj
+${o}
+endobj
+`;return p});
+const xr=out.length;out+=`xref
+0 6
+0000000000 65535 f 
+${at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer
+<</Size 6/Root 1 0 R>>
+startxref
+${xr}
+%%EOF`;
+return Uint8Array.from(out,ch=>ch.charCodeAt(0))}
+function save(bytes,name,type){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([bytes],{type:type||'application/pdf'}));l.download=name;l.click()}
+function search(){const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+const list=Object.entries(get('reports',{})).filter(([no,r])=>{const lots=Object.entries(r.v).filter(([k])=>{const[a,,j]=k.split('.');return T[a]&&T[a].multi&&T[a].cols[j]&&T[a].cols[j][2]==='t'}).map(x=>x[1]);
+const text=[no,r.item,...Object.values(r.info),r.sign.by,...lots].join(' ').toLowerCase();return words.every(w=>text.includes(w))&&pass(r)}).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+hits.innerHTML=list.slice(0,30).map(([no,r])=>`<button data-no="${e(no)}">${e([no,r.item,r.info['Buyer Name'],r.info['Order No']||r.info['Lot No'],r.info['Article No'],r.info['Color Name'],r.info['Report Date']].filter(Boolean).join(' | '))}</button>`).join('')||'<p>No saved report matches.</p>';
+if(list.length>30)hits.innerHTML+=`<p>${list.length-30} more. Type more to narrow the search.</p>`}
+q.addEventListener('input',search);q.addEventListener('focus',search);
+hits.addEventListener('click',ev=>{const no=ev.target.dataset.no;if(no&&confirm('Open '+no+'? Unsaved entries on screen are lost.')){S=load(get('reports',{})[no]);S.opened=no;render();hits.innerHTML='';q.value=''}});
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function dayOf(r){const m=String(r.info['Report Date']||'').trim().match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return r.at?iso(new Date(r.at)):''}
+let table=[];
+const HEAD=['Week','Category','Stage / Sub-Category','Total Tested (pcs)','Passed (pcs)','Failed (pcs)','Pass Rate (%)','Sent to 3rd Party (pcs)','Failure Reason / Notes','Status'];
+const STATUS=['Pending','Passed by (3rd Party)','Failed by (3rd Party)','Passed on retest','Rejected'];
+function stage(r){const x=String(r.info['Sample Type']||'').trim();return /^prod/i.test(x)?'Production':/lot/i.test(x)?'Lot-wise':/general/i.test(x)||(r.item==='Foam'&&/sample/i.test(x))?'Sample / General':/sample/i.test(x)?'Sample Stage':x||'-'}
+function week(d){const a=new Date(d+'T00:00');a.setDate(a.getDate()-(a.getDay()+1)%7);const b=new Date(a);b.setDate(b.getDate()+6);const f=x=>iso(x).split('-').reverse().join('-');return[iso(a),f(a)+' to '+f(b)]}
+function summary(){const now=S,groups={},tests={},list=[],fails=[];let undated=0;
+Object.entries(get('reports',{})).forEach(([no,r])=>{const d=dayOf(r);if(!d){undated++;return}if((from.value&&d<from.value)||(to.value&&d>to.value))return;
+S=load(r);const rows=new Set(),bad=new Set(),open=new Set(),why=new Set();let done=0;
+ITEMS[r.item].split(' ').forEach(k=>{if(r.off[k])return;const st=status(k),name=T[k].title.split(/ \(|,/)[0];if(st.used){done++;tests[name]=(tests[name]||0)+1}
+st.out.forEach((o,i)=>{const row=r.item==='Foam'?i:0;if(st.has[i])rows.add(row);if(o==='Not OK'){rows.add(row);bad.add(row);why.add(name)}else if(st.has[i]&&o!=='OK')open.add(row)})});
+const pcs=rows.size,failed=bad.size,pending=[...open].filter(i=>!bad.has(i)).length,passed=pcs-failed-pending,f=r.follow||{};
+const[wk,label]=week(d),key=[wk,r.item,stage(r)].join('|');
+const g=groups[key]=groups[key]||{label,cat:r.item,stage:stage(r),n:0,p:0,f:0,o:0,t:0,notes:new Set(),stat:new Set()};
+g.n+=pcs;g.p+=passed;g.f+=failed;g.o+=pending;
+if(failed){const reason=[...why].join(', ');if(f.third)g.t+=failed;g.notes.add(f.note?reason+' ('+f.note+')':reason);g.stat.add(f.status||'Pending');fails.push({no,item:r.item,reason,f})}
+if(!dfilter(r))return;list.push([d,no,r.item,r.info['Buyer Name'],r.info['Order No'],r.info['Article No'],r.info['Color Name'],done,failed?'Not Acceptable':pending||!pcs?'Incomplete':'Acceptable',r.sid,stageOf(r),r.wf?.tech,r.wf?.checker,r.wf?.approver])});
+S=now;
+const log=Object.keys(groups).sort().map(k=>{const g=groups[k],n=g.p+g.f;return[g.label,g.cat,g.stage,g.n,g.p,g.f,n?(g.p/n*100).toFixed(1)+'%':'-',g.t,[...g.notes].join('; '),[...g.stat].join(', ')||(g.o?'Incomplete':'Completed')]});
+const b=[['Test name','Times done'],...Object.entries(tests).sort((x,y)=>y[1]-x[1])];
+const tbl=(t,cls)=>`<table class="${cls||''}">`+t.map((r,i)=>'<tr>'+r.map((v,j)=>i?`<td class="${cls&&j===5&&v>0?'ng':''}">${e(v)}`:'<th>'+e(v)).join('')).join('')+'</table>';
+out.innerHTML=dash(list)+extra(list)+tbl([HEAD,...log],'log')+'<h2>Failed samples: record what was done</h2>'+(fails.length?'<table><tr><th>Report No<th>Item<th>Failed test<th>3rd party?<th>Status<th>Notes'+fails.map(x=>`<tr><td>${e(x.no)}<td>${e(x.item)}<td>${e(x.reason)}<td><input type="checkbox" data-no="${e(x.no)}" data-f="third" ${x.f.third?'checked':''}><td><select data-no="${e(x.no)}" data-f="status">${STATUS.map(o=>`<option ${x.f.status===o?'selected':''}>${o}</option>`).join('')}</select><td><input data-no="${e(x.no)}" data-f="note" value="${e(x.f.note)}">`).join('')+'</table>':'<p>No failed samples in these dates.</p>')+tbl(b)+(undated?`<p>${undated} saved report(s) have no date and are not counted.</p>`:'');
+table=[HEAD,...log,[],...b,[],['Date','Report No','Category','Buyer','Order / Lot No','Article No','Color','Tests','Result','Sample ID','Stage','Technician','Checker','Approver'],...list.sort()]}
+out.addEventListener('change',ev=>{const{no,f}=ev.target.dataset;if(!f)return;const r=get('reports',{}),x=r[no];x.follow={status:'Pending',...x.follow,[f]:f==='third'?ev.target.checked:ev.target.value};put('reports',r);setTimeout(summary,150)});
+from.addEventListener('change',summary);to.addEventListener('change',summary);
+nav.addEventListener('click',ev=>{if(ev.target.dataset.a!=='sum')return;sum.hidden=!sum.hidden;if(!sum.hidden){const t=new Date();from.value=from.value||iso(new Date(t.getFullYear(),t.getMonth(),1));to.value=to.value||iso(t);summary()}});
+csv.addEventListener('click',()=>{summary();const cell=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};
+const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+table.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));l.download=`Lab summary ${from.value} to ${to.value}.csv`;l.click()});
+const FIELDS=[['Order No',/order|p\.?o\.?\b/i],['Color Name',/colou?r/i],['Buyer Name',/buyer|customer/i],['Article No',/art/i],['Supplier',/supplier/i],['Cup Size',/size/i],['Composition',/compos/i],['Lot / Invoice No',/lot|invoice/i]];
+let grid=[],shown='';
+const keyf=()=>S.item==='Fabric'?'Lot No':'Order No';
+const flds=()=>S.item==='Fabric'?[['Lot No',/lot/i],['Invoice No',/inv/i],...FIELDS.filter(([f])=>f!=='Order No'&&f!=='Lot / Invoice No')]:FIELDS;
+function parse(t){const R=[[]];let c='',q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else if(h==='"'&&c==='')q=true;else if(h==='\t'){R.at(-1).push(c);c=''}else if(h==='\n'){R.at(-1).push(c);c='';R.push([])}else if(h!=='\r')c+=h}R.at(-1).push(c);return R.filter(r=>r.some(x=>x.trim()))}
+function mapping(){const head=grid[hr.value-1]||[],used=new Set();map.innerHTML=flds().map(([f,re])=>{const j=head.findIndex((h,i)=>!used.has(i)&&re.test(h));if(j>=0)used.add(j);return`<label>${f} <select data-f="${f}"><option value="">(none)</option>${head.map((h,i)=>`<option value="${i}" ${i===j?'selected':''}>${e(h||'Column '+(i+1))}</option>`).join('')}</select></label>`}).join('')}
+paste.addEventListener('input',()=>{if(/^\s*https?:\/\/\S+\s*$/.test(paste.value)){grid=[];hr.value='';map.innerHTML='<p class="warn">That is the sheet link. Open the sheet, press Ctrl+A, then Ctrl+C, and paste the cells here.</p>';return}grid=parse(paste.value);const score=r=>flds().filter(([,re])=>r.some(x=>re.test(x))).length;let best=0;grid.slice(0,15).forEach((r,i)=>{if(score(r)>score(grid[best]))best=i});hr.value=best+1;mapping()});
+hr.addEventListener('change',mapping);
+oss.addEventListener('click',()=>{const cols=[...map.querySelectorAll('select')].filter(x=>x.value!=='').map(x=>[x.dataset.f,+x.value]);
+if(![keyf(),'Color Name'].every(f=>cols.some(c=>c[0]===f)))return alert('Choose the columns for '+keyf()+' and Color Name.');
+const last={},rows=[];grid.slice(+hr.value).forEach(r=>{const o={};cols.forEach(([f,j])=>{let v=(r[j]||'').trim();if(!v&&down.checked)v=last[f]||'';last[f]=v;if(v)o[f]=v});
+if(o[keyf()]){if(!o['Invoice No']&&xinv.value.trim()&&S.item==='Fabric')o['Invoice No']=xinv.value.trim();if(!o['Supplier']&&xsup.value.trim())o['Supplier']=xsup.value.trim()}if(o[keyf()])rows.push(o)});
+if(!rows.length)return alert('No rows found. Check the heading row number.');
+const id=r=>['Order No','Lot No','Lot / Invoice No','Invoice No','Color Name','Article No','Cup Size'].map(f=>String(r[f]||'').toLowerCase().replace(/\s+/g,'')).join('|');
+const old=(!wipe.checked&&get('sheet:'+S.item))||{fields:[],rows:[]},all=new Map(old.rows.map(r=>[id(r),r]));let added=0,changed=0,same=0;
+rows.forEach(r=>{const k=id(r),was=all.get(k),now={...was,...r};if(!was)added++;else if(JSON.stringify(was)!==JSON.stringify(now))changed++;else same++;all.set(k,now)});
+const fields=[...new Set([...old.fields,...cols.map(c=>c[0]),...rows.flatMap(r=>Object.keys(r))])];
+if(put('sheet:'+S.item,{fields,rows:[...all.values()]})){alert(S.item+': '+added+' new, '+changed+' updated, '+same+' repeated. '+all.size+' rows saved in total.');osp.hidden=true;paste.value=xinv.value=xsup.value='';wipe.checked=false;map.innerHTML='';shown='';pickbar()}});
+function pickbar(){if(shown===S.item)return;shown=S.item;osp.hidden=true;kl.textContent=keyf();const d=get('sheet:'+S.item);pick.hidden=!d;po.value='';pl.innerHTML='';if(d)pol.innerHTML=[...new Set(d.rows.map(r=>r[keyf()]).filter(Boolean))].map(o=>`<option value="${e(o)}">`).join('')}
+let found=[];
+po.addEventListener('input',()=>{const d=get('sheet:'+S.item),v=po.value.trim().toLowerCase();const seen=new Set();found=d.rows.filter(r=>String(r[keyf()]||'').toLowerCase()===v).filter(r=>{const k=JSON.stringify(r);return!seen.has(k)&&seen.add(k)});
+pl.innerHTML=found.length?'<option value="">Choose color…</option>'+found.map((r,i)=>`<option value="${i}">${e(['Color Name','Article No','Cup Size','Buyer Name','Invoice No','Lot / Invoice No'].map(f=>r[f]).filter(Boolean).join(' | '))}</option>`).join(''):''});
+pl.addEventListener('change',()=>{const r=found[pl.value];if(!r)return;get('sheet:'+S.item).fields.forEach(f=>S.info[f]=r[f]||'');S.req=reqFor(S.item,S.info['Buyer Name']);render()});
+nav.addEventListener('click',ev=>{if(ev.target.dataset.a!=='os')return;osp.hidden=!osp.hidden;ost.textContent='Order sheet for '+S.item});
+S=fresh('Fabric');render();
+</script>
+<script>
+const today=()=>iso(new Date()),DMY=d=>d.split('-').reverse().join('-');
+const mb=document.createElement('div');mb.id='mail';mb.hidden=true;document.getElementById("find").after(mb);
+const note=document.createElement('div');note.id='bak';document.getElementById("find").before(note);
+function remind(){const t=get('lastBackup',0);note.textContent=Object.keys(get('reports',{})).length&&Date.now()-t>864e5?'Backup reminder: '+(t?'last backup '+new Date(t).toLocaleString():'no backup made yet')+'. Press Backup.':''}
+remind();
+const KIND=i=>i==='Foam Cup'?'foamcup':i==='H&E'?'he':i==='Ring & Slider'?'rs':i==='Fabric'?'fabric':'general';
+const DEF={s:'{report} test report- {file}',b:'Dear Concern,\n\nPlease find attached the {report} test report.\n\nBest regards,\nMD. Alam\nLaboratory'};
+let M={};
+const phrase=()=>{const x=stage(S);return(S.item==='Ring & Slider'?'R&S':S.item)+' '+(x==='-'||x==='Production'?'Production sample':x)};
+const reps=()=>get('reports',{});
+function emailPanel(name){const no=S.info['Report No'];if(!no)return alert('Enter a Report No first.');
+M={name,no,pdf:null};const t={...DEF,...get('mail:tpl',{})[KIND(S.item)]},fill=x=>x.split('{report}').join(phrase()).split('{file}').join(name+'.pdf');
+const r=reps()[no]||{},m=r.mail||{};
+mb.hidden=false;mb.innerHTML=`<h2>Email: ${e(name)}.pdf</h2>${['To','CC','BCC'].map(f=>`<label>${f}<input id="m${f}" placeholder="name@company.com, …"></label>`).join('')}
+<div id="book"></div><p><input id="nc" placeholder="Email address to save"><button data-m="addc">Save contact</button></p>
+<label>Subject<input id="ms" value="${e(fill(t.s))}"></label><label>Message<textarea id="bd" rows="8">${e(fill(t.b))}</textarea></label>
+<p><button data-m="tpl">Save as template for this category</button></p>
+<p id="act"><button disabled data-m="eml">Outlook draft with PDF (desktop)</button><button disabled data-m="share">Share PDF (Android)</button><button disabled data-m="web">Outlook Web</button><button disabled data-m="mailto">Mail app</button></p>
+<p>Outlook Web and Mail app download the PDF, and you attach it yourself. Opening them does not send anything.</p>
+<label>Status<select id="st">${['Not sent','Ready to send','Sent','Resubmission required'].map(x=>`<option ${m.status===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Submission date<input type="date" id="sd" value="${m.date||today()}"></label><label>Remarks<input id="rm" value="${e(m.remarks)}"></label><button data-m="track">Save status</button> <button data-m="close">Close</button>
+<div>${(m.log||[]).map(l=>`<p>${e([DMY(l.date),l.status,l.to,l.subject,l.remarks].filter(Boolean).join(' | '))}</p>`).join('')}</div>
+<div>${(r.history||[]).map((h,i)=>`<button data-m="old" data-i="${i}">Open earlier version ${i+1} (${new Date(h.at||0).toLocaleString()})</button>`).join('')}</div>`;
+mTo.value=m.to||'';book();mb.scrollIntoView();
+build().then(p=>{M.pdf=p;mb.querySelectorAll('#act button').forEach(b=>b.disabled=false)}).catch(()=>alert('Could not create the PDF. Use Print and choose "Save as PDF".'))}
+function book(){document.getElementById('book').innerHTML=get('mail:contacts',[]).map((c,i)=>`<div>${e(c)} ${['To','CC','BCC','Edit','Delete'].map(a=>`<button data-m="c" data-a2="${a}" data-i="${i}">${a}</button>`).join('')}</div>`).join('')}
+const bare=x=>(x.match(/<([^<>]*)>/)||[0,x])[1].trim();
+const addr=id=>(document.getElementById(id).value.match(/[^,;]*<[^<>]*>|[^,;]+/g)||[]).map(x=>bare(x.trim())).filter(Boolean);
+const good=x=>/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(x);
+function track(status){const r=reps(),x=r[M.no];if(!x)return alert('Save the report first.');const entry={status,date:sd.value,to:addr('mTo').join(', '),subject:ms.value,remarks:rm.value};x.mail={...entry,log:[...(x.mail?.log||[]),entry]};put('reports',r);st.value=status}
+mb.addEventListener('click',async ev=>{const a=ev.target.dataset.m,i=+ev.target.dataset.i;if(!a)return;
+if(a==='close')return void(mb.hidden=true);
+if(a==='track'){track(st.value);return alert('Status saved: '+st.value)}
+if(a==='old'){if(!confirm('Open this earlier version? Unsaved entries are lost.'))return;S=load(JSON.parse(JSON.stringify(reps()[M.no].history[i])));S.opened=M.no;mb.hidden=true;return render()}
+if(a==='tpl'){const t=get('mail:tpl',{}),un=x=>x.split(M.name+'.pdf').join('{file}').split(phrase()).join('{report}');t[KIND(S.item)]={s:un(ms.value),b:un(bd.value)};if(put('mail:tpl',t))alert('Template saved.');return}
+const list=get('mail:contacts',[]);
+if(a==='addc'){const v=nc.value.trim();if(!good(bare(v)))return alert('Enter a valid email address.');if(!list.includes(v))list.push(v);put('mail:contacts',list);nc.value='';return book()}
+if(a==='c'){const c=list[i],w=ev.target.dataset.a2;if(w==='Edit'){nc.value=c;list.splice(i,1)}else if(w==='Delete'){if(!confirm('Delete '+c+'?'))return;list.splice(i,1)}else{const f=document.getElementById('m'+w);f.value=[...new Set([...addr('m'+w),c])].join(', ');return}put('mail:contacts',list);return book()}
+const to=addr('mTo'),cc=addr('mCC'),bcc=addr('mBCC'),bad=[...to,...cc,...bcc].filter(x=>!good(x));
+if(bad.length)return alert('Check these addresses: '+bad.join(', '));
+if(a!=='share'&&!to.length&&!confirm('No recipient in To. Continue?'))return;
+const file=M.name+'.pdf';
+if(a==='eml')draft(M.pdf,M.name,{to,cc,bcc,subject:ms.value,body:bd.value});
+else if(a==='share'){const f=new File([M.pdf],file,{type:'application/pdf'});if(!navigator.canShare?.({files:[f]}))return alert('This browser cannot share the file. Use another button.');
+try{await navigator.share({files:[f],title:ms.value,text:bd.value})}catch(x){return}alert('Recipients and subject may need to be typed in Outlook.')}
+else{save(M.pdf,file);const q=o=>Object.entries(o).filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&'),p={cc:cc.join(','),bcc:bcc.join(','),subject:ms.value,body:bd.value};
+if(a==='web')window.open('https://outlook.office.com/mail/deeplink/compose?'+q({to:to.join(','),...p}),'_blank');else{let u='mailto:'+to.join(',')+'?'+q(p);if(u.length>1800){try{await navigator.clipboard.writeText(bd.value);alert('The message is too long for a mail link, so it is copied. Press Ctrl+V in the new email, then attach the downloaded PDF.')}catch(x){alert('The message is too long for a mail link. Copy it from the Message box into the email.')}u='mailto:'+to.join(',')+'?'+q({...p,body:''})}location.href=u}}
+track('Ready to send')});
+function mailHtml(body){let sig=-1;return'<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000">'+body.split(/\r?\n/).map(l=>{if(sig<0&&/regards/i.test(l))sig=0;else if(sig>=0&&l.trim())sig++;
+let t=e(l).replace(/(www\.[A-Za-z0-9.-]+[A-Za-z])/g,'<a href="http://$1" style="color:#1f4e79">$1</a>'),c='';
+if(/do you really need to print/i.test(l)){t='<span style="font-family:Segoe UI Emoji">&#127794;</span> '+e(l.slice(l.search(/do you/i)));c="font-family:Cambria,serif;font-size:9.5pt;color:#2e6b1f"}
+else if(sig>=0){c='font-weight:bold';if(sig===1)c+=';color:#1f2a7a';else if(/maheen dizayn/i.test(l)&&!/www\./i.test(l))c+=';color:#2e74b5';else if(/^address|www\./i.test(l.trim()))c+=';font-size:10pt'}
+return'<div style="margin:0;'+c+'">'+(t||'&nbsp;')+'</div>'}).join('')+'</body></html>'}
+function draft(pdf,name,m){const b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)},utf=t=>b64(new TextEncoder().encode(t)),wrap=t=>t.replace(/.{76}/g,'$&\r\n'),word=t=>(t.match(/[\s\S]{1,14}/gu)||['']).map(x=>'=?utf-8?B?'+utf(x)+'?=').join('\r\n '),file=word(name+'.pdf');
+const h=['X-Unsent: 1','To: '+m.to.join(', ')];if(m.cc.length)h.push('Cc: '+m.cc.join(', '));if(m.bcc.length)h.push('Bcc: '+m.bcc.join(', '));
+save([...h,'Subject: '+word(m.subject),'MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="mde-part"','','--mde-part','Content-Type: text/html; charset=utf-8','Content-Transfer-Encoding: base64','',wrap(utf(mailHtml(m.body))),'--mde-part','Content-Type: application/pdf; name="'+file+'"','Content-Disposition: attachment; filename="'+file+'"','Content-Transfer-Encoding: base64','',wrap(b64(pdf)),'--mde-part--',''].join('\r\n'),name+'.eml','message/rfc822');alert('Draft saved to Downloads as an .eml file.\nRight-click it, choose Open with > Outlook (classic), check it and press Send.')}
+// filters for search
+q.insertAdjacentHTML('afterend','<div>'+[['fc','All categories',Object.keys(ITEMS)],['fr','All results',['Acceptable','Not Acceptable','Incomplete']],['fm','All email status',['Not sent','Ready to send','Sent','Resubmission required']]].map(([id,a,o])=>`<select id="${id}"><option value="">${a}</option>${o.map(x=>`<option>${e(x)}</option>`).join('')}</select>`).join('')+'</div>');
+function resultOf(r){const now=S;S=load(JSON.parse(JSON.stringify(r)));let f=0,o=0,u=0;ITEMS[S.item].split(' ').forEach(k=>{if(S.off[k])return;const s=status(k);f|=s.fail;o|=s.open;u|=s.used});S=now;return!u?'Incomplete':f?'Not Acceptable':o?'Incomplete':'Acceptable'}
+const pass=r=>(!fc.value||r.item===fc.value)&&(!fr.value||resultOf(r)===fr.value)&&(!fm.value||(r.mail?.status||'Not sent')===fm.value)&&(!fw.value||stageOf(r)===fw.value);
+[fc,fr,fm].forEach(x=>x.addEventListener('change',search));
+// dashboard
+function dash(list){const all=reps(),n=f=>list.filter(f).length,by={};list.forEach(x=>by[x[2]]=(by[x[2]]||0)+1);const max=Math.max(1,...Object.values(by));
+return'<div class="cards">'+[['Total',list.length],['Passed',n(x=>x[8]==='Acceptable')],['Failed',n(x=>x[8]==='Not Acceptable')],['Pending / incomplete',n(x=>x[8]==='Incomplete')],['Awaiting retest',n(x=>all[x[1]].mail?.status==='Resubmission required'||(x[8]==='Not Acceptable'&&(all[x[1]].follow?.status||'Pending')==='Pending'))],['Awaiting email',n(x=>all[x[1]].mail?.status!=='Sent')]].map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('')+'</div>'+Object.entries(by).map(([k,v])=>`<div class="bar">${e(k)}: ${v}<i style="width:${v/max*100}%"></i></div>`).join('')}
+sum.insertAdjacentHTML('afterbegin','<p>'+['Today','This week','This month'].map(x=>`<button data-r="${x}">${x}</button>`).join('')+'</p>');
+sum.addEventListener('click',ev=>{const k=ev.target.dataset.r;if(!k)return;const d=new Date();if(k==='This week')d.setDate(d.getDate()-(d.getDay()+1)%7);if(k==='This month')d.setDate(1);from.value=iso(d);to.value=today();summary()});
+nav.addEventListener('click',ev=>{if(ev.target.dataset.a!=='dup')return;const n=prompt('New Report No for the copy:');if(!n)return;if(Object.keys(reps()).some(k=>k.toLowerCase()===n.trim().toLowerCase()))return alert('That Report No is already used.');S=JSON.parse(JSON.stringify(S));S.info['Report No']=n.trim();S.info['Report Date']=DMY(today());delete S.mail;delete S.history;delete S.follow;delete S.opened;render()});
+</script>
+<script>
+// LMS layer. get/put are the only storage calls: replace them with API calls when a backend exists.
+const STAGES=['Draft','Testing','Submitted for Checking','Checked','Approved','Report Issued'],LOCK=r=>/Approved|Issued/.test(r?.wf?.stage||'');
+const ROLES=['Laboratory Manager','Technician','Checker','Management / Viewer','Administrator'];
+const user=()=>({name:'Md. Alam',...get('lms:user',{}),role:ROLES[0]});
+const stageOf=r=>r.wf?.stage||'Draft',canEdit=()=>/Manager|Technician/.test(user().role),boss=()=>/Manager|Admin/.test(user().role);
+const stable=r=>JSON.stringify([r.item,r.info,r.v,r.req,r.doc,r.off],(k,x)=>x===''||x===false?undefined:x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort()):x);
+const stamp=a=>({at:Date.now(),user:user().name,role:user().role,action:a});
+function guard(v){const old=get('reports',{});let blocked=[];let max=Math.max(0,...[...Object.values(old),...Object.values(v)].map(r=>+(r.sid||'').split('-')[2]||0));
+for(const no in old)if(LOCK(old[no])&&!v[no])v[no]=old[no];
+for(const no in v){const o=old[no],n=v[no],changed=!o||stable(o)!==stable(n);
+if(o&&LOCK(o)&&!((n.wf?.rev||0)>(o.wf.rev||0))&&(changed||!LOCK(n))){if(changed)blocked.push(no);v[no]=o;continue}
+if(o&&o.item===n.item)for(const k of['wf','audit','revs','sid'])n[k]=n[k]||o[k];
+n.sid=n.sid||'S-'+new Date().getFullYear()+'-'+String(++max).padStart(5,'0');
+if(changed)n.audit=[...(n.audit||[]),stamp(o?'Modified':'Created')];
+if(o&&S.info['Report No']===no)Object.assign(S,{sid:n.sid,audit:n.audit})}
+if(blocked.length)alert('Locked report(s) not changed: '+blocked.join(', ')+'. A manager must create a revision first.')}
+const bar=document.createElement('div');bar.id='lmsbar';document.getElementById('find').before(bar);
+const reg=document.createElement('div');reg.id='lmsreg';reg.hidden=true;bar.after(reg);
+function lms(){const u=user(),w=S.wf||{},st=stageOf(S),locked=S.view||!(canEdit()&&/Draft|Testing/.test(st)),B=(a,t)=>`<button data-w="${a}">${t}</button>`,mgr=u.role===ROLES[0],chk=mgr||u.role==='Checker';
+let act='';if(!S.view){if(st==='Draft'&&canEdit())act=B('Testing','Start testing');if(st==='Testing'&&canEdit())act=B('Submitted for Checking','Submit for checking');if(st==='Submitted for Checking'&&chk)act=B('Checked','Mark checked')+B('back','Return');if(st==='Checked'&&mgr)act=B('Approved','Approve')+B('back','Return');if(st==='Approved'&&mgr)act=B('Report Issued','Issue report');if(LOCK(S)&&mgr)act+=B('rev','Create revision')}
+bar.innerHTML=`<b>MDE Laboratory Management System</b><div>User <input id="un" value="${e(u.name)}"><select id="ur">${ROLES.map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></div>
+<div>${STAGES.map(s=>`<span class="step ${s===st?'on':''}">${s}</span>`).join('')}</div><div>${act}${S.view?'<b>Viewing an old revision (read only)</b>':''} Sample ID: <b>${e(S.sid||'on first save')}</b> · Rev ${w.rev||0} ${B('no','Generate report no.')}</div>
+<details><summary>History (${(S.audit||[]).length})</summary>${(S.audit||[]).slice().reverse().map(a=>`<p>${new Date(a.at).toLocaleString()} · ${e(a.user)} (${e(a.role)}) · ${e(a.action)}</p>`).join('')}${(S.revs||[]).map((r,i)=>B('old" data-i="'+i,'View revision '+(r.wf?.rev||0))).join('')}</details>
+<small>Standalone mode: roles guide the workflow but are not secure sign-in. Data stays in this browser.</small>`;
+if(locked){doc.querySelectorAll('input,select,textarea,[data-add],[data-more]').forEach(x=>x.disabled=true);pl.disabled=po.disabled=true}else pl.disabled=po.disabled=false;
+for(const a of['save','def'])nav.querySelector(`[data-a="${a}"]`).disabled=locked;
+for(const a of['new','dup'])nav.querySelector(`[data-a="${a}"]`).disabled=!canEdit();
+nav.querySelector('[data-a="restore"]').disabled=!boss();
+const lk=LOCK(S)||!!S.view;document.body.classList.toggle('lk',lk);const sg=lk&&doc.querySelector('.sign');if(sg)sg.lastElementChild.insertAdjacentHTML('afterend',`<div><div>${e(w.approver||'')}</div><hr><b>Approved By</b></div>`),sg.children[0].insertAdjacentHTML('afterbegin',w.tech?`<div>Entered by ${e(w.tech)}</div>`:'');
+if(sg&&w.checker)sg.children[1].insertAdjacentHTML('afterbegin',`<div>Verified: ${e(w.checker)}</div>`);
+const end=lk&&doc.querySelector('.end');if(end)end.insertAdjacentHTML('beforebegin',`<p>Sample ID: ${e(S.sid||'-')} · Revision ${w.rev||0} · Status: <b>${LOCK(S)?st:'NOT APPROVED ('+st+')'}</b>${w.reason?' · Revision reason: '+e(w.reason):''}</p>`)}
+bar.addEventListener('change',ev=>{if(ev.target.id!=='un'&&ev.target.id!=='ur')return;put('lms:user',{name:un.value.trim()||'Unnamed',role:ur.value});render()});
+bar.addEventListener('click',ev=>{const a=ev.target.dataset.w;if(!a)return;
+if(a==='old'){S=load(JSON.parse(JSON.stringify(S.revs[+ev.target.dataset.i])));S.view=true;return render()}
+if(a==='no'){if(S.info['Report No'])return alert('This report already has a number.');if(!canEdit()||LOCK(S))return;const p='MDE-'+S.item.replace(/[^A-Z]/g,'')+'-'+today().slice(2).replace(/-/g,'')+'-',keys=Object.keys(get('reports',{}));let i=1;while(keys.includes(p+String(i).padStart(3,'0')))i++;S.info['Report No']=p+String(i).padStart(3,'0');return render()}
+const no=S.info['Report No'];if(!no)return alert('Enter or generate a Report No first.');if(clash())return;
+const res=document.body.dataset.res,w={rev:0,...S.wf},u=user();let note=a;
+if(a==='Submitted for Checking'){if(res==='Incomplete')return alert('The result is Incomplete. Fill the missing results or requirements first.');const left=ITEMS[S.item].split(' ').filter(k=>!S.off[k]&&!status(k).used).map(k=>T[k].title.split(/ \(|,/)[0]);if(left.length&&!confirm('These tests are empty and will not be on the report:\n- '+left.join('\n- ')+'\nSubmit anyway?'))return;w.tech=u.name;w.stage=a}
+else if(a==='back'){const why=(prompt('Reason for returning:')||'').trim();if(!why)return;w.stage='Testing';w.checker=w.approver='';note='Returned: '+why}
+else if(a==='rev'){const why=(prompt('Reason for revision:')||'').trim();if(!why)return;S.revs=[...(S.revs||[]),JSON.parse(JSON.stringify({...S,revs:undefined}))];w.rev++;w.stage='Draft';w.checker=w.approver='';w.reason=why;note='Revision '+w.rev+': '+why}
+else{if(a==='Approved'&&!confirm('Approve this report ('+res+')? It will be locked.'))return;w.stage=a;if(a==='Checked')w.checker=u.name;if(a==='Approved')w.approver=u.name}
+S.wf=w;S.audit=[...(S.audit||[]),stamp(note)];const r=get('reports',{});r[no]={...S,at:Date.now(),opened:undefined};if(put('reports',r)){S.opened=no;Object.assign(S,{sid:r[no].sid,audit:r[no].audit});render()}});
+// equipment and SOP registers
+const REG={equip:['Equipment and calibration',[['id','Equipment ID'],['name','Name'],['maker','Manufacturer / model'],['serial','Serial no.'],['loc','Lab section / location'],['last','Last calibration','date'],['due','Next due','date'],['state','Status',['In use','Under maintenance','Out of service']],['maint','Maintenance notes'],['file','Certificate','file']]],
+sop:['SOPs and test methods',[['id','SOP document no.'],['title','Title'],['test','Test',Object.values(FCOL).concat(Object.values(T).map(t=>t.title)).filter((x,i,a)=>a.indexOf(x)===i)],['std','Standard reference'],['rev','Revision'],['date','Effective date','date'],['by','Prepared / checked / approved by'],['state','Status',['Draft','Active','Withdrawn']],['file','Document','file']]]};
+let cur='',edit=-1;
+const alertOf=x=>x.state&&x.state!=='In use'?x.state:!x.due?'No due date':x.due<today()?'Calibration OVERDUE':(new Date(x.due)-new Date(today()))/864e5<=30?'Due within 30 days':'OK';
+function regShow(){const[title,F]=REG[cur],L=get('lms:'+cur,[]),x=L[edit]||{};
+reg.innerHTML=`<h2>${title}</h2><div class="scroll"><table><tr>${F.map(f=>'<th>'+f[1]).join('')}<th>${cur==='equip'?'Alert':'Old revisions'}<th></tr>${L.map((r,i)=>'<tr>'+F.map(([k,,t])=>'<td>'+(t==='file'?r.file?`<a href="${e(r.file.data)}" download="${e(r.file.name)}">${e(r.file.name)}</a>`:'':e(r[k]))).join('')+`<td>${cur==='equip'?e(alertOf(r)):(r.prev||[]).map(p=>`Rev ${e(p.rev)} (${e(p.date)})`).join(', ')}<td>${boss()?`<button data-ed="${i}">Edit</button>`:''}`).join('')}</table></div>${boss()?`<h2>${edit<0?'Add new':'Edit'}</h2>${F.map(([k,l,t])=>`<label>${l} ${Array.isArray(t)?`<select id="rg_${k}">${t.map(o=>`<option ${x[k]===o?'selected':''}>${e(o)}</option>`).join('')}</select>`:`<input id="rg_${k}" type="${t||'text'}" ${t==='file'?'':`value="${e(x[k])}"`}>`}</label>`).join('')}<button data-ed="save">Save</button>`:'<p>Only a Manager or Administrator can change this list.</p>'}<button data-ed="close">Close</button>`}
+reg.addEventListener('click',async ev=>{const a=ev.target.dataset.ed;if(a===undefined)return;if(a==='close')return void(reg.hidden=true);if(a!=='save'){edit=+a;return regShow()}
+const L=get('lms:'+cur,[]),o=L[edit],n={...o};for(const[k,,t]of REG[cur][1]){const f=document.getElementById('rg_'+k);if(t!=='file')n[k]=f.value.trim();else if(f.files[0]){if(f.files[0].size>3e5)return alert('Attach a file under 300 KB (browser storage is small).');n.file={name:f.files[0].name,data:await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f.files[0])})}}}
+if(!n.id)return alert('Enter the ID / document number.');if(L.some((r,i)=>i!==edit&&r.id.toLowerCase()===n.id.toLowerCase()))return alert('That number is already registered.');
+if(o&&cur==='sop'&&o.rev!==n.rev)n.prev=[...(o.prev||[]),{...o,prev:undefined}];n.log=[...(n.log||[]),stamp(o?'Modified':'Created')];if(o)L[edit]=n;else L.push(n);if(put('lms:'+cur,L)){edit=-1;regShow()}});
+nav.addEventListener('click',ev=>{const a=ev.target.dataset.a;if(a!=='equip'&&a!=='sop')return;cur=a;edit=-1;reg.hidden=false;regShow()});
+// dashboard and search filters
+sum.querySelector('p').insertAdjacentHTML('afterend',`<p><input id="db" placeholder="Buyer"> <select id="dc"><option value="">All products</option>${Object.keys(ITEMS).map(x=>`<option>${e(x)}</option>`).join('')}</select> <select id="ds"><option value="">All stages</option>${STAGES.map(x=>`<option>${x}</option>`).join('')}</select> <select id="dr"><option value="">All results</option><option>Acceptable</option><option>Not Acceptable</option><option>Incomplete</option></select></p>`);
+const dfilter=r=>(!db.value||String(r.info['Buyer Name']||'').toLowerCase().includes(db.value.trim().toLowerCase()))&&(!dc.value||r.item===dc.value)&&(!ds.value||stageOf(r)===ds.value)&&(!dr.value||resultOf(r)===dr.value);
+for(const x of[db,dc,ds,dr])x.addEventListener('change',summary);
+fm.insertAdjacentHTML('afterend',`<select id="fw"><option value="">All stages</option>${STAGES.map(x=>`<option>${x}</option>`).join('')}</select>`);fw.addEventListener('change',search);
+function pending(){const R=Object.entries(get('reports',{})),low=v=>String(v||'').toLowerCase().replace(/\s+/g,''),P=[];
+for(const x of get('lms:receive',[])){if(x.done||(dc.value&&x.cat!==dc.value)||(db.value&&!low(x.buyer).includes(low(db.value))))continue;const h=R.find(([no,r])=>r.recv===x.id||(x.no&&r.item===x.cat&&low(no)===low(x.no)));if(h&&resultOf(h[1])!=='Incomplete')continue;P.push([x,h?'Test running':'Waiting for test'])}
+const count=t=>P.filter(p=>p[1]===t).length;
+return'<div class="cards">'+['Waiting for test','Test running'].map(t=>`<div><b>${count(t)}</b>${t}</div>`).join('')+'</div>'+(P.length?'<h2>Tests waiting and running</h2><div style="max-height:320px;overflow:auto"><table><tr><th>Receive date<th>Category<th>Report No<th>Order / Lot / Model<th>Article<th>Color<th>Status'+P.sort((a,b)=>a[1].localeCompare(b[1])||String(a[0].date).localeCompare(String(b[0].date))).map(([x,t])=>'<tr>'+[DMY(x.date||''),x.cat,x.no,[x.order,x.lot,x.model].filter(Boolean).join(' / '),x.art,x.color,t].map(v=>'<td>'+e(v)).join('')).join('')+'</table></div>':'')}
+function extra(list){const all=get('reports',{}),n=f=>list.filter(x=>f(stageOf(all[x[1]]))).length,buy={};list.filter(x=>x[8]==='Not Acceptable').forEach(x=>buy[x[3]||'No buyer']=(buy[x[3]||'No buyer']||0)+1);
+const due=get('lms:equip',[]).filter(x=>alertOf(x)!=='OK');
+return pending()+(Object.keys(buy).length?'<p><b>Failed by buyer:</b> '+Object.entries(buy).map(([k,v])=>e(k)+': '+v).join(', ')+'</p>':'')+(due.length?'<p class="warn">Equipment alerts: '+due.map(x=>e(x.id+' '+alertOf(x))).join('; ')+'</p>':'')}
+document.title='MDE Laboratory Management System';render();
+</script>
+
+<script>
+// Dashboard is its own tab: the report form is hidden while it is open.
+(()=>{const n=document.getElementById('nav');
+const place=()=>{const d=n.querySelector('[data-a="sum"]'),gap=n.querySelector('span');if(d&&gap&&d.nextSibling!==gap){d.style.fontWeight='700';n.insertBefore(d,gap)}d?.classList.toggle('on',document.body.classList.contains('dash'))};
+const leave=()=>{document.body.classList.remove('dash');sum.hidden=true;place()};
+n.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;leave();if(b.dataset.a==='sum'){document.body.classList.add('dash');b.classList.add('on')}},true);
+n.addEventListener('change',leave,true);
+new MutationObserver(place).observe(n,{childList:true});place();
+// Repeat check: same category with the same Order No (Lot No for Fabric), or same Article and Color if no order number.
+const box=document.createElement('div');box.id='rep';box.hidden=true;document.getElementById('doc').before(box);
+const c=v=>String(v||'').toLowerCase().replace(/\s+/g,'');
+function check(){const k=keyf(),i=S.info,me=c(i['Report No']);
+const hits=Object.entries(reps()).filter(([no,r])=>r.item===S.item&&c(no)!==me&&(c(i[k])?c(r.info[k])===c(i[k]):c(i['Article No'])&&c(i['Color Name'])&&c(r.info['Article No'])===c(i['Article No'])&&c(r.info['Color Name'])===c(i['Color Name'])));
+box.hidden=!hits.length;box.innerHTML=hits.length?'<b>Possible repeat: '+e(S.item)+' was already saved for this '+(c(i[k])?k:'article and color')+'. Check before testing.</b>'+hits.map(([no,r])=>'<div>'+e([no,r.info['Report Date'],r.info['Article No'],r.info['Color Name'],resultOf(r)].filter(Boolean).join(' | '))+'</div>').join(''):''}
+const d=document.getElementById('doc');new MutationObserver(check).observe(d,{childList:true});d.addEventListener('change',()=>setTimeout(check));check()})();
+</script>
+<script>
+// Sample receive register (lms:receive, included in Backup). Rows can be pasted from Excel.
+(()=>{const RF=[['date','Date'],['no','Report No'],['buyer','Buyer'],['order','Order No'],['lot','Lot No'],['roll','Roll No'],['mm','Foam (mm)'],['inv','Invoice No'],['art','Article No'],['color','Color'],['model','Model No'],['size','Size'],['supplier','Supplier'],['material','Materials'],['comp','Composition'],['qty','Quantity'],['by','Received by'],['note','Remarks']];
+const HEADS={date:/^date/i,no:/report/i,buyer:/buyer/i,order:/order/i,lot:/^lot/i,roll:/roll/i,mm:/mm|thick/i,inv:/inv/i,art:/^art/i,color:/colou?r/i,model:/model/i,size:/size/i,supplier:/supplier/i,material:/material/i,comp:/compos/i,qty:/qty|quantity/i,by:/received/i,note:/remark/i};
+const nav=document.getElementById('nav'),rv=document.createElement('div');rv.id='recv';nav.after(rv);
+const opts=Object.keys(ITEMS).map(x=>`<option>${e(x)}</option>`).join('');
+rv.innerHTML=`<h2>Sample receive</h2><p>Category <select id="r_cat"><option value="">Choose…</option>${opts}</select></p>
+<p>Paste from Excel, including the heading row:</p><textarea id="r_paste" rows="5"></textarea><div class="scroll" id="r_prev"></div><p><label style="width:auto"><input type="checkbox" id="r_old" style="display:inline;width:auto"> Old samples: already tested and reported</label><br><button data-r="import">Add pasted rows</button></p>
+<details><summary>Type one entry by hand</summary>${RF.map(([k,l])=>`<label>${l}<input id="r_${k}"></label>`).join('')}<p><button data-r="save">Save entry</button></p></details>
+<h2>Receive list</h2><p id="r_note" class="warn"></p><p><select id="r_view"><option value="wait">Waiting list</option><option value="ready">Ready for my OK</option><option value="done">Test and report done</option><option value="all">All samples</option></select> <button data-r="tick">Select all shown</button> <button data-r="bulk">Mark selected as done</button></p><p><select id="r_fc"><option value="">All categories</option>${opts}</select> <input id="r_q" placeholder="Search order, article, color, report no…"> <button data-r="csv">Export to Excel</button></p><div class="scroll" id="r_list"></div>`;
+const F=id=>document.getElementById('r_'+id),c=v=>String(v||'').toLowerCase().replace(/\s+/g,'');
+let rid='',found=[];
+const rows=()=>get('lms:receive',[]);
+const iso2=v=>{const m=String(v||'').match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/);return m?`${m[3].length<4?'20'+m[3]:m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:v||''};
+const linked=x=>Object.entries(reps()).find(([no,r])=>r.recv===x.id||(x.no&&r.item===x.cat&&c(no)===c(x.no)));
+// same category + same order/lot + article + color + size
+const key=(cat,o,a,col,z)=>(c(o)||c(a))&&c(col)?[cat,c(o),c(a),c(col),c(z)].join('|'):'';
+const rkey=x=>key(x.cat,x.cat==='Fabric'?x.lot:x.order,x.art,x.color,x.size);
+function repeats(L){const seen={};for(const[no,r]of Object.entries(reps())){const i=r.info,k=key(r.item,r.item==='Fabric'?i['Lot No']:i['Order No'],i['Article No'],i['Color Name'],i['Cup Size']);if(k)seen[k]=no}
+const out={};for(const x of L){const k=rkey(x);if(!k)continue;if(seen[k]&&c(seen[k])!==c(x.no))out[x.id]=seen[k];else seen[k]=x.no||'an earlier entry'}return out}
+function read(){const G=F('paste').value.split(/\r?\n/).map(l=>l.split('\t').map(v=>v.trim()));
+const title=G.slice(0,5).flat().join(' '),hit=Object.keys(ITEMS).sort((a,b)=>b.length-a.length).find(i=>title.includes(i+' —')||title.includes(i+' -'));if(hit)F('cat').value=hit;
+const h=G.findIndex(r=>r.some(v=>HEADS.date.test(v))&&r.some(v=>HEADS.no.test(v)));found=[];
+if(h<0){F('prev').innerHTML=F('paste').value?'<p class="warn">No heading row found. Include the row with Date and Report no.</p>':'';return}
+const map=G[h].map(v=>Object.keys(HEADS).find(k=>v&&HEADS[k].test(v)));let last='';
+for(const r of G.slice(h+1)){const x={};map.forEach((k,j)=>{if(k&&r[j])x[k]=r[j]});if(!['no','order','lot','art','color'].some(k=>x[k]))continue;last=x.date=iso2(x.date)||last;found.push(x)}
+const used=RF.filter(([k])=>map.includes(k)),skip=G[h].filter((v,j)=>v&&!map[j]);
+F('prev').innerHTML=`<p><b>${found.length} rows found.</b> Check the first rows${skip.length?'. Not imported: '+e(skip.join(', ')):''}</p><table><tr>${used.map(f=>'<th>'+f[1]).join('')}${found.slice(0,4).map(x=>'<tr>'+used.map(([k])=>'<td>'+e(k==='date'?DMY(x[k]||''):x[k])).join('')).join('')}</table>`}
+function list(){const all=rows(),rep=repeats(all),q=F('q').value.toLowerCase(),v=F('view').value,n=badge(),L=all.filter(x=>(v==='all'||(v==='done'?x.done:v==='ready'?ready(x):!x.done))&&(!F('fc').value||x.cat===F('fc').value)&&JSON.stringify(x).toLowerCase().includes(q)).reverse();
+F('note').textContent=n?n+' report(s) complete. Choose "Ready for my OK", check them and press OK, report done.':'';
+F('list').innerHTML=L.length?`<table><tr><th>Select<th>Date<th>Category<th>Report No<th>Order / Lot / Model<th>Article<th>Color<th>Size<th>Status<th>Action${L.map(x=>{const h=linked(x),b=(a,t)=>`<button data-r="${a}" data-id="${x.id}">${t}</button>`;return`<tr><td><input type="checkbox" data-pick="${x.id}"><td>${e(DMY(x.date||''))}<td>${e(x.cat)}<td>${e(x.no)}<td>${e([x.order,x.lot,x.model].filter(Boolean).join(' / '))}<td>${e(x.art)}<td>${e(x.color)}<td>${e(x.size)}<td>${x.done?'Test and report done ('+e(DMY(x.done))+')':ready(x)?'<b>Report complete: '+ready(x)+'</b>':h?'Test running':'Waiting for test'}${rep[x.id]?`<div class="warn">Repeat? Same as ${e(rep[x.id])}</div>`:''}<td>${x.done?b('undo','Move to waiting'):ready(x)?b('ok','OK, report done'):b('ok','Mark done')}${h?b('open','Open report')+b('mail','Email'):x.done?'':b('test','Start test')+b('edit','Edit')}${b('del','Remove')}`}).join('')}</table>`:'<p>No samples in this view.</p>'}
+const ready=x=>{if(x.done)return'';const h=linked(x);if(!h)return'';const v=resultOf(h[1]);return v==='Incomplete'?'':v};
+const badge=()=>{const n=rows().filter(ready).length,b=nav.querySelector('[data-a="recv"]'),t='Sample Receive'+(n?' ('+n+' ready)':'');if(b&&b.textContent!==t)b.textContent=t;return n};
+const mark=(ids,on)=>{const L=rows();L.forEach(x=>{if(ids.includes(x.id)){if(on)x.done=today();else delete x.done}});if(put('lms:receive',L)){list()}};
+const show=()=>{document.body.classList.remove('rc');render()};
+function open(x){const[no,r]=linked(x);if(c(S.info['Report No'])!==c(no)){if(!confirm('Open report '+no+'? Save the report you are working on first.'))return;S=load(JSON.parse(JSON.stringify(r)));S.opened=no}show();return true}
+function test(x){const rep=repeats(rows())[x.id];if(!confirm((rep?'This looks like a repeat of '+rep+'.\n':'')+'Start testing this '+x.cat+' sample? Save any open report first.'))return;
+let no=x.no;const used=Object.keys(reps()).map(c);if(no&&used.includes(c(no)))return alert('Report No '+no+' is already used by another report.');
+if(!no){const p='MDE-'+x.cat.replace(/[^A-Z]/g,'')+'-'+today().slice(2).replace(/-/g,'')+'-';let i=1;do no=p+String(i++).padStart(3,'0');while(used.includes(c(no)))}
+S=fresh(x.cat);const all={'Report No':no,'Buyer Name':x.buyer,Supplier:x.supplier,'Article No':x.art,'Color Name':x.color,'Cup Size':x.size,Composition:x.comp,'Log In Date':DMY(x.date||''),'Order No':x.order,'Lot No':x.lot,'Invoice No':x.inv,'Lot / Invoice No':[x.lot,x.inv].filter(Boolean).join(' / ')};
+for(const k of infoFor(x.cat))if(all[k])S.info[k]=all[k];
+if(x.cat==='Foam'){S.foam={};S.n=2;for(const[k]of FF)if(x[k])S.foam['0.'+k]=x[k]}
+S.req=reqFor(x.cat,x.buyer);S.recv=x.id;S.opened=no;const r=reps();r[no]={...S,at:Date.now()};if(put('reports',r)){S.sid=r[no].sid;S.audit=r[no].audit;show()}}
+F('paste').addEventListener('input',read);F('q').addEventListener('input',list);F('fc').addEventListener('change',list);F('view').addEventListener('change',list);
+rv.addEventListener('click',ev=>{const{r:a,id}=ev.target.dataset;if(!a)return;const L=rows(),x=L.find(y=>y.id===id),cat=F('cat').value;
+if((a==='import'||a==='save')&&!cat)return alert('Choose the Category first.');
+if(a==='import'){read();if(!found.length)return alert('Paste your Excel rows first.');const sig=y=>y.no?c(y.cat+'|'+y.no):c([y.cat,y.date,y.order,y.lot,y.art,y.color,y.size].join('|'));const have=new Set(L.map(sig));let n=0,t=Date.now();
+for(const y of found){const z={...y,cat,id:'R'+t+'-'+n};if(F('old').checked)z.done=today();if(have.has(sig(z)))continue;have.add(sig(z));L.push(z);n++}
+if(put('lms:receive',L)){F('paste').value='';F('old').checked=false;F('prev').innerHTML='';list();alert(n+' added. '+(found.length-n)+' skipped (already in the list).')}}
+if(a==='save'){const z={id:rid||'R'+Date.now(),cat};for(const[k]of RF)z[k]=F(k).value.trim();z.date=iso2(z.date)||today();const i=L.findIndex(y=>y.id===z.id);if(i<0)L.push(z);else L[i]={...L[i],...z};if(put('lms:receive',L)){rid='';for(const[k]of RF)F(k).value='';list()}}
+if(a==='edit'){rid=id;F('cat').value=x.cat;for(const[k]of RF)F(k).value=(k==='date'?DMY(x.date||''):x[k])||'';rv.querySelector('details').open=true;rv.scrollIntoView()}
+if(a==='del'&&confirm('Remove this entry from the receive list? A saved report is not deleted.')){put('lms:receive',L.filter(y=>y.id!==id));list()}
+if(a==='test')test(x);
+if(a==='ok'&&confirm((ready(x)?'':'No complete report was found in this system. ')+'Mark '+(x.no||'this sample')+' as test and report done?'))mark([id],true);
+if(a==='undo')mark([id],false);
+if(a==='tick')rv.querySelectorAll('[data-pick]').forEach(p=>p.checked=true);
+if(a==='bulk'){const ids=[...rv.querySelectorAll('[data-pick]:checked')].map(p=>p.dataset.pick);if(!ids.length)return alert('Select samples first.');if(confirm('Mark '+ids.length+' sample(s) as test and report done?'))mark(ids,true)}
+if(a==='open')open(x);
+if(a==='mail'&&open(x))nav.querySelector('[data-a="mail"]').click();
+if(a==='csv'){const cell=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'},rep=repeats(L);
+save('\ufeff'+[['Category',...RF.map(f=>f[1]),'Repeat of','Done on'],...L.map(y=>[y.cat,...RF.map(([k])=>k==='date'?DMY(y[k]||''):y[k]),rep[y.id],DMY(y.done||'')])].map(r=>r.map(cell).join(',')).join('\r\n'),'Sample receive list '+today()+'.csv','text/csv')}});
+const tab=()=>{if(!nav.querySelector('[data-a="recv"]'))nav.insertAdjacentHTML('afterbegin','<button data-a="recv" style="font-weight:700">Sample Receive</button>')};
+new MutationObserver(()=>{tab();badge()}).observe(nav,{childList:true});tab();badge();
+nav.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const on=b.dataset.a==='recv';document.body.classList.toggle('rc',on);if(on)list()},true);
+nav.addEventListener('change',()=>document.body.classList.remove('rc'),true)})();
+</script>
+<script>
+// Production tracking: daily production rows (lms:prod). One product = same Order No + Article No + Color.
+(()=>{const nav=document.getElementById('nav'),el=document.createElement('div');el.id='prod';nav.after(el);
+el.innerHTML=`<h2>Add production data</h2><p>Date for rows without a Date column <input type="date" id="p_in" value="${today()}"></p><p><b>Upload the Production Live Report (.xlsx):</b> <input type="file" id="p_file" accept=".xlsx"></p><p>Or paste from Excel, including the heading row (Order, Article, Color):</p><textarea id="p_paste" rows="5"></textarea><p><button data-p2="add">Add production rows</button> <b id="p_msg"></b></p>
+<h2>Production tracking</h2><p>Collected samples go to Sample Receive as <select id="p_cat">${Object.keys(ITEMS).map(x=>`<option ${x==='Foam Cup'?'selected':''}>${e(x)}</option>`).join('')}</select></p><p>Day <input type="date" id="p_day"> <button data-p2="all">All days</button> <select id="p_kind"><option value="">New and repeat</option><option>New</option><option>Repeat</option></select> <select id="p_st"><option value="">All statuses</option><option>Not collected</option><option>Collected</option><option>Test report done</option></select> <input id="p_q" placeholder="Search order, article, color (all days)"></p>
+<p id="p_sum"></p><p><b id="p_msg2"></b></p><p><button data-p2="csv">Export to Excel</button> <button data-p2="del">Remove this day’s data</button></p><div class="scroll" id="p_list"></div>`;
+const F=i=>document.getElementById('p_'+i),c=v=>String(v||'').toLowerCase().replace(/\s+/g,'');
+const rows=()=>get('lms:prod',[]),marks=()=>get('lms:prodmark',{});
+const key=(o,a,col)=>c(o)&&c(a)&&c(col)?c(o)+'|'+c(a)+'|'+c(col):'';
+const date=v=>{v=String(v||'').trim();let m=v.match(/^\d{4}-\d\d-\d\d(?=$|[T ])/);if(m)return m[0];if(/^\d{5}(\.\d+)?$/.test(v))return new Date((Math.floor(v)-25569)*864e5).toISOString().slice(0,10);m=v.match(/^(\d{1,2})[-\/. ](\d{1,2}|[a-z]{3,9})[-\/. ](\d{2}|\d{4})$/i);if(!m)return'';const mo=isNaN(m[2])?'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[2].slice(0,3).toLowerCase())/3+1:+m[2];return Number.isInteger(mo)&&mo>0&&mo<13&&m[1]<=31?`${m[3].length<4?'20'+m[3]:m[3]}-${String(mo).padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+// Reads the first worksheet of an .xlsx file in the browser, with no internet needed.
+async function sheet(file){const b=await file.arrayBuffer(),v=new DataView(b),td=new TextDecoder();let i=b.byteLength-22;while(i>=0&&v.getUint32(i,true)!==0x06054b50)i--;
+const files={};let p=v.getUint32(i+16,true);for(let n=v.getUint16(i+10,true);n;n--){const len=v.getUint16(p+28,true);files[td.decode(new Uint8Array(b,p+46,len))]=[v.getUint16(p+10,true),v.getUint32(p+20,true),v.getUint32(p+42,true)];p+=46+len+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+const xml=async name=>{const f=files[name];if(!f)return null;const[m,size,o]=f,data=new Blob([new Uint8Array(b,o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),size)]);
+return new DOMParser().parseFromString(await new Response(m?data.stream().pipeThrough(new DecompressionStream('deflate-raw')):data).text(),'application/xml')};
+const all=(n,t)=>[...n.getElementsByTagName(t)],text=n=>all(n,'t').map(t=>t.textContent).join(''),ss=await xml('xl/sharedStrings.xml'),str=ss?all(ss,'si').map(text):[];
+return all(await xml('xl/worksheets/sheet1.xml'),'row').map(r=>{const out=[];for(const cell of all(r,'c')){let col=0;for(const ch of cell.getAttribute('r').replace(/\d/g,''))col=col*26+ch.charCodeAt(0)-64;const t=cell.getAttribute('t'),val=all(cell,'v')[0]?.textContent??'';out[col-1]=String(t==='s'?str[val]:t==='inlineStr'?text(cell):val).trim()}return Array.from(out,x=>x||'')})}
+function add(G){const H={date:/date/i,order:/order|^po\b/i,art:/^art/i,color:/colou?r/i,size:/^size/i},X={cust:/customer|buyer/i,phase:/phase/i,qty:/^qty$|quantity/i};
+const h=G.findIndex(r=>['order','art','color'].every(k=>r.some(v=>H[k].test(v))));
+if(h<0)return alert('No heading row found. It needs Order, Article and Color columns.');
+const at={},ex={};for(const k in H)at[k]=G[h].findIndex(v=>H[k].test(v));for(const k in X)ex[k]=G[h].findIndex(v=>X[k].test(v));
+const join=(a,b)=>[...new Set((a+', '+b).split(', ').filter(Boolean))].sort().join(', ');
+let last=F('in').value,bad=0,total=0;const N={};
+for(const r of G.slice(h+1)){const x={};for(const k in at)x[k]=r[at[k]]||'';if(!x.order&&!x.art&&!x.color)continue;
+if(at.date>=0&&x.date){const d=date(x.date);if(!d){bad++;last='';continue}last=d}if(!last){bad++;continue}total++;
+const k=[last,c(x.order),c(x.art),c(x.color)].join('|'),g=N[k]||(N[k]={id:'P'+k,date:last,order:x.order,art:x.art,color:x.color,size:'',cust:'',phase:'',n:0,qty:0});
+g.size=join(g.size,x.size);g.cust=join(g.cust,r[ex.cust]||'');g.phase=join(g.phase,r[ex.phase]||'');g.n++;g.qty+=+r[ex.qty]||0}
+const L=rows(),where={};L.forEach((x,i)=>where[[x.date,c(x.order),c(x.art),c(x.color)].join('|')]=i);let fresh=0;
+for(const[k,g]of Object.entries(N)){const i=where[k];if(i===undefined){L.push(g);fresh++;continue}const o=L[i];L[i]={...g,size:join(o.size||'',g.size),cust:join(o.cust||'',g.cust),phase:join(o.phase||'',g.phase),n:Math.max(o.n||1,g.n),qty:Math.max(o.qty||0,g.qty)}}
+if(put('lms:prod',L)){if(!bad)F('paste').value='';F('day').value='';F('msg').textContent=total+' rows read, '+fresh+' new day-wise product entries'+(bad?', '+bad+' rows not added (date not readable)':'');list()}}
+// What the receive list and saved reports already know about each product.
+function known(){const K=[],R=Object.entries(reps());
+for(const x of get('lms:receive',[])){const h=R.find(([no,r])=>r.recv===x.id||(x.no&&r.item===x.cat&&c(no)===c(x.no)));K.push({o:[c(x.order),c(x.model)],a:c(x.art),col:c(x.color),d:x.date||'',done:!!x.done||!!(h&&resultOf(h[1])!=='Incomplete')})}
+for(const[,r]of R)K.push({o:[c(r.info['Order No'])],a:c(r.info['Article
