@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12263a">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<title>MDE LABORATORY MANAGEMENT SYSTEM</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#142536;background:#f3f6f9;font-size:14px;--navy:#12263a;--blue:#176b87;--teal:#138a83;--line:#d7e0e8;--muted:#607487;--paper:#fff;--soft:#eaf1f5;--red:#a83434;--green:#16754b;--amber:#9a6511}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{border:0;border-radius:7px;background:#176b87;color:white;padding:9px 13px;font-weight:650;cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e8eff3;color:#19354a}.danger{background:#a83434}.success{background:#16754b}.small{padding:6px 9px;font-size:12px}.muted{color:var(--muted)}.danger-text{color:var(--red)}.ok-text{color:var(--green)}.warn-text{color:var(--amber)}
+header{background:var(--navy);color:#fff;padding:14px clamp(14px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border-radius:11px;background:#138a83;display:grid;place-items:center;font-size:17px;font-weight:850;letter-spacing:-1px}.brand h1{font-size:17px;margin:0;letter-spacing:.035em}.brand small{display:block;color:#b9c9d5;margin-top:3px}.userbar{display:flex;align-items:center;gap:8px}.userbar select{background:#20384e;color:white;border:1px solid #53697d}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:5px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:8px clamp(10px,3vw,32px)}nav button{white-space:nowrap;background:transparent;color:#365166;font-size:13px;padding:8px 11px}nav button.active{background:#e5f3f3;color:#075d5c}
+main{max-width:1450px;margin:0 auto;padding:24px clamp(12px,3vw,34px) 50px}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}.page-head h2{margin:0 0 5px;font-size:24px;color:var(--navy)}.page-head p{margin:0;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px}.grid{display:grid;gap:14px}.metrics{grid-template-columns:repeat(6,minmax(120px,1fr));margin-bottom:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:16px;box-shadow:0 1px 2px #12263a08}.metric span{display:block;color:var(--muted);font-size:12px}.metric b{display:block;font-size:28px;margin:7px 0 1px;color:var(--navy)}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.section-title{font-size:16px;margin:0 0 12px;color:var(--navy)}.fieldgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.wide{grid-column:1/-1}.field label,.field>span{font-size:12px;color:#526a7c;font-weight:650}.field input,.field select,.field textarea,input,select,textarea{min-width:0}.field input,.field select,.field textarea,.control{border:1px solid #bdcbd5;border-radius:6px;background:#fff;padding:9px 10px;color:#172e40;width:100%}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.control:focus{outline:2px solid #90cbd0;border-color:#138a83}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.toolbar input,.toolbar select{width:auto;min-width:155px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e6edf1;vertical-align:middle}th{background:#f0f5f8;color:#4e6679;font-size:11px;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap}tr:last-child td{border-bottom:0}td input,td select{min-width:90px;padding:7px;border:1px solid var(--line);border-radius:5px}td .tight{min-width:65px}.badge{display:inline-flex;align-items:center;border-radius:99px;background:#edf2f5;color:#465c6d;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}.badge.pass{background:#e0f3e8;color:#176443}.badge.fail{background:#fde8e6;color:#9b2924}.badge.pending{background:#fff1d2;color:#8a5909}.badge.retest{background:#f5e8ff;color:#71409a}.badge.approved{background:#dff2ee;color:#12695e}.steps{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.step{padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px}.step.current{background:#e4f4f2;border-color:#80c3bb;color:#0b655f;font-weight:750}.step.done{background:#edf4ef;color:#39734e}.test-card{margin:14px 0}.test-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}.test-head h4{margin:0 0 4px;font-size:15px}.test-head small{color:var(--muted)}.result-good{background:#edf8f1}.result-bad{background:#fff0ee}.result-pending{background:#fff8e9}.notice{padding:11px 13px;border-radius:7px;background:#fff5df;color:#78520c;margin:12px 0}.empty{padding:32px;text-align:center;color:var(--muted)}.chartrow{display:grid;grid-template-columns:150px 1fr 36px;gap:9px;align-items:center;margin:10px 0;font-size:12px}.bar{height:9px;background:#e6edf1;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#138a83}.summaryline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.helper{font-size:12px;color:var(--muted);line-height:1.55}.right{margin-left:auto}.approval{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.panel{margin-top:14px}.test-entry{max-width:100%}dialog{border:0;border-radius:12px;padding:0;width:min(900px,96vw);max-height:92vh;box-shadow:0 18px 70px #05162650}dialog::backdrop{background:#12263a80}.dialog-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;z-index:1;display:flex;justify-content:space-between}.dialog-body{padding:18px 20px;overflow:auto;max-height:calc(92vh - 130px)}.dialog-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:13px 20px;display:flex;justify-content:flex-end;gap:8px}.print-area{display:none}
+@media(max-width:950px){.metrics{grid-template-columns:repeat(3,1fr)}.fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){header{align-items:flex-start;flex-direction:column}.userbar{width:100%;justify-content:space-between}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two,.grid.three{grid-template-columns:minmax(0,1fr)}.grid> *{min-width:0}.fieldgrid{grid-template-columns:1fr}.page-head{flex-direction:column}.chartrow{grid-template-columns:95px 1fr 32px}main{padding-top:17px}.card{padding:13px}}
+@media print{body{background:#fff;color:#000;font-size:10pt}header,nav,main,.no-print,dialog{display:none!important}.print-area{display:block!important;padding:0;margin:0}.print-area h1{font-size:17pt}.print-area table{min-width:0;font-size:9pt}.print-area th,.print-area td{padding:4px 6px;border:1px solid #aaa}.print-area th{background:#eee!important;color:#000}.print-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}.print-test{break-inside:avoid;margin:12px 0}.print-foot{margin-top:30px;display:flex;justify-content:space-between}.print-area .final{font-weight:bold;border:2px solid #333;padding:7px;margin-top:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">MDE</div><div><h1>MDE LABORATORY MANAGEMENT SYSTEM</h1><small>Maheen Dizayn Etiket (BD) Unit-2 Ltd. · Testing Laboratory</small></div></div>
+ <div class="userbar"><span id="roleLabel">Standalone workspace</span><select id="roleSelect" aria-label="Interface role"><option>Technician</option><option>Checker</option><option>Manager</option><option>Viewer</option></select></div>
+</header>
+<nav id="nav" aria-label="Main navigation">
+ <button class="active" data-page="dashboard">Dashboard</button><button data-page="samples">Samples &amp; tests</button><button data-page="reports">Report history</button><button data-page="production">Production tracking</button><button data-page="equipment">Equipment</button><button data-page="sops">SOP management</button><button data-page="requirements">Buyer requirements</button><button data-page="data">Data &amp; backup</button>
+</nav>
+<main id="app"></main>
+<dialog id="sampleDialog"><form id="sampleForm" method="dialog"><div class="dialog-head"><div><strong id="dialogTitle">Register sample</strong><div class="helper">Record traceable sample details and select tests.</div></div><button type="button" class="secondary small" data-close>Close</button></div><div class="dialog-body" id="sampleEditor"></div><div class="dialog-foot"><button type="button" class="secondary" data-close>Cancel</button><button class="success" type="submit">Save sample</button></div></form></dialog>
+<dialog id="restoreDialog"><form method="dialog"><div class="dialog-head"><strong>Restore backup</strong><button type="button" class="secondary small" data-close>Close</button></div><div class="dialog-body"><p>Choose a JSON backup. Existing records with matching IDs are detected and are not overwritten automatically.</p><input id="restoreFile" type="file" accept=".json,application/json"><div id="restoreMessage" class="helper"></div></div><div class="dialog-foot"><button type="button" class="secondary" data-close>Cancel</button><button id="restoreApply" type="button">Validate and restore</button></div></form></dialog>
+<dialog id="registerDialog"><form id="registerForm"><div class="dialog-head"><div><strong id="registerTitle"></strong><div class="helper">Changes are stored in this browser.</div></div><button type="button" class="secondary small" data-close>Close</button></div><div class="dialog-body"><div id="registerFields" class="fieldgrid"></div></div><div class="dialog-foot"><button type="button" class="secondary" data-close>Cancel</button><button class="success">Save record</button></div></form></dialog>
+<div id="printRoot" class="print-area"></div>
+<script>
+(() => {
+"use strict";
+const STORE="mde-lms-v2";
+const ITEMS={
+ "H&E":"water persp phen wash dye nickel ph",
+ "Foam Cup":"dim app rub wash water persp dye phen ph",
+ "Ring & Slider":"nickel phen",
+ "Bow":"wash water persp dye ph",
+ "Metal Hook & Eye":"nickel phen",
+ "Fabric":"width gsm rub wash water persp dye phen ph dim app",
+ "Foam":"thick hard dens yellow aging fphen fph"
+};
+const fibres=(s,c,x)=>[...["Acetate","Cotton","Nylon","Polyester","Acrylic","Wool"].map(f=>[f,s,"g"]),["Color Change",c,"g"],["Cross Staining",x,"g"]];
+const lot=(title,req)=>({title,cols:[["Lot No","","t"],["Color","","t"],["Foam (mm)","","t"],["Result",req||"","n"],["Roll No","","t"],["Article No","","t"]],multi:true});
+const T={
+ width:{title:"Fabric Width / Dia (ISO 22198:2006)",cols:[["Width (cm)","152.5 to 157.5","n"]]},
+ gsm:{title:"GSM (ISO 3801 / EN 12127)",cols:[["g/m²","95 to 105","n"]]},
+ dim:{title:"Dimensional Stability to Household Laundering (H&M TM LA: 03), 40°C, flat dry",rows:["After 1 wash","After 5 washes"],cols:[["Length %","-3 to 3","n"],["Width %","-3 to 3","n"]]},
+ app:{title:"Appearance After Wash (H&M TM LA: 05)",rows:["1 wash, inside","1 wash, outer","5 washes, inside","5 washes, outer"],cols:[["Wrinkle level (1-5)","4","g"],["Observation","","t"]]},
+ rub:{title:"Color Fastness to Rubbing (ISO 105 X12)",cols:[["Before wash dry","3-4","g"],["After wash dry","3-4","g"],["Before wash wet","2-3","g"]]},
+ wash:{title:"Color Fastness to Household Laundering (H&M TM CF: 03), 40°C",cols:fibres("3-4","4","4-5")},
+ water:{title:"Color Fastness to Water (ISO 105 E01)",cols:fibres("3-4","4","4-5")},
+ persp:{title:"Color Fastness to Perspiration (ISO 105 E04)",rows:["Acidic","Alkaline"],cols:fibres("3","3","4-5")},
+ dye:{title:"Color Fastness to Dye Transfer in Storage (AATCC 163 Op-1)",cols:fibres("4","4","4-5")},
+ phen:{title:"Color Fastness to Phenolic Yellowing (ISO 105 X18)",cols:[["Color change","4","g"]]},
+ ph:{title:"pH of Aqueous Extract (ISO 3071)",cols:[["pH","4.5 to 7.0","n"]]},
+ fphen:{title:"Color Fastness to Phenolic Yellowing (ISO 105 X18)",cols:[["Lot No","","t"],["Color","","t"],["Foam (mm)","","t"],["Color change","4","g"],["Roll No","","t"],["Article No","","t"]],multi:true},
+ fph:{title:"pH of Aqueous Extract (ISO 3071)",cols:[["Lot No","","t"],["Color","","t"],["Foam (mm)","","t"],["pH","4.5 to 7.0","n"],["Roll No","","t"],["Article No","","t"]],multi:true},
+ nickel:{title:"Nickel Spot Test (CR 12471)",cols:[["Result","Negative","t"]]},
+ thick:lot("Foam Thickness Test (in-house)"),
+ hard:lot("Foam Hardness Test, Asker-F (in-house)","80 to 95"),
+ dens:lot("Foam Density Test, kg/m³ (in-house)","27 to 33"),
+ aging:{title:"PU Foam Aging Test (GT-7017)",cols:[["Lot No","","t"],["Color","","t"],["Grade","","g"],["Roll No","","t"],["Article No","","t"]],multi:true},
+ yellow:{title:"PU Foam Yellowing Resistance (GT-7035)",cols:[["Lot No","","t"],["Color","","t"],["Grade","","g"],["Roll No","","t"],["Article No","","t"]],multi:true}
+};
+const INFO=["Buyer Name","Supplier","Report No","Order No","Article No","Color Name","Cup Size","Composition","Lot / Invoice No","Sample Type","Log In Date","Report Date","Light Source"];
+const STAGES=["Draft","Testing","Submitted","Checked","Approved","Report Issued"];
+const ROLES=["Technician","Checker","Manager","Viewer"];
+const STATUS=["PASS","FAIL","PENDING","RETEST REQUIRED"];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10), dmy=x=>x?String(x).split("-").reverse().join("-"):"";
+const id=()=>`MDE-${new Date().getFullYear()}-${String((db.seq||0)+1).padStart(5,"0")}`;
+const defaultDB=()=>({version:2,seq:0,samples:[],equipment:[],sops:[],requirements:[],orderSheets:[],production:[],legacyData:{},audit:[],settings:{autoBackup:false,role:"Technician"},trash:[]});
+let db=defaultDB(),page="dashboard",editingId="",restorePayload=null,detailSampleId="",driveBackups=[],driveStatus="Google Drive is not connected.",driveStatusError=false,driveToken="",driveTokenExpiry=0;
+function readJSON(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function legacySample(no,r){
+ const cat=Object.hasOwn(ITEMS,r.item)?r.item:"Fabric",oldStage=r.wf?.stage||"Draft";
+ const stage=oldStage==="Submitted for Checking"?"Submitted":oldStage==="Issued"?"Report Issued":STAGES.includes(oldStage)?oldStage:"Draft";
+ const sample={id:r.sid||`LEGACY-${String(no).replace(/\W/g,"-")}`,category:cat,createdAt:r.at||Date.now(),info:{...r.info,"Report No":no},selectedTests:ITEMS[cat].split(" ").filter(k=>!r.off?.[k]),tests:{},requirementsSnapshot:true,workflow:{stage,rev:r.wf?.rev||0,technician:r.wf?.tech||"",checker:r.wf?.checker||"",manager:r.wf?.approver||"",reason:r.wf?.reason||""},legacy:true,history:r.history||[],revisions:r.revs||[],audit:r.audit||[],thirdParty:false};
+ for(const k of sample.selectedTests){const def=T[k],count=Math.max(1,+r.rows?.[k]||def.rows?.length||((def.multi&&r.item!=="Foam")?2:1));sample.tests[k]={rows:Array.from({length:count},(_,i)=>({label:def.rows?.[i]||"",values:Object.fromEntries(def.cols.map((_,j)=>[j,r.v?.[`${k}.${i}.${j}`]||""]).filter(x=>x[1])),remark:r.v?.[`${k}.${i}.m`]||""})),req:Object.fromEntries(def.cols.map((c,j)=>[j,r.req?.[`${k}.${j}`]??c[1]])),technician:r.wf?.tech||"",progress:"Pending",retests:0,thirdPartyStatus:"Not sent"}}
+ return sample;
+}
+function productionFromLegacy(rows,marks={}){
+ return(Array.isArray(rows)?rows:[]).map((r,i)=>{
+  const key=[r.order,r.art||r.article,r.color].map(v=>String(v||"").toLowerCase().replace(/\s+/g,"")).join("|");
+  return{id:r.id||`LEGACY-P-${i+1}`,date:r.date||today(),order:r.order||"",article:r.art||r.article||"",color:r.color||"",buyer:r.cust||r.buyer||"",size:r.size||"",phase:r.phase||"",quantity:r.qty||0,cartons:r.n||0,status:marks[key]||"Not collected",legacy:true};
+ });
+}
+function normalizeLegacy(){
+ const source=readJSON("reports"),old=source&&typeof source==="object"?source:{};
+ for(const [no,r] of Object.entries(old)){
+  if(!r?.info||db.samples.some(s=>String(s.info?.["Report No"]||"").toLowerCase()===no.toLowerCase()))continue;
+  db.samples.push(legacySample(no,r));db.seq++;
+ }
+ for(const key of Object.keys(localStorage)){
+  if(key==="reports"||/^(def:|doc:|sheet:|buy:|mail:|lastBackup$|lms:)/.test(key)){
+   const value=readJSON(key);if(value!==null)db.legacyData[key]=value;
+   if(key.startsWith("sheet:")&&value?.rows&&Array.isArray(value.rows))db.orderSheets.push({id:`LEGACY-${key}`,category:key.slice(6),fields:value.fields||[],rows:value.rows,importedAt:Date.now(),legacy:true});
+  }
+ }
+ db.production=productionFromLegacy(db.legacyData["lms:prod"],db.legacyData["lms:prodmark"]||{});
+ for(const [key,limits] of Object.entries(db.legacyData).filter(([k])=>k.startsWith("buy:"))){
+  if(!limits||typeof limits!=="object")continue;
+  const buyer=key==="buy:*"?"*":(Object.values(old).find(r=>r?.info?.["Buyer Name"]&&("buy:"+r.info["Buyer Name"].toLowerCase().replace(/\s+/g,""))===key)?.info["Buyer Name"]||key.slice(4));
+  for(const [testCol,limit] of Object.entries(limits)){
+   const m=testCol.match(/^([a-z0-9]+)\.(\d+)$/);if(!m||!T[m[1]]?.cols[+m[2]])continue;
+   for(const category of Object.keys(ITEMS).filter(c=>ITEMS[c].split(" ").includes(m[1])))db.requirements.push({id:`LEGACY-REQ-${buyer}-${testCol}-${category}`,buyer,category,material:"",test:m[1],column:+m[2],limit:String(limit),effective:"",reference:"Imported legacy buyer preset"});
+  }
+ }
+}
+function load(){
+ const saved=readJSON(STORE);if(saved&&saved.version===2){db={...defaultDB(),...saved,settings:{...defaultDB().settings,...saved.settings}}}
+ else{normalizeLegacy();persist(false)}
+}
+function persist(backup=true){
+ try{localStorage.setItem(STORE,JSON.stringify(db));if(backup&&db.settings.autoBackup)localStorage.setItem(STORE+":autosave",JSON.stringify({createdAt:new Date().toISOString(),data:db}));return true}
+ catch(err){alert("Could not save in this browser. Export a JSON backup and free browser storage.");return false}
+}
+function log(action,sampleId="",reason=""){db.audit.unshift({id:`A${Date.now()}-${Math.random().toString(36).slice(2,8)}`,at:new Date().toISOString(),action,sampleId,role:db.settings.role||"Technician",reason});db.audit=db.audit.slice(0,2000)}
+function role(){return db.settings.role||"Technician"}
+function canEditSample(s){const stage=s.workflow?.stage||"Draft";return role()==="Manager"&&!["Approved","Report Issued"].includes(stage)||role()==="Technician"&&["Draft","Testing"].includes(stage)}
+function sampleResult(s){
+ let pending=false,fail=false,retest=false,has=false,missing=[];
+ for(const k of s.selectedTests||[]){
+  const def=T[k],t=s.tests?.[k]||{},rows=t.rows||[];
+  if(t.progress==="Retest required")retest=true;
+  if(["Sent","Testing"].includes(t.thirdPartyStatus)){pending=true;missing.push(`${def.title} — third-party testing ${String(t.thirdPartyStatus).toLowerCase()}`)}
+  if(!rows.length){pending=true;missing.push(def.title+" — no result rows");continue}
+  let testHas=false;
+  rows.forEach((row,i)=>def.cols.forEach((c,j)=>{
+   const req=String(limitForSample(s,k,j,t.req?.[j]??c[1]??"")??"").trim(),value=String(row.values?.[j]??"").trim();
+   if(c[2]==="t"&&!req)return;
+   if(!req){pending=true;missing.push(`${def.title}${rows.length>1?" row "+(i+1):""}: requirement for ${c[0]}`);return}
+   if(!value){pending=true;missing.push(`${def.title}${rows.length>1?" row "+(i+1):""}: ${c[0]}`);return}
+   testHas=true;has=true;const jv=judge(c[2],value,req);if(jv===false)fail=true;
+  }));
+  if(!testHas)pending=true;
+ }
+ if(!s.selectedTests?.length){pending=true;missing.push("Select at least one test")}
+ return {status:fail?"FAIL":retest?"RETEST REQUIRED":pending?"PENDING":has?"PASS":"PENDING",missing:[...new Set(missing)]};
+}
+function testResult(s,k){return sampleResult({...s,selectedTests:[k]}).status}
+function parseNums(v){const x=String(v).trim();if(!x)return[];if(/^[+-]?\d+(?:\.\d+)?\s*-\s*[+-]?\d+(?:\.\d+)?$/.test(x)){const a=x.split("-").map(Number);return a.length===2?a:[]}return x.split(/[;,]/).map(y=>y.trim()).filter(Boolean).map(Number)}
+function averageText(value){const a=parseNums(value);return a.length>1&&!a.some(Number.isNaN)?`Calculated average (${a.length} readings): ${(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)}`:""}
+function bound(req){const r=String(req).trim(),pm=r.match(/^([+-]?\d+(?:\.\d+)?)\s*±\s*([\d.]+)\s*(%?)$/);if(pm){const delta=pm[3]?+pm[1]*+pm[2]/100:+pm[2];return[+pm[1]-delta,+pm[1]+delta]}
+ const m=r.match(/^([+-]?\d+(?:\.\d+)?)\s*(?:to|-)\s*([+-]?\d+(?:\.\d+)?)$/i);return m?[+m[1],+m[2]]:null}
+function judge(type,value,req){
+ if(!String(value).trim()||!String(req).trim())return null;
+ if(type==="t")return String(value).trim().toLowerCase()===String(req).trim().toLowerCase();
+ const nums=parseNums(value);if(!nums.length||nums.some(Number.isNaN))return false;
+ const avg=nums.reduce((a,b)=>a+b,0)/nums.length;
+ if(type==="g"){const limit=parseFloat(req);return Number.isFinite(limit)&&avg>=limit}
+ const lim=bound(req);if(!lim)return false;const [lo,hi]=lim[0]<=lim[1]?lim:[lim[1],lim[0]];
+ return nums.every(n=>n>=lo&&n<=hi);
+}
+function newTest(k){const d=T[k];return{rows:Array.from({length:d.rows?.length||1},(_,i)=>({label:d.rows?.[i]||"",values:{},remark:""})),req:Object.fromEntries(d.cols.map((c,j)=>[j,c[1]])),progress:"Pending",technician:"",retests:0,thirdPartyStatus:"Not sent"}}
+function newSample(cat="Fabric"){
+ const tests={};ITEMS[cat].split(" ").forEach(k=>tests[k]=newTest(k));
+ return{id:"",category:cat,createdAt:Date.now(),info:{"Buyer Name":"","Supplier":"","Report No":"","Order No":"","Article No":"","Color Name":"","Cup Size":"","Composition":"","Lot / Invoice No":"","Sample Type":"Production","Log In Date":today(),"Report Date":today(),"Light Source":"D65"},selectedTests:[],tests,workflow:{stage:"Draft",rev:0,technician:"",checker:"",manager:"",reason:""},audit:[],revisions:[],thirdParty:false};
+}
+function getSample(sid){return db.samples.find(s=>s.id===sid)}
+function statusBadge(s){const r=sampleResult(s).status;return `<span class="badge ${r==="PASS"?"pass":r==="FAIL"?"fail":r==="RETEST REQUIRED"?"retest":"pending"}">${r}</span>`}
+function pageHead(title,desc,buttons=""){return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div><div class="actions">${buttons}</div></div>`}
+function metric(title,value,note=""){return `<div class="card metric"><span>${title}</span><b>${value}</b><span>${note}</span></div>`}
+function dashboard(){
+ const samples=db.samples,now=Date.now(),since=days=>samples.filter(s=>now-(s.createdAt||now)<=days*864e5),result=s=>sampleResult(s).status;
+ const testRecords=samples.flatMap(s=>(s.selectedTests||[]).map(k=>[s,k,testResult(s,k)]));
+ const passed=testRecords.filter(x=>x[2]==="PASS").length,failed=testRecords.filter(x=>x[2]==="FAIL").length,pending=testRecords.filter(x=>x[2]==="PENDING").length;
+ const approval=samples.filter(s=>["Submitted","Checked"].includes(s.workflow?.stage)).length,retest=testRecords.filter(([s,k])=>s.tests?.[k]?.progress==="Retest required"||s.tests?.[k]?.retests>0&&s.tests?.[k]?.progress!=="Complete").length,third=testRecords.filter(([s,k])=>s.tests?.[k]?.thirdPartyStatus&&s.tests?.[k]?.thirdPartyStatus!=="Not sent"&&s.tests?.[k]?.thirdPartyStatus!=="Complete").length;
+ const byBuyer={},byTech={},byTest={};
+ samples.forEach(s=>{const b=s.info?.["Buyer Name"]||"Unspecified buyer";byBuyer[b]??={total:0,fail:0};byBuyer[b].total++;if(result(s)==="FAIL")byBuyer[b].fail++;
+  Object.values(s.tests||{}).forEach(t=>{if(t.technician){byTech[t.technician]=(byTech[t.technician]||0)+1}});
+  (s.selectedTests||[]).forEach(k=>{const r=s.tests?.[k];if(r&&r.rows.some(row=>T[k].cols.some((c,j)=>c[1]&&row.values?.[j]&&judge(c[2],row.values[j],r.req?.[j]??c[1])===false)))byTest[T[k].title]=(byTest[T[k].title]||0)+1});
+ });
+ const bars=(obj)=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([k,v])=>`<div class="chartrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar"><i style="width:${Math.max(4,v/Math.max(1,...Object.values(obj))*100)}%"></i></div><b>${v}</b></div>`).join("")||`<p class="helper">Saved activity will appear here.</p>`;
+ const recent=[...samples].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,7);
+ return pageHead("Laboratory dashboard","Live operational view calculated from saved sample and report records.",`<button data-action="new-sample">+ Register sample</button>`)
+ +`<div class="grid metrics">${metric("Total reports",samples.length,"Saved report records")}${metric("Passed tests",passed,"Current measured results")}${metric("Failed tests",failed,"Current measured results")}${metric("Pending tests",pending,"Incomplete or awaiting data")}${metric("Awaiting approval",approval,"Submitted or checked")}${metric("Retests / third party",retest+" / "+third,"Retest required / external work")}</div>
+ <div class="grid two"><section class="card"><h3 class="section-title">Recent samples</h3>${recent.length?`<div class="tablewrap"><table><thead><tr><th>Sample ID</th><th>Buyer / article</th><th>Tests</th><th>Result</th><th>Workflow</th></tr></thead><tbody>${recent.map(s=>`<tr><td><button class="secondary small" data-open="${esc(s.id)}">${esc(s.id)}</button></td><td>${esc(s.info?.["Buyer Name"]||"—")}<br><span class="muted">${esc(s.info?.["Article No"]||"")} · ${esc(s.info?.["Color Name"]||"")}</span></td><td>${(s.selectedTests||[]).length}</td><td>${statusBadge(s)}</td><td>${esc(s.workflow?.stage||"Draft")}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No saved samples yet. Register the first sample to begin.</div>`}</section>
+ <section class="card"><h3 class="section-title">Weekly and monthly summary</h3><div class="summaryline"><span>This week <b>${since(7).length}</b> samples</span><span>This month <b>${since(30).length}</b> samples</span></div><div class="helper">Figures include all saved records, not only the current date range.</div><h3 class="section-title panel">Buyer-wise fail counts</h3>${bars(Object.fromEntries(Object.entries(byBuyer).map(([k,v])=>[k,v.fail])))}</section>
+ <section class="card"><h3 class="section-title">Test-wise failure trend</h3>${bars(byTest)}</section><section class="card"><h3 class="section-title">Technician workload</h3>${bars(byTech)}</section></div>`;
+}
+function samplesPage(){
+ const q=($("#sampleSearch")?.value||"").toLowerCase(),stage=$("#sampleStage")?.value||"",cat=$("#sampleCategory")?.value||"";
+ let list=[...db.samples].filter(s=>(!stage||s.workflow?.stage===stage)&&(!cat||s.category===cat)&&(!q||[s.id,s.category,...Object.values(s.info||{})].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ return pageHead("Samples & tests","Register samples, assign technicians, and enter measured results separately from buyer limits.",`<button data-action="new-sample">+ Register sample</button><button class="secondary" data-action="paste-order">Paste order sheet</button>`)
+ +`<div class="card"><div class="toolbar"><input class="control" id="sampleSearch" type="search" placeholder="Search ID, buyer, order, article, color…" value="${esc($("#sampleSearch")?.value||"")}"><select id="sampleCategory" class="control"><option value="">All categories</option>${Object.keys(ITEMS).map(x=>`<option ${cat===x?"selected":""}>${esc(x)}</option>`).join("")}</select><select id="sampleStage" class="control"><option value="">All workflow stages</option>${STAGES.map(x=>`<option ${stage===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="tablewrap"><table><thead><tr><th>Sample ID</th><th>Received</th><th>Category</th><th>Buyer / article / color</th><th>Test progress</th><th>Result</th><th>Workflow</th><th></th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${esc(s.id||"Not saved")}</b><br><span class="muted">${esc(s.info?.["Report No"]||"No report no.")}</span></td><td>${esc(dmy(s.info?.["Log In Date"]))}</td><td>${esc(s.category)}</td><td>${esc(s.info?.["Buyer Name"]||"—")}<br>${esc(s.info?.["Article No"]||"")} · ${esc(s.info?.["Color Name"]||"")}</td><td>${(s.selectedTests||[]).length} test(s) · ${Object.values(s.tests||{}).filter(t=>t.progress==="Complete").length} complete</td><td>${statusBadge(s)}</td><td>${esc(s.workflow?.stage||"Draft")}</td><td><button class="small" data-open="${esc(s.id)}">Open</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No samples match these filters.</td></tr>`}</tbody></table></div></div>${db.orderSheets.length?`<div class="card panel"><h3 class="section-title">Saved order sheets</h3><div class="tablewrap"><table><thead><tr><th>Category</th><th>Rows</th><th>Imported</th><th></th></tr></thead><tbody>${db.orderSheets.map(x=>`<tr><td>${esc(x.category)}</td><td>${x.rows.length}</td><td>${esc(new Date(x.importedAt||0).toLocaleDateString())}${x.legacy?" · legacy":""}</td><td><button class="secondary small" data-import-sheet="${esc(x.id)}">Register samples from sheet</button></td></tr>`).join("")}</tbody></table></div></div>`:""}`;
+}
+function reportsPage(){
+ const q=($("#reportSearch")?.value||"").toLowerCase(),res=$("#reportResult")?.value||"",stage=$("#reportWorkflow")?.value||"";
+ const list=[...db.samples].filter(s=>(!q||[s.id,s.info?.["Report No"],s.category,...Object.values(s.info||{})].join(" ").toLowerCase().includes(q))&&(!res||sampleResult(s).status===res)&&(!stage||s.workflow?.stage===stage)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+ return pageHead("Report history","Find saved reports, inspect approval state, prepare email, or print a report.",`<button class="secondary" data-action="csv-reports">Export CSV</button>`)
+ +`<div class="card"><div class="toolbar"><input class="control" id="reportSearch" type="search" placeholder="Search report, sample, buyer, order, article…" value="${esc($("#reportSearch")?.value||"")}"><select class="control" id="reportResult"><option value="">All results</option>${STATUS.map(x=>`<option ${res===x?"selected":""}>${x}</option>`).join("")}</select><select class="control" id="reportWorkflow"><option value="">All workflow</option>${STAGES.map(x=>`<option ${stage===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="tablewrap"><table><thead><tr><th>Report / sample ID</th><th>Buyer</th><th>Category</th><th>Test result</th><th>Workflow</th><th>Revision</th><th>Report date</th><th>Actions</th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${esc(s.info?.["Report No"]||"—")}</b><br>${esc(s.id)}</td><td>${esc(s.info?.["Buyer Name"]||"—")}</td><td>${esc(s.category)}</td><td>${statusBadge(s)}</td><td>${esc(s.workflow?.stage||"Draft")}</td><td>${Number(s.workflow?.rev||0)}</td><td>${esc(dmy(s.info?.["Report Date"]))}</td><td><button class="small" data-open="${esc(s.id)}">Open</button> <button class="secondary small" data-print="${esc(s.id)}">PDF / Print</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No saved reports match.</td></tr>`}</tbody></table></div></div>`;
+}
+function productionPage(){
+ const rows=[...db.production].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ return pageHead("Production tracking","Paste production rows from Excel to track new and repeat orders through sample collection.",`<button class="secondary" data-action="production-export">Export CSV</button>`)
+ +`<div class="grid two"><section class="card"><h3 class="section-title">Import production rows</h3><div class="field"><label>Production date for rows without a date</label><input id="prodDate" type="date" value="${today()}"></div><div class="field panel"><label>Paste rows with a header (Order, Article, Color required)</label><textarea id="prodPaste" rows="6" placeholder="Date&#9;Order No&#9;Article No&#9;Color&#9;Customer&#9;Size&#9;Cartons&#9;Quantity"></textarea></div><p class="helper">Paste tab-separated cells copied from Excel or Sheets. This standalone version does not parse uploaded XLSX workbooks.</p><button data-action="production-import">Import rows</button></section>
+ <section class="card"><h3 class="section-title">Daily production overview</h3><div class="summaryline"><span>Products tracked <b>${rows.length}</b></span><span>Not collected <b>${rows.filter(x=>x.status==="Not collected").length}</b></span><span>Collected <b>${rows.filter(x=>x.status==="Collected").length}</b></span></div><p class="helper">A matching Order + Article + Color on a prior date is labelled Repeat. Production records remain separate from laboratory results.</p></section></div>
+ <div class="card panel"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Order</th><th>Article</th><th>Color</th><th>Customer</th><th>Sizes</th><th>Cartons / qty</th><th>New / Repeat</th><th>Collection status</th><th></th></tr></thead><tbody>${rows.map((r,i)=>{const repeat=db.production.some((x,j)=>j!==db.production.indexOf(r)&&x.order===r.order&&x.article===r.article&&x.color===r.color&&x.date<r.date);return`<tr><td>${esc(dmy(r.date))}</td><td>${esc(r.order)}</td><td>${esc(r.article)}</td><td>${esc(r.color)}</td><td>${esc(r.buyer)}</td><td>${esc(r.size)}</td><td>${esc([r.cartons&&r.cartons+" cartons",r.quantity&&r.quantity+" pcs"].filter(Boolean).join(" / "))}</td><td><span class="badge">${repeat?"Repeat":"New"}</span></td><td><select data-prod-status="${esc(r.id)}">${["Not collected","Collected","Testing","Test report done"].map(v=>`<option ${v===(r.status||"Not collected")?"selected":""}>${v}</option>`).join("")}</select></td><td><button class="secondary small" data-prod-register="${esc(r.id)}">Register sample</button></td></tr>`}).join("")||`<tr><td colspan="10" class="empty">No production rows saved yet.</td></tr>`}</tbody></table></div></div>`;
+}
+function registerPage(kind){
+ const isEq=kind==="equipment",title=isEq?"Equipment management":"SOP management",list=isEq?db.equipment:db.sops;
+ const fields=isEq?[["id","Equipment ID"],["name","Name"],["model","Model"],["serial","Serial number"],["lastCalibration","Last calibration","date"],["nextCalibration","Next calibration due","date"],["status","Status","select:In use|Under maintenance|Out of service"],["maintenance","Maintenance records"],["certificate","Calibration certificate"]]:[["id","Document number"],["title","Title / test method"],["standard","Standard reference"],["revision","Revision number"],["effective","Effective date","date"],["attachment","Document attachment"]];
+ return pageHead(title,isEq?"Track calibration, maintenance, and operating status.":"Manage controlled test methods and linked standards.",`<button data-action="${isEq?"add-equipment":"add-sop"}">+ Add ${isEq?"equipment":"SOP"}</button>`)
+ +`<div class="card"><div class="tablewrap"><table><thead><tr>${fields.map(f=>`<th>${f[1]}</th>`).join("")}<th>${isEq?"Calibration alert":"Updated"}</th><th></th></tr></thead><tbody>${list.map((x,i)=>`<tr>${fields.map(([k])=>`<td>${["attachment","certificate"].includes(k)&&x[k]?`<a href="${esc(x[k].data)}" download="${esc(x[k].name)}">${esc(x[k].name)}</a>`:esc(x[k]||"—")}</td>`).join("")}<td>${isEq?calibrationAlert(x):esc(x.updatedAt?new Date(x.updatedAt).toLocaleDateString():"—")}</td><td><button class="secondary small" data-edit-reg="${kind}:${i}">Edit</button></td></tr>`).join("")||`<tr><td colspan="${fields.length+2}" class="empty">No ${isEq?"equipment":"SOP documents"} registered.</td></tr>`}</tbody></table></div><p class="helper">Attachments are stored locally in this browser. Keep files small and include them in a JSON backup.</p></div>`;
+}
+function calibrationAlert(x){if(x.status&&x.status!=="In use")return `<span class="warn-text">${esc(x.status)}</span>`;if(!x.nextCalibration)return"Due date not set";const delta=(new Date(x.nextCalibration)-new Date(today()))/864e5;return delta<0?`<span class="danger-text">Overdue ${Math.abs(Math.ceil(delta))} day(s)</span>`:delta<=30?`<span class="warn-text">Due in ${Math.ceil(delta)} day(s)</span>`:"Current"}
+function requirementsPage(){
+ const rows=db.requirements;
+ return pageHead("Buyer requirements","Maintain controlled acceptance limits by buyer, category, material, and test method.",`<button data-action="add-requirement">+ Add requirement</button>`)
+ +`<div class="card"><div class="tablewrap"><table><thead><tr><th>Buyer</th><th>Category</th><th>Material</th><th>Test method</th><th>Acceptance limit</th><th>Effective date</th><th>Reference</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${esc(r.buyer)}</td><td>${esc(r.category)}</td><td>${esc(r.material)}</td><td>${esc(T[r.test]?.title||r.test)}</td><td><b>${esc(r.limit)}</b></td><td>${esc(dmy(r.effective))}</td><td>${esc(r.reference)}</td><td><button class="secondary small" data-edit-req="${i}">Edit</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No buyer-specific requirements saved. Standard limits remain available in each test template.</td></tr>`}</tbody></table></div><p class="helper">Buyer-specific limits take precedence over template defaults only when the sample is opened or updated.</p></div>`;
+}
+function dataPage(){
+ return pageHead("Data protection & backup","Standalone records live in this browser profile. Export backups regularly.",`<button data-action="backup">Download JSON backup</button><button class="secondary" data-action="restore">Restore JSON</button>`)
+ +`<div class="grid two"><section class="card"><h3 class="section-title">Google Drive cloud backup</h3><p class="helper">Connect with Google to save timestamped JSON backups in a visible “MDE Laboratory Backups” folder in Drive. This needs a Google OAuth web client ID configured for this app’s HTTPS website origin. The client ID is not a password; no client secret belongs in this file.</p><div class="fieldgrid"><div class="field wide"><label for="driveClientId">Google OAuth client ID</label><input id="driveClientId" autocomplete="off" placeholder="1234567890-abc.apps.googleusercontent.com" value="${esc(localStorage.getItem("mde-lms-drive-client-id")||"")}"></div></div><div class="toolbar panel"><button class="secondary" data-action="drive-save-client">Save client ID</button><button data-action="drive-connect">Connect Google Drive</button><button class="success" data-action="drive-backup">Back up now</button></div><div class="toolbar"><button class="secondary" data-action="drive-refresh">Refresh Drive backups</button><select id="driveBackupSelect" aria-label="Google Drive backup">${driveBackups.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} · ${esc(new Date(f.modifiedTime).toLocaleString())}</option>`).join("")||'<option value="">No backups loaded</option>'}</select><button class="secondary" data-action="drive-restore" ${driveBackups.length?"":"disabled"}>Restore selected</button></div><p id="driveStatus" class="helper ${driveStatusError?"danger-text":"muted"}">${esc(driveStatus)}</p></section>
+ <section class="card"><h3 class="section-title">Automatic local backup</h3><label class="summaryline"><input id="autoBackup" type="checkbox" ${db.settings.autoBackup?"checked":""}> Keep a rolling backup in browser storage after each save</label><p class="helper">Automatic backup does not protect against device loss, browser profile removal, or concurrent edits. Download JSON backups to a separate secure location.</p><button class="secondary" data-action="backup">Download backup now</button></section>
+ <section class="card"><h3 class="section-title">Workspace inventory</h3><p>${db.samples.length} sample/report records · ${db.production.length} production rows · ${db.equipment.length} equipment records · ${db.sops.length} SOP records · ${db.requirements.length} buyer requirements · ${db.orderSheets.length} saved order sheets</p><p class="helper">Storage schema: ${STORE} (version ${db.version}). Recognized legacy reports, presets, saved order sheets, production rows, and other known data keys are retained in the backup.</p><button class="danger small" data-action="clear">Clear local data</button></section>
+ <section class="card"><h3 class="section-title">Audit history</h3><div class="tablewrap"><table><thead><tr><th>When</th><th>Actor role</th><th>Action</th><th>Sample</th><th>Reason</th></tr></thead><tbody>${db.audit.slice(0,100).map(a=>`<tr><td>${esc(new Date(a.at).toLocaleString())}</td><td>${esc(a.role)}</td><td>${esc(a.action)}</td><td>${esc(a.sampleId||"—")}</td><td>${esc(a.reason||"—")}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">Audit entries will appear after changes are saved.</td></tr>`}</tbody></table></div></section>
+ <section class="card"><h3 class="section-title">Recently deleted samples</h3>${db.trash.length?db.trash.map((s,i)=>`<p>${esc(s.id)} · ${esc(s.info?.["Report No"]||"")} <button class="secondary small" data-action="restore-trash" data-trash="${i}">Restore</button></p>`).join(""):`<p class="helper">Deleted samples are retained here until you clear local data.</p>`}</section>
+ <section class="card"><h3 class="section-title">Standalone limitations</h3><p class="helper">Role selection only changes the local interface flow. It is not authentication or an access-control boundary. There is no shared database, server-side authorization, concurrency control, or server audit log in this standalone file. A backend is required for secure multi-user operation.</p></section></div>`;
+}
+function render(){
+ const nav=$("#nav");$$("button[data-page]",nav).forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const root=$("#app");root.innerHTML=page==="dashboard"?dashboard():page==="samples"?samplesPage():page==="reports"?reportsPage():page==="production"?productionPage():page==="equipment"?registerPage("equipment"):page==="sops"?registerPage("sops"):page==="requirements"?requirementsPage():dataPage();
+}
+function persistSample(s,action="Saved sample"){
+ if(role()==="Viewer")return alert("Viewer role cannot save changes.");
+ if(!s.info["Report No"]?.trim())return alert("Enter a Report No before saving.");
+ const duplicate=db.samples.find(x=>x.id!==s.id&&String(x.info?.["Report No"]||"").trim().toLowerCase()===s.info["Report No"].trim().toLowerCase());
+ if(duplicate)return alert(`Report No ${s.info["Report No"]} is already used by sample ${duplicate.id}.`);
+ if(!s.id){db.seq++;s.id=`MDE-${new Date().getFullYear()}-${String(db.seq).padStart(5,"0")}`;s.createdAt=Date.now();db.samples.unshift(s)}
+ else{const i=db.samples.findIndex(x=>x.id===s.id);if(i<0)db.samples.unshift(s);else db.samples[i]=s}
+ if(s.productionId){const product=db.production.find(x=>x.id===s.productionId);if(product)product.status="Collected"}
+ log(action,s.id);return persist();
+}
+function applyBuyerLimit(s,k,j,base){
+ const buyer=(s.info["Buyer Name"]||"").trim().toLowerCase(),cat=s.category,material=(s.info.Composition||"").trim().toLowerCase();
+ const matches=db.requirements.filter(r=>(r.buyer.trim().toLowerCase()===buyer||r.buyer.trim()==="*")&&r.category===cat&&r.test===k&&Number(r.column)===j&&(!r.material||material.includes(r.material.trim().toLowerCase()))&&(!r.effective||r.effective<=today())).sort((a,b)=>(b.buyer.trim().toLowerCase()===buyer?1:0)-(a.buyer.trim().toLowerCase()===buyer?1:0)||String(b.effective||"").localeCompare(String(a.effective||"")));
+ return matches[0]?.limit||base;
+}
+function limitForSample(s,k,j,base){return s.requirementsSnapshot?s.tests?.[k]?.req?.[j]??base:applyBuyerLimit(s,k,j,base)}
+function openEditor(sample=null){
+ if(sample&&!canEditSample(sample))return alert("This role cannot edit the sample in its current workflow stage.");
+ if(!sample&&role()!=="Technician"&&role()!=="Manager")return alert("Only a Technician or Manager can register a sample.");
+ if(role()==="Viewer")return alert("Viewer role cannot register or edit samples.");
+ editingId=sample?.id||"";
+ let s=sample?JSON.parse(JSON.stringify(sample)):newSample();
+ $("#dialogTitle").textContent=sample?`Sample ${sample.id}`:"Register sample";
+ const editor=$("#sampleEditor");
+ const infoFields=["Buyer Name","Supplier","Report No","Order No","Article No","Color Name","Cup Size","Composition","Lot / Invoice No","Sample Type","Log In Date","Report Date","Light Source"];
+ function build(){
+  const cat=s.category;const keys=ITEMS[cat].split(" ");
+  editor.innerHTML=`<div class="fieldgrid">${infoFields.map(f=>`<div class="field"><label>${f}${["Buyer Name","Report No"].includes(f)?" *":""}</label><input data-info="${esc(f)}" value="${esc(s.info[f]||"")}" ${["Log In Date","Report Date"].includes(f)?'type="date"':""} ${["Buyer Name","Report No"].includes(f)?"required":""}></div>`).join("")}
+  <div class="field"><label>Product category *</label><select id="sampleCat">${Object.keys(ITEMS).map(x=>`<option ${x===cat?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+  <div class="field"><label>Technician assigned</label><input id="sampleTech" value="${esc(s.workflow.technician||"")}" placeholder="Technician name"></div><div class="field"><label>Sample ID</label><input value="${esc(s.id||"Generated on save")}" disabled></div></div>
+  <div class="panel"><h3 class="section-title">Tests on this sample</h3><div class="fieldgrid">${keys.map(k=>`<label class="summaryline"><input type="checkbox" data-test="${k}" ${s.selectedTests.includes(k)?"checked":""}> ${esc(T[k].title)}</label>`).join("")}</div></div>
+  <div class="panel"><h3 class="section-title">Test result entry</h3><div id="testForms"></div></div>`;
+  editor.querySelectorAll("[data-info]").forEach(el=>el.addEventListener("input",()=>s.info[el.dataset.info]=el.value));
+  $("#sampleCat",editor).addEventListener("change",ev=>{const old=s.category;s.category=ev.target.value;const nk=ITEMS[s.category].split(" ");s.selectedTests=s.selectedTests.filter(k=>nk.includes(k));nk.forEach(k=>s.tests[k]||(s.tests[k]=newTest(k)));build()});
+  $("#sampleTech",editor).addEventListener("input",ev=>s.workflow.technician=ev.target.value);
+  $$("[data-test]",editor).forEach(el=>el.addEventListener("change",()=>{if(el.checked){if(!s.tests[el.dataset.test])s.tests[el.dataset.test]=newTest(el.dataset.test);if(!s.selectedTests.includes(el.dataset.test))s.selectedTests.push(el.dataset.test)}else s.selectedTests=s.selectedTests.filter(k=>k!==el.dataset.test);buildTests()}));
+  buildTests();
+ }
+ function buildTests(){
+  const target=$("#testForms",editor);if(!target)return;
+  target.innerHTML=s.selectedTests.length?s.selectedTests.map(k=>{
+   const d=T[k],t=s.tests[k]||(s.tests[k]=newTest(k));
+   const progress=["Pending","In progress","Complete","Retest required","Third-party testing"].includes(t.progress)?t.progress:"Pending";
+   return `   <section class="card test-card"><div class="test-head"><div><h4>${esc(d.title)}</h4><small>Measured values are entered separately from the acceptance limit.</small></div><span class="badge">${esc(progress)}</span></div>
+   <div class="fieldgrid"><div class="field"><label>Technician</label><input data-meta="${k}:technician" value="${esc(t.technician||s.workflow.technician||"")}"></div><div class="field"><label>Progress</label><select data-meta="${k}:progress">${["Pending","In progress","Complete","Retest required","Third-party testing"].map(v=>`<option ${v===progress?"selected":""}>${v}</option>`).join("")}</select></div><div class="field"><label>Third-party status</label><select data-meta="${k}:thirdPartyStatus">${["Not sent","Sent","Testing","Complete"].map(v=>`<option ${v===(t.thirdPartyStatus||"Not sent")?"selected":""}>${v}</option>`).join("")}</select></div></div>
+   <div class="tablewrap panel"><table><thead><tr><th>${d.rows?"Test stage":d.multi?"Sample / lot":"Result field"}</th>${d.cols.map(c=>`<th>${esc(c[0])}<br><span class="muted">${c[1]?"Buyer limit / default":"Measured detail"}</span></th>`).join("")}<th>Row result</th></tr></thead><tbody>${t.rows.map((row,i)=>`<tr>${`<td>${esc(row.label||`Sample ${i+1}`)}</td>`}${d.cols.map((c,j)=>{const v=row.values?.[j]||"",req=limitForSample(s,k,j,t.req?.[j]??c[1]);return `<td><input data-value="${k}:${i}:${j}" value="${esc(v)}" placeholder="${c[2]==="t"?"Text result":"Measured result"}" aria-label="${esc(c[0])} measured result"><div class="helper">Limit: <b>${esc(req||"Not set")}</b> ${req!==c[1]?`<span class="muted">(template ${esc(c[1]||"—")})</span>`:""}</div>${c[2]==="n"||c[2]==="g"?`<small class="helper" data-average="${k}:${i}:${j}">${averageText(v)}</small>`:""}</td>`}).join("")}<td><span class="badge pending" data-row-status="${k}:${i}">PENDING</span></td></tr>`).join("")}</tbody><tfoot><tr><th>Acceptance limit</th>${d.cols.map((c,j)=>`<td><input data-req="${k}:${j}" value="${esc(limitForSample(s,k,j,t.req?.[j]??c[1]))}" aria-label="${esc(c[0])} acceptance limit"></td>`).join("")}<td></td></tr></tfoot></table></div>
+   ${d.multi?`<button class="secondary small panel" type="button" data-add-row="${k}">+ Add lot / sample row</button>`:""}
+   <div class="field panel"><label>Technician remarks</label><textarea data-remark="${k}">${esc(t.remarks||"")}</textarea></div>
+   </section>`;
+  }).join(""):`<p class="helper">Select one or more tests above. Each sample can contain multiple test methods.</p>`;
+  $$("[data-value]",target).forEach(el=>el.addEventListener("input",()=>{const[k,i,j]=el.dataset.value.split(":");s.tests[k].rows[+i].values[j]=el.value;const avg=$(`[data-average="${k}:${i}:${j}"]`,target);if(avg)avg.textContent=averageText(el.value);updateRowStatus(s,k,+i)}));
+  $$("[data-req]",target).forEach(el=>el.addEventListener("input",()=>{const[k,j]=el.dataset.req;s.tests[k].req[j]=el.value;const r=s.tests[k];r.rows.forEach((_,i)=>updateRowStatus(s,k,i))}));
+  $$("[data-meta]",target).forEach(el=>el.addEventListener("change",()=>{const[k,f]=el.dataset.meta.split(":");if(f==="progress"&&el.value==="Retest required"&&s.tests[k].progress!=="Retest required")s.tests[k].retests=Number(s.tests[k].retests||0)+1;s.tests[k][f]=el.value}));
+  $$("[data-remark]",target).forEach(el=>el.addEventListener("input",()=>s.tests[el.dataset.remark].remarks=el.value));
+  $$("[data-add-row]",target).forEach(el=>el.addEventListener("click",()=>{const k=el.dataset.addRow,d=T[k];s.tests[k].rows.push({label:`Sample ${s.tests[k].rows.length+1}`,values:{},remark:""});buildTests()}));
+  s.selectedTests.forEach(k=>s.tests[k].rows.forEach((_,i)=>updateRowStatus(s,k,i)));
+ }
+ function updateRowStatus(s,k,i){
+  const t=s.tests[k],d=T[k],row=t.rows[i];let has=false,fail=false,missing=false;
+  d.cols.forEach((c,j)=>{const req=limitForSample(s,k,j,t.req?.[j]??c[1]),v=String(row.values?.[j]||"").trim();if(c[2]==="t"&&!req)return;if(!req||!v){missing=true;return}has=true;if(judge(c[2],v,req)===false)fail=true});
+  const el=$(`[data-row-status="${k}:${i}"]`,editor);if(el){el.textContent=fail?"FAIL":missing||!has?"PENDING":"PASS";el.className=`badge ${fail?"fail":missing||!has?"pending":"pass"}`}
+ }
+ build();
+ $("#sampleDialog").showModal();
+ $("#sampleForm").onsubmit=ev=>{
+  ev.preventDefault();infoFields.forEach(f=>{const el=$(`[data-info="${CSS.escape(f)}"]`,editor);if(el)s.info[f]=el.value.trim()});
+  if(!s.info["Buyer Name"]||!s.info["Report No"])return alert("Buyer Name and Report No are required.");
+  if(!s.selectedTests.length)return alert("Select at least one test.");
+  if(sample&&!canEditSample(sample))return alert("This role cannot edit the sample in its current workflow stage.");
+  for(const k of s.selectedTests)T[k].cols.forEach((c,j)=>{s.tests[k].req[j]=applyBuyerLimit(s,k,j,s.tests[k].req?.[j]??c[1])});
+  s.requirementsSnapshot=true;
+  if(sample?.id&&["Approved","Report Issued"].includes(sample.workflow?.stage)){
+   if(role()!=="Manager")return alert("Approved reports are locked. A Manager must create a revision with a reason before editing.");
+   return alert("Use Create revision from the approval workflow before changing an approved report.");
+  }
+  const saved=persistSample(s,sample?"Updated sample":"Registered sample");if(saved){$("#sampleDialog").close();render()}
+ };
+}
+function updateRole(){
+ const r=$("#roleSelect").value;db.settings.role=r;$("#roleLabel").textContent=`Local interface role: ${r}`;persist(false);if(detailSampleId)renderSample(detailSampleId);else render();
+}
+function renderSample(sid){
+ detailSampleId=sid;
+ const s=getSample(sid);if(!s){alert("Sample record not found.");return}
+ const result=sampleResult(s),wf=s.workflow||{stage:"Draft",rev:0},lock=["Approved","Report Issued"].includes(wf.stage),can=canEditSample(s);
+ const timeline=STAGES.map((x,i)=>`<span class="step ${wf.stage===x?"current":STAGES.indexOf(wf.stage)>i?"done":""}">${x}</span>`).join("");
+ const controls=`${can&&wf.stage==="Draft"?`<button class="secondary" data-action="workflow" data-stage="Testing" data-id="${esc(s.id)}">Start testing</button>`:""}${can&&wf.stage==="Testing"?`<button class="secondary" data-action="workflow" data-stage="Submitted" data-id="${esc(s.id)}">Submit for checking</button>`:""}${wf.stage==="Submitted"&&(role()==="Checker"||role()==="Manager")?`<button class="secondary" data-action="workflow" data-stage="Checked" data-id="${esc(s.id)}">Mark checked</button>`:""}${wf.stage==="Checked"&&role()==="Manager"?`<button class="success" data-action="workflow" data-stage="Approved" data-id="${esc(s.id)}">Approve &amp; lock</button>`:""}${wf.stage==="Approved"&&role()==="Manager"?`<button class="success" data-action="workflow" data-stage="Report Issued" data-id="${esc(s.id)}">Issue report</button>`:""}${can?`<button data-action="edit-current" data-id="${esc(s.id)}">Edit sample / results</button>`:""}${can&&wf.stage==="Draft"&&role()==="Manager"?`<button class="danger small" data-action="delete-sample" data-id="${esc(s.id)}">Move to trash</button>`:""}${lock&&role()!=="Manager"?`<button disabled>Locked · ${esc(wf.stage)}</button>`:""}`;
+ const tests=(s.selectedTests||[]).map(k=>{const d=T[k],t=s.tests[k]||newTest(k);return `<section class="card test-card"><h3 class="section-title">${esc(d.title)}</h3><div class="tablewrap"><table><thead><tr><th>Stage / row</th>${d.cols.map(c=>`<th>${esc(c[0])}</th>`).join("")}<th>Row</th></tr></thead><tbody>${t.rows.map((r,i)=>`<tr><td>${esc(r.label||i+1)}</td>${d.cols.map((c,j)=>`<td><div><b>${esc(r.values?.[j]||"—")}</b></div><small class="muted">Acceptance: ${esc(limitForSample(s,k,j,t.req?.[j]??c[1]??"")||"—")}</small></td>`).join("")}<td>${rowResult(d,t,r,s,k)}</td></tr>`).join("")}</tbody></table></div><p class="helper">Technician: ${esc(t.technician||wf.technician||"Not assigned")} · Progress: ${esc(t.progress||"Pending")} · Third-party: ${esc(t.thirdPartyStatus||"Not sent")} · Retests: ${Number(t.retests||0)}</p>${t.remarks?`<p>${esc(t.remarks)}</p>`:""}</section>`}).join("");
+ $("#app").innerHTML=pageHead(`Sample ${esc(s.id)}`,`${esc(s.category)} · Report ${esc(s.info["Report No"]||"—")} · ${esc(wf.stage)}`,`${controls}<button class="secondary" data-print="${esc(s.id)}">PDF / Print</button><button class="secondary" data-action="email" data-id="${esc(s.id)}">Prepare email</button><button class="secondary" data-action="revise" data-id="${esc(s.id)}" ${role()!=="Manager"||!lock?"disabled":""}>Create revision</button>`)
+ +`<div class="card"><div class="steps">${timeline}</div><div class="summaryline"><b>Overall result:</b> ${statusBadge(s)}<span class="badge">Revision ${Number(wf.rev||0)}</span><span class="badge">Sample ID ${esc(s.id)}</span></div>${result.missing.length?`<div class="notice"><b>Missing requirements / results for manager review</b><ul>${result.missing.slice(0,18).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}<div class="fieldgrid panel">${INFO.map(f=>`<div><span class="muted">${esc(f)}</span><div><b>${esc(s.info?.[f]||"—")}</b></div></div>`).join("")}</div></div>
+ <div class="grid two panel"><div class="card"><h3 class="section-title">Assignments &amp; workflow</h3><p>Technician: <b>${esc(wf.technician||"Not assigned")}</b><br>Checker: <b>${esc(wf.checker||"Not assigned")}</b><br>Manager: <b>${esc(wf.manager||"Not assigned")}</b><br>Third-party work: <b>${Object.values(s.tests||{}).filter(t=>t.thirdPartyStatus!=="Not sent").length}</b> test(s)</p>${lock?`<div class="notice">Approved reports are locked. Changes require a new revision and a recorded reason.</div>`:""}<p class="helper">Role selection in standalone mode is not secure authentication; use a backend for enforceable permissions.</p></div><div class="card"><h3 class="section-title">Revision &amp; audit history</h3>${(s.revisions||[]).map((r,i)=>`<p><button class="secondary small" data-action="view-rev" data-id="${esc(s.id)}" data-rev="${i}">View prior revision ${Number(r.workflow?.rev||0)}</button> · ${esc(r.workflow?.reason||"No reason recorded")}</p>`).join("")||`<p class="muted">No prior revisions.</p>`}${(s.audit||[]).slice(-8).reverse().map(a=>`<p class="helper">${esc(new Date(a.at).toLocaleString())} · ${esc(a.action)} · ${esc(a.reason||"")}</p>`).join("")}</div></div>
+ <h3 class="section-title panel">Test results — actual values vs acceptance limits</h3>${tests}`;
+}
+function rowResult(d,t,row,s,k){
+ let missing=false,fail=false,has=false;d.cols.forEach((c,j)=>{const req=s?limitForSample(s,k,j,t.req?.[j]??c[1]??""):(t.req?.[j]??c[1]),v=row.values?.[j];if(c[2]==="t"&&!req)return;if(!req||!String(v||"").trim()){missing=true;return}has=true;if(judge(c[2],v,req)===false)fail=true});
+ return `<span class="badge ${fail?"fail":missing||!has?"pending":"pass"}">${fail?"FAIL":missing||!has?"PENDING":"PASS"}</span>`;
+}
+function workflow(sid,to){
+ const s=getSample(sid);if(!s)return;
+ if(role()==="Viewer")return alert("Viewer role cannot change workflow.");
+ const current=s.workflow.stage,manager=role()==="Manager",checker=role()==="Checker"||manager;
+ if(current==="Report Issued")return alert("Issued reports are locked. Create a new revision to make corrections.");
+ if(current==="Approved"&&to!=="Report Issued")return alert("Approved reports are locked. Create a new revision to make corrections.");
+ const next={Draft:"Testing",Testing:"Submitted",Submitted:"Checked",Checked:"Approved",Approved:"Report Issued"}[current];
+ if(next!==to)return alert(`Invalid workflow transition: ${current} → ${to}.`);
+ if(to==="Testing"&&role()!=="Technician"&&role()!=="Manager")return alert("Only a Technician or Manager can start testing.");
+ if(to==="Submitted"&&role()!=="Technician"&&role()!=="Manager")return alert("Only a Technician or Manager can submit a report.");
+ if(to==="Checked"&&!checker)return alert("Only a Checker or Manager can check reports.");
+ if((to==="Approved"||to==="Report Issued")&&!manager)return alert("Only a Manager can approve and issue reports.");
+ if(to==="Submitted"&&sampleResult(s).status!=="PASS"){if(!confirm(`Result is ${sampleResult(s).status}. Submit for review anyway? The incomplete items will be visible to the reviewer.`))return}
+ if(to==="Approved"&&!confirm(`Approve ${s.info["Report No"]} (${sampleResult(s).status}) and lock this revision?`))return;
+ s.workflow.stage=to;if(to==="Submitted")s.workflow.technician=s.workflow.technician||"Technician";if(to==="Checked")s.workflow.checker=role();if(to==="Approved"||to==="Report Issued")s.workflow.manager=role();
+ s.audit=s.audit||[];s.audit.push({at:new Date().toISOString(),action:`Workflow: ${current} → ${to}`,role:role()});log(`Workflow: ${current} → ${to}`,s.id);persist();renderSample(s.id);
+}
+function revise(sid){
+ const s=getSample(sid);if(role()!=="Manager")return alert("Only a Manager can create a revision.");
+ const reason=prompt("Enter the reason for this correction:");if(!reason?.trim())return;
+ const snapshot=JSON.parse(JSON.stringify(s));s.revisions=s.revisions||[];s.revisions.push(snapshot);s.workflow.rev=Number(s.workflow.rev||0)+1;s.workflow.stage="Draft";s.workflow.reason=reason.trim();s.workflow.checker="";s.workflow.manager="";
+ s.audit=s.audit||[];s.audit.push({at:new Date().toISOString(),action:`Revision ${s.workflow.rev} created`,reason:reason.trim(),role:role()});log(`Revision ${s.workflow.rev} created`,sid,reason.trim());persist();openEditor(s);
+}
+function buildPrint(s){
+ const result=sampleResult(s),w=s.workflow||{};
+ const tests=s.selectedTests.map(k=>{
+  const d=T[k],t=s.tests[k];
+  return `<section class="print-test"><h3>${esc(d.title)}</h3><table><thead><tr><th>Stage / row</th>${d.cols.map(c=>`<th>${esc(c[0])}<br>Acceptance limit</th>`).join("")}<th>Row result</th></tr></thead><tbody>${t.rows.map(r=>`<tr><td>${esc(r.label||"1")}</td>${d.cols.map((c,j)=>`<td>${esc(r.values?.[j]||"—")}<br>${esc(limitForSample(s,k,j,t.req?.[j]??c[1]??"")||"—")}</td>`).join("")}<td>${rowResult(d,t,r,s,k)}</td></tr>`).join("")}</tbody></table></section>`;
+ }).join("");
+ $("#printRoot").innerHTML=`<div><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #176b87;padding-bottom:8px"><div><strong style="font-size:18px">MDE LABORATORY MANAGEMENT SYSTEM</strong><div>Maheen Dizayn Etiket (BD) Unit-2 Ltd. · Testing Laboratory</div></div><b>TEST REPORT</b></div><h1>${esc(s.category)}</h1><div class="print-meta">${INFO.map(k=>`<div><b>${esc(k)}:</b> ${esc(s.info?.[k]||"—")}</div>`).join("")}<div><b>Sample ID:</b> ${esc(s.id)}</div><div><b>Revision:</b> ${Number(w.rev||0)}</div></div>${tests}<div class="final">FINAL RESULT: ${result.status} · WORKFLOW: ${esc(w.stage||"Draft")}</div>${result.missing.length?`<p><b>Missing / pending:</b> ${result.missing.map(esc).join("; ")}</p>`:""}<div class="print-foot"><div>Tested by: ${esc(w.technician||"________________")}<hr>Technician</div><div>Checked by: ${esc(w.checker||"________________")}<hr>Checker</div><div>Approved by: ${esc(w.manager||"________________")}<hr>Manager</div></div><p style="text-align:center;margin-top:28px">Report status: ${["Approved","Report Issued"].includes(w.stage)?"APPROVED":"NOT APPROVED — "+esc(w.stage||"Draft")}</p></div>`;
+ window.print();
+}
+function csvCell(v){let x=String(v??"");if(/^[=+\-@]/.test(x))x="'"+x;return`"${x.replace(/"/g,'""')}"`}
+function download(content,name,type="application/octet-stream"){
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function backup(){
+ const data={format:"MDE-LMS-backup",version:2,exportedAt:new Date().toISOString(),data:db};
+ download(JSON.stringify(data,null,2),`MDE-LMS-backup-${today()}.json`,"application/json");log("Downloaded JSON backup");persist(false);
+}
+function importSavedOrderSheet(sheetId){
+ const sheet=db.orderSheets.find(x=>x.id===sheetId);if(!sheet)return;
+ if(role()!=="Technician"&&role()!=="Manager")return alert("Only a Technician or Manager can register samples.");
+ if(!Object.hasOwn(ITEMS,sheet.category)||!Array.isArray(sheet.rows))return alert("This saved order sheet has an unsupported category or row format.");
+ const compact=x=>String(x||"").toLowerCase().replace(/\s+/g,"");
+ const signature=(cat,info)=>[cat,info["Order No"]||info["Lot No"],info["Article No"],info["Color Name"]].map(compact).join("|");
+ const known=new Set(db.samples.map(s=>signature(s.category,s.info||{})).filter(x=>x!=="|||"));
+ let added=0,skipped=0;
+ for(const row of sheet.rows){
+  const info={};INFO.forEach(field=>{if(row[field])info[field]=String(row[field]).trim()});
+  if(!info["Order No"]&&!info["Lot No"]&&!info["Article No"]&&!info["Color Name"]){skipped++;continue}
+  const sig=signature(sheet.category,info);if(known.has(sig)){skipped++;continue}
+  const s=newSample(sheet.category);s.info={...s.info,...info};db.seq++;s.id=`MDE-${new Date().getFullYear()}-${String(db.seq).padStart(5,"0")}`;
+  if(!s.info["Report No"])s.info["Report No"]=`SHEET-${today().replace(/-/g,"")}-${String(db.seq).padStart(5,"0")}`;
+  s.info["Log In Date"]=s.info["Log In Date"]||today();s.selectedTests=[];db.samples.unshift(s);known.add(sig);added++;
+ }
+ if(added){log(`Registered ${added} sample(s) from saved order sheet`,sheet.id);persist()}
+ render();alert(`${added} sample(s) registered; ${skipped} empty or duplicate row(s) skipped. Select tests before saving reports.`);
+}
+function importProductionRows(){
+ const grid=($("#prodPaste")?.value||"").trim().split(/\r?\n/).map(line=>line.split("\t").map(x=>x.trim()));
+ if(grid.length<2)return alert("Paste production rows including the heading row.");
+ const norm=x=>x.toLowerCase().replace(/[^a-z]/g,""),head=grid[0].map(norm),find=re=>head.findIndex(x=>re.test(x));
+ const col={date:find(/date/),order:find(/order|^po$/),article:find(/article|^art/),color:find(/colou?r/),buyer:find(/customer|buyer/),size:find(/^size/),phase:find(/phase/),cartons:find(/carton|box/),quantity:find(/quantity|^qty$|pieces/)};
+ if(col.order<0||col.article<0||col.color<0)return alert("The heading row must include Order, Article, and Color.");
+ const fallback=$("#prodDate").value||today(),compact=x=>String(x||"").toLowerCase().replace(/\s+/g,"");
+ let added=0,updated=0,skipped=0;
+ for(const line of grid.slice(1)){
+  if(!line.some(Boolean))continue;
+  const date=col.date>=0&&/^\d{4}-\d\d-\d\d$/.test(line[col.date]||"")?line[col.date]:fallback;
+  const r={date,order:line[col.order]||"",article:line[col.article]||"",color:line[col.color]||"",buyer:col.buyer>=0?line[col.buyer]||"":"",size:col.size>=0?line[col.size]||"":"",phase:col.phase>=0?line[col.phase]||"":"",cartons:col.cartons>=0?Number(line[col.cartons])||0:0,quantity:col.quantity>=0?Number(line[col.quantity])||0:0};
+  if(!r.order||!r.article||!r.color){skipped++;continue}
+  const existing=db.production.find(x=>x.date===date&&compact(x.order)===compact(r.order)&&compact(x.article)===compact(r.article)&&compact(x.color)===compact(r.color));
+  if(existing){existing.buyer=r.buyer||existing.buyer;existing.size=[...new Set([...(existing.size||"").split(", "),...(r.size||"").split(", ")].filter(Boolean))].join(", ");existing.phase=r.phase||existing.phase;existing.cartons=Math.max(+existing.cartons||0,r.cartons);existing.quantity=Math.max(+existing.quantity||0,r.quantity);updated++}
+  else{db.production.unshift({id:`PROD-${Date.now()}-${db.production.length+added}`,...r,status:"Not collected"});added++}
+ }
+ if(!added&&!updated)return alert("No valid production rows found.");
+ log(`Production import: ${added} added, ${updated} updated`);persist();render();alert(`${added} new production row(s), ${updated} updated, ${skipped} incomplete row(s) skipped.`);
+}
+function registerProductionSample(prodId){
+ const p=db.production.find(x=>x.id===prodId);if(!p)return;
+ if(role()!=="Technician"&&role()!=="Manager")return alert("Only a Technician or Manager can register a production sample.");
+ const cat=prompt(`Category for ${p.order} / ${p.article} / ${p.color}:`, "Fabric");if(!Object.hasOwn(ITEMS,cat))return alert("Unknown category.");
+ const s=newSample(cat);s.productionId=p.id;s.info["Report No"]=`PROD-${today().replace(/-/g,"")}-${String(db.seq+1).padStart(4,"0")}`;s.info["Order No"]=p.order;s.info["Article No"]=p.article;s.info["Color Name"]=p.color;s.info["Buyer Name"]=p.buyer;s.info["Cup Size"]=p.size;s.info["Sample Type"]="Production";s.info["Log In Date"]=p.date||today();openEditor(s);
+}
+const DRIVE_CLIENT_KEY="mde-lms-drive-client-id",DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
+function driveMessage(message,error=false){driveStatus=message;driveStatusError=error;const node=$("#driveStatus");if(node){node.textContent=message;node.classList.toggle("danger-text",error);node.classList.toggle("muted",!error)}}
+function driveClientId(){return localStorage.getItem(DRIVE_CLIENT_KEY)||""}
+async function requestDriveAccess(){
+ const id=driveClientId();if(!id)throw new Error("Save a Google OAuth client ID first.");
+ if(location.protocol!=="https:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")throw new Error("Google Drive sign-in needs HTTPS. Open this app from GitHub Pages or another HTTPS site; file:// and raw GitHub file views are not supported.");
+ if(driveToken&&driveTokenExpiry>Date.now()+60000)return driveToken;
+ if(!window.google?.accounts?.oauth2)throw new Error("Google sign-in is still loading or blocked. Refresh the page and try again.");
+ return new Promise((resolve,reject)=>{
+  const client=google.accounts.oauth2.initTokenClient({client_id:id,scope:DRIVE_SCOPE,include_granted_scopes:true,callback:result=>{
+   if(result.error||!result.access_token){reject(new Error(result.error_description||result.error||"Google did not return an access token."));return}
+   driveToken=result.access_token;driveTokenExpiry=Date.now()+(Number(result.expires_in)||3600)*1000;localStorage.setItem("mde-lms-drive-authorized-client",id);resolve(driveToken)
+  },error_callback:error=>reject(new Error(error.message||error.type||"Google sign-in popup failed."))});
+  client.requestAccessToken({prompt:localStorage.getItem("mde-lms-drive-authorized-client")===id?"":"consent"});
+ });
+}
+async function driveRequest(url,options={}){
+ const token=await requestDriveAccess(),response=await fetch(url,{...options,headers:{Authorization:`Bearer ${token}`,...options.headers}});
+ const text=await response.text();let result=null;try{result=text?JSON.parse(text):null}catch{result=text}
+ if(!response.ok)throw new Error(result?.error?.message||result?.error_description||`Google Drive request failed (${response.status}).`);
+ return result
+}
+async function findDriveFolder(){
+ const q=encodeURIComponent("name='MDE Laboratory Backups' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+ const found=await driveRequest(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&pageSize=100&fields=files(id,name)`);
+ if(found.files?.length)return found.files[0].id;
+ const folder=await driveRequest("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"MDE Laboratory Backups",mimeType:"application/vnd.google-apps.folder"})});
+ if(!folder?.id)throw new Error("Google Drive did not create the backup folder.");
+ return folder.id
+}
+async function refreshDriveBackups(){
+ const folderId=await findDriveFolder(),q=encodeURIComponent(`'${folderId}' in parents and mimeType='application/json' and trashed=false`);
+ const result=await driveRequest(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&pageSize=100&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime)`);
+ driveBackups=result.files||[];driveMessage(driveBackups.length?`Connected. Found ${driveBackups.length} backup file(s) in Google Drive.`:"Connected. No backups found in the MDE Laboratory Backups folder.");render()
+}
+async function uploadDriveBackup(){
+ const folderId=await findDriveFolder(),stamp=new Date().toISOString().replace(/[:.]/g,"-"),name=`MDE-LMS-backup-${stamp}.json`;
+ const content=JSON.stringify({format:"MDE-LMS-backup",version:2,exportedAt:new Date().toISOString(),data:db},null,2),boundary=`mde-lms-${Date.now()}`;
+ const body=new Blob([`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name,mimeType:"application/json",parents:[folderId]})}\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${content}\r\n--${boundary}--`],{type:`multipart/related; boundary=${boundary}`});
+ const result=await driveRequest("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${boundary}`},body});
+ if(!result?.id)throw new Error("Google Drive did not confirm the uploaded backup.");
+ driveMessage(`Backup saved to Google Drive: ${name}`);await refreshDriveBackups()
+}
+async function restoreDriveBackup(fileId){
+ const file=driveBackups.find(x=>x.id===fileId);if(!file)return driveMessage("Choose a backup file first.",true);
+ const payload=await driveRequest(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+ acceptBackupPayload(payload);$("#restoreDialog").showModal();driveMessage(`Validated Drive backup: ${file.name}. Review it in the restore dialog before applying.`)
+}
+function acceptBackupPayload(input){
+ let payload=input?.format==="MDE-LMS-backup"?input.data:input;
+ if(payload&&payload.reports&&typeof payload.reports==="object"&&!Array.isArray(payload.samples)){
+ const converted=defaultDB();converted.legacyData=payload;for(const [no,r] of Object.entries(payload.reports))if(r?.info)converted.samples.push(legacySample(no,r));
+ converted.production=productionFromLegacy(payload["lms:prod"],payload["lms:prodmark"]||{});
+ for(const [key,value] of Object.entries(payload))if(key.startsWith("sheet:")&&value?.rows&&Array.isArray(value.rows))converted.orderSheets.push({id:`LEGACY-${key}`,category:key.slice(6),fields:value.fields||[],rows:value.rows,importedAt:Date.now(),legacy:true});
+ converted.seq=converted.samples.length;payload={...converted,seq:converted.seq};
+ }
+ if(!payload||!Array.isArray(payload.samples)||!Array.isArray(payload.equipment)||!Array.isArray(payload.sops)||!Array.isArray(payload.requirements)||!Array.isArray(payload.audit||[])||!Array.isArray(payload.orderSheets||[])||!Array.isArray(payload.production||[]))throw new Error("Missing required data arrays.");
+ const ids=new Set(),reports=new Set();let duplicateSampleIds=0,duplicateReportNos=0;for(const s of payload.samples){if(!s||typeof s.id!=="string"||!s.info||!Object.hasOwn(ITEMS,s.category)||!Array.isArray(s.selectedTests)||!s.tests||typeof s.tests!=="object")throw new Error("A sample record has an invalid shape.");const id=s.id.trim().toLowerCase();if(ids.has(id))duplicateSampleIds++;ids.add(id);const report=String(s.info["Report No"]||"").trim().toLowerCase();if(report&&reports.has(report))duplicateReportNos++;if(report)reports.add(report);if(s.selectedTests.some(k=>!T[k]))throw new Error(`Unknown test in sample ${s.id}.`)}
+ for(const [name,list] of [["equipment",payload.equipment],["SOP",payload.sops]])for(const r of list)if(!r||typeof r.id!=="string"||!r.id.trim())throw new Error(`Invalid ${name} record.`);
+ for(const r of payload.requirements){if(!r||!r.buyer||!Object.hasOwn(T,r.test)||!Number.isInteger(+r.column)||!T[r.test].cols[+r.column]||!String(r.limit||"").trim())throw new Error("Invalid buyer requirement record.")}
+ for(const s of payload.orderSheets||[])if(!s||typeof s.id!=="string"||!Object.hasOwn(ITEMS,s.category)||!Array.isArray(s.rows))throw new Error("Invalid saved order sheet.");
+ restorePayload=payload;const warnings=[duplicateReportNos?`${duplicateReportNos} duplicate Report No value(s)`:"",duplicateSampleIds?`${duplicateSampleIds} duplicate sample ID(s)`:""].filter(Boolean);
+ $("#restoreMessage").innerHTML=`Validated ${payload.samples.length} samples, ${payload.equipment.length} equipment records, ${payload.sops.length} SOP records, and ${payload.requirements.length} buyer requirements. Existing records and duplicate entries will be skipped; nothing is overwritten.${warnings.length?` <span class="warn-text">The backup itself contains ${warnings.join(" and ")}.</span>`:""}`;$("#restoreApply").disabled=false;
+}
+function parseBackup(file){
+ const reader=new FileReader();reader.onload=()=>{try{acceptBackupPayload(JSON.parse(reader.result))}catch(err){restorePayload=null;$("#restoreMessage").innerHTML=`<span class="danger-text">Backup rejected: ${esc(err.message||"invalid JSON")}</span>`;$("#restoreApply").disabled=true}};
+ reader.readAsText(file);
+}
+function mergeBackup(x){
+ if(!restorePayload)return;let dup=0,dupReports=0,added=0;
+ for(const k of ["samples","equipment","sops","requirements","orderSheets","production"]){const current=db[k]||(db[k]=[]),incoming=restorePayload[k]||[],key=v=>k==="requirements"?[v.buyer,v.category,v.material,v.test,v.column,v.effective].join("|").toLowerCase():String(v.id||"").toLowerCase(),have=new Set(current.map(key)),reportNos=new Set(k==="samples"?current.map(v=>String(v.info?.["Report No"]||"").trim().toLowerCase()).filter(Boolean):[]);incoming.forEach(v=>{const id=key(v),report=String(v.info?.["Report No"]||"").trim().toLowerCase();if(have.has(id)){dup++;return}if(k==="samples"&&report&&reportNos.has(report)){dup++;dupReports++;return}current.push(v);have.add(id);if(report)reportNos.add(report);added++})}
+ db.legacyData={...db.legacyData,...(restorePayload.legacyData||{})};
+ const auditHave=new Set(db.audit.map(a=>a.id).filter(Boolean));for(const a of restorePayload.audit||[])if(a.id&&!auditHave.has(a.id)){db.audit.push(a);auditHave.add(a.id)}
+ db.seq=Math.max(db.seq||0,restorePayload.seq||0);log(`Restored backup: ${added} added, ${dup} duplicates skipped`);persist();$("#restoreDialog").close();restorePayload=null;render();
+ alert(`Restore complete: ${added} record(s) added; ${dup} duplicate(s) skipped${dupReports?` (${dupReports} due to a Report No already in this workspace or backup)`:""}. No existing records were overwritten.`);
+}
+function parseTSV(text){
+ const lines=text.trim().split(/\r?\n/).map(x=>x.split("\t"));if(lines.length<2)return[];
+ const norm=x=>x.toLowerCase().replace(/[^a-z]/g,""),head=lines[0].map(norm),map={
+  "Buyer Name":["buyer","buyername","customer"],"Supplier":["supplier"],"Report No":["reportno","reportnumber"],"Order No":["order","orderno","ponumber"],"Article No":["article","articleno"],"Color Name":["color","colorname"],"Cup Size":["size","cupsize"],"Composition":["composition"],"Lot / Invoice No":["lot","lotno","invoice","invoiceno"],"Log In Date":["date","receiveddate"],"Sample Type":["sampletype","stage"]
+ };
+ const cols=Object.entries(map).map(([field,aliases])=>[field,head.findIndex(h=>aliases.includes(h))]).filter(x=>x[1]>=0);
+ return lines.slice(1).filter(row=>row.some(Boolean)).map(row=>{const info={};cols.forEach(([f,i])=>{if(row[i])info[f]=row[i]});return info}).filter(x=>x["Buyer Name"]||x["Order No"]||x["Article No"]);
+}
+function addOrderPaste(){
+ const box=prompt("Paste order-sheet rows copied from Excel or Google Sheets, including the header row:");if(!box)return;
+ const rows=parseTSV(box);if(!rows.length)return alert("Could not find rows with recognizable buyer, order, or article headings.");
+ const cat=prompt(`Category for these ${rows.length} rows:\n${Object.keys(ITEMS).join(", ")}`,"Fabric");if(!Object.hasOwn(ITEMS,cat))return alert("Unknown category.");
+ db.orderSheets.push({id:`SHEET-${Date.now()}`,category:cat,fields:[...new Set(rows.flatMap(r=>Object.keys(r)))],rows:JSON.parse(JSON.stringify(rows)),importedAt:Date.now()});
+ const compact=x=>String(x||"").toLowerCase().replace(/\s+/g,""),known=new Set(db.samples.map(s=>[s.category,s.info?.["Order No"]||s.info?.["Lot No"],s.info?.["Article No"],s.info?.["Color Name"]].map(compact).join("|")));
+ let added=0,skipped=0;rows.forEach(info=>{const key=[cat,info["Order No"]||info["Lot No"],info["Article No"],info["Color Name"]].map(compact).join("|"),hasKey=!!(info["Order No"]||info["Lot No"]||info["Article No"]||info["Color Name"]);if(hasKey&&known.has(key)){skipped++;return}if(hasKey)known.add(key);const s=newSample(cat);s.info={...s.info,...info};s.selectedTests=[];s.id=`MDE-${new Date().getFullYear()}-${String(++db.seq).padStart(5,"0")}`;if(!s.info["Report No"])s.info["Report No"]=`IMPORT-${today().replace(/-/g,"")}-${String(db.seq).padStart(5,"0")}`;s.info["Log In Date"]=s.info["Log In Date"]||today();db.samples.unshift(s);added++});
+ log(`Imported ${added} order-sheet sample(s)`);persist();render();alert(`${added} sample(s) registered; ${skipped} duplicate row(s) skipped. Select tests before reports are issued.`);
+}
+function registerAction(kind,index=-1){
+ if(role()!=="Manager")return alert("Only a Manager can edit equipment and SOP registers.");
+ const isEq=kind==="equipment",arr=isEq?db.equipment:db.sops,old=index>=0?arr[index]:{};
+ const fields=isEq?[["id","Equipment ID"],["name","Name"],["model","Model"],["serial","Serial number"],["lastCalibration","Last calibration","date"],["nextCalibration","Next calibration due","date"],["status","Status","select:In use|Under maintenance|Out of service"],["maintenance","Maintenance records","textarea"],["certificate","Calibration certificate","file"]]:[["id","Document number"],["title","Title / test method"],["standard","Standard reference"],["revision","Revision number"],["effective","Effective date","date"],["attachment","Document attachment","file"]];
+ $("#registerTitle").textContent=`${index<0?"Add":"Edit"} ${isEq?"equipment":"SOP record"}`;
+ $("#registerFields").innerHTML=fields.map(([k,label,type])=>{
+  const val=old[k],ctrl=type==="file"?`<input data-reg="${k}" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"><small class="helper">${val?`Current: ${esc(val.name)}`:"PDF, Word, or image · max 2 MB"}</small>`:type?.startsWith("select:")?`<select data-reg="${k}">${type.slice(7).split("|").map(x=>`<option ${x===(val||"In use")?"selected":""}>${esc(x)}</option>`).join("")}</select>`:type==="textarea"?`<textarea data-reg="${k}" placeholder="Add dated maintenance entries; keep previous notes when updating">${esc(val||"")}</textarea>`:`<input data-reg="${k}" ${type==="date"?'type="date"':""} value="${esc(val||"")}" ${k==="id"?"required":""}>`;
+  return `<div class="field ${k==="maintenance"?"wide":""}"><label>${label}${k==="id"?" *":""}</label>${ctrl}</div>`
+ }).join("");
+ $("#registerDialog").showModal();
+ $("#registerForm").onsubmit=async ev=>{
+  ev.preventDefault();const out={...old};
+  for(const [k] of fields){const el=$(`[data-reg="${k}"]`);if(!el)continue;if(el.type==="file"){if(el.files[0]){if(el.files[0].size>2*1024*1024)return alert("Keep document attachments under 2 MB in standalone storage.");out[k]={name:el.files[0].name,data:await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(el.files[0])})}}}else out[k]=el.value.trim()}
+  if(!out.id?.trim())return alert("A unique ID / document number is required.");
+  if(arr.some((x,i)=>i!==index&&x.id.toLowerCase()===out.id.toLowerCase()))return alert("That ID is already registered.");
+  if(!isEq&&old.id&&old.revision!==out.revision)out.history=[...(old.history||[]),{...old}];
+  if(isEq&&!out.status)out.status="In use";
+  out.updatedAt=Date.now();if(index<0)arr.push(out);else arr[index]=out;log(`${isEq?"Equipment":"SOP"} ${index<0?"created":"updated"}`,out.id);persist();$("#registerDialog").close();render();
+ };
+}
+function requirementAction(index=-1){
+ if(role()!=="Manager")return alert("Only a Manager can edit buyer requirements.");
+ const old=index>=0?db.requirements[index]:{},q={...old,id:old.id||`REQ-${Date.now()}-${Math.random().toString(36).slice(2,7)}`};
+ q.buyer=prompt("Buyer:",old.buyer||"")??null;if(q.buyer===null)return;
+ q.category=prompt("Product category:",old.category||"Fabric");if(!Object.hasOwn(ITEMS,q.category))return alert("Unknown category.");
+ q.test=prompt(`Test key (${ITEMS[q.category].split(" ").join(", ")}):`,old.test||"");if(!T[q.test]||!ITEMS[q.category].split(" ").includes(q.test))return alert("Choose a test method in this category.");
+ q.column=prompt(`Column number, starting at 1:\n${T[q.test].cols.map((c,i)=>`${i+1}. ${c[0]}`).join("\n")}`,String((old.column||0)+1));if(!q.column||!T[q.test].cols[+q.column-1])return alert("Invalid result column.");
+ q.column=+q.column-1;q.material=prompt("Material:",old.material||"")??"";q.limit=prompt("Acceptance limit:",old.limit||T[q.test].cols[q.column][1])??"";q.effective=prompt("Effective date (YYYY-MM-DD):",old.effective||today())??"";q.reference=prompt("Requirement reference:",old.reference||"")??"";
+ if(!q.buyer.trim()||!q.limit.trim())return alert("Buyer and acceptance limit are required.");
+ if(index<0)db.requirements.push(q);else db.requirements[index]=q;log("Buyer requirement saved",q.buyer);persist();render();
+}
+$("#nav").addEventListener("click",ev=>{const b=ev.target.closest("[data-page]");if(!b)return;detailSampleId="";page=b.dataset.page;render()});
+$("#roleSelect").addEventListener("change",updateRole);
+document.addEventListener("click",async ev=>{
+ const close=ev.target.closest("[data-close]");if(close){close.closest("dialog").close();return}
+ const open=ev.target.closest("[data-open]");if(open){renderSample(open.dataset.open);return}
+ const print=ev.target.closest("[data-print]");if(print){const s=getSample(print.dataset.print);if(s)buildPrint(s);return}
+ const ed=ev.target.closest("[data-edit-reg]");if(ed){const [kind,index]=ed.dataset.editReg.split(":");registerAction(kind,+index);return}
+ const req=ev.target.closest("[data-edit-req]");if(req){requirementAction(+req.dataset.editReq);return}
+ const rev=ev.target.closest("[data-action='view-rev']");if(rev){const s=getSample(rev.dataset.id),snap=s?.revisions?.[+rev.dataset.rev];if(snap)renderSampleSnapshot(snap);return}
+ const savedSheet=ev.target.closest("[data-import-sheet]");if(savedSheet){importSavedOrderSheet(savedSheet.dataset.importSheet);return}
+ const prodRegister=ev.target.closest("[data-prod-register]");if(prodRegister){registerProductionSample(prodRegister.dataset.prodRegister);return}
+ const btn=ev.target.closest("[data-action]");if(!btn)return;
+ const a=btn.dataset.action;
+ if(a==="drive-save-client"){
+  const id=$("#driveClientId")?.value.trim()||"";if(!id.endsWith(".apps.googleusercontent.com"))return driveMessage("Enter a valid Google OAuth client ID ending in .apps.googleusercontent.com.",true);
+  try{localStorage.setItem(DRIVE_CLIENT_KEY,id);if(localStorage.getItem("mde-lms-drive-authorized-client")!==id){driveToken="";driveTokenExpiry=0}driveMessage("Client ID saved in this browser. Connect Google Drive to authorize backups.")}catch(err){driveMessage(`Could not save the client ID: ${err.message}`,true)}return
+ }
+ if(a==="drive-connect"){try{await requestDriveAccess();driveMessage("Google Drive connected for this browser session. Access token stays in memory.")}catch(err){driveMessage(err.message,true)}return}
+ if(a==="drive-backup"){try{driveMessage("Connecting to Google Drive…");await requestDriveAccess();driveMessage("Uploading backup…");await uploadDriveBackup()}catch(err){driveMessage(`Drive backup failed: ${err.message}`,true)}return}
+ if(a==="drive-refresh"){try{driveMessage("Checking Google Drive…");await requestDriveAccess();await refreshDriveBackups()}catch(err){driveMessage(`Could not list Drive backups: ${err.message}`,true)}return}
+ if(a==="drive-restore"){try{const id=$("#driveBackupSelect")?.value;if(!id)return driveMessage("Select a Drive backup first.",true);driveMessage("Downloading and validating backup…");await requestDriveAccess();await restoreDriveBackup(id)}catch(err){driveMessage(`Could not restore the Drive backup: ${err.message}`,true)}return}
+ if(a==="new-sample")openEditor();
+ if(a==="edit-current")openEditor(getSample(btn.dataset.id));
+ if(a==="workflow")workflow(btn.dataset.id,btn.dataset.stage);
+ if(a==="revise")revise(btn.dataset.id);
+ if(a==="delete-sample"){
+  if(role()!=="Manager")return alert("Only a Manager can move samples to trash.");
+  const i=db.samples.findIndex(s=>s.id===btn.dataset.id),s=db.samples[i];
+  if(i>=0&&s&&confirm(`Move sample ${s.id} to Recently deleted? You can restore it from Data & backup.`)){
+   db.trash.unshift(JSON.parse(JSON.stringify(s)));db.trash=db.trash.slice(0,100);db.samples.splice(i,1);log("Moved sample to trash",s.id);persist();page="samples";render();
+  }
+ }
+ if(a==="restore-trash"){
+  const i=+btn.dataset.trash,s=db.trash[i];if(!s)return;
+  if(db.samples.some(x=>x.id===s.id))return alert("A sample with that ID already exists.");
+  db.samples.unshift(s);db.trash.splice(i,1);log("Restored sample from trash",s.id);persist();render();
+ }
+ if(a==="paste-order")addOrderPaste();
+ if(a==="backup")backup();
+ if(a==="production-import")importProductionRows();
+ if(a==="production-export"){const data=[["Date","Order No","Article No","Color","Buyer","Size","Phase","Cartons","Quantity","Status"],...db.production.map(x=>[x.date,x.order,x.article,x.color,x.buyer,x.size,x.phase,x.cartons,x.quantity,x.status])];download("\ufeff"+data.map(r=>r.map(csvCell).join(",")).join("\r\n"),`MDE-production-${today()}.csv`,"text/csv")}
+ if(a==="restore"){$("#restoreDialog").showModal();$("#restoreApply").disabled=true}
+ if(a==="add-equipment")registerAction("equipment");
+ if(a==="add-sop")registerAction("sops");
+ if(a==="add-requirement")requirementAction();
+ if(a==="email"){const s=getSample(btn.dataset.id);if(!s)return;const to=prompt("Recipient email address (optional):","");const subj=encodeURIComponent(`Laboratory test report ${s.info["Report No"]} - ${s.category}`),body=encodeURIComponent(`Report ${s.info["Report No"]} is available. Sample ID: ${s.id}. Current result: ${sampleResult(s).status}. Attach the PDF after printing.`);location.href=`mailto:${encodeURIComponent(to||"")}?subject=${subj}&body=${body}`}
+ if(a==="csv-reports"){const data=[["Sample ID","Report No","Buyer","Category","Order No","Article No","Color","Result","Workflow","Revision","Report Date"],...db.samples.map(s=>[s.id,s.info["Report No"],s.info["Buyer Name"],s.category,s.info["Order No"],s.info["Article No"],s.info["Color Name"],sampleResult(s).status,s.workflow.stage,s.workflow.rev,s.info["Report Date"]])];download("\ufeff"+data.map(r=>r.map(csvCell).join(",")).join("\r\n"),`MDE-reports-${today()}.csv`,"text/csv")}
+ if(a==="clear"){if(role()!=="Manager")return alert("Only Manager can clear local data.");if(confirm("Delete ALL application data in this browser? Download a backup first. This cannot be undone.")){db=defaultDB();persist();render()}}
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="sampleSearch")render();if(ev.target.id==="reportSearch")render()});
+document.addEventListener("change",ev=>{if(["sampleCategory","sampleStage","reportResult","reportWorkflow"].includes(ev.target.id))render();if(ev.target.id==="autoBackup"){db.settings.autoBackup=ev.target.checked;persist();render()}if(ev.target.dataset.prodStatus){const p=db.production.find(x=>x.id===ev.target.dataset.prodStatus);if(p){p.status=ev.target.value;log(`Production status: ${p.status}`,p.id);persist();render()}}});
+$("#restoreFile").addEventListener("change",ev=>{restorePayload=null;$("#restoreApply").disabled=true;if(ev.target.files[0])parseBackup(ev.target.files[0])});
+$("#restoreApply").addEventListener("click",mergeBackup);
+function renderSampleSnapshot(s){const live=getSample(s.id);if(!live)return;const old=JSON.parse(JSON.stringify(live));const i=db.samples.findIndex(x=>x.id===s.id);db.samples[i]=s;renderSample(s.id);db.samples[i]=old;}
+load();$("#roleSelect").value=db.settings.role;$("#roleLabel").textContent=`Local interface role: ${role()}`;render();
+})();
+</script>
+</body>
+</html>
