@@ -10,7 +10,7 @@ Download the HTML file and open it in a current browser. Local reports remain in
 
 Drive backup uses Google Identity Services and the Google Drive API; it does not rely on a desktop Drive-sync folder.
 
-1. Merge this change to `main`; the included GitHub Actions workflow publishes the app at `https://mdalam073.github.io/Lab/`. A `file://` URL or GitHub's raw file view cannot complete Google OAuth.
+1. Merge this change to `main`. In the repository, open **Settings → Pages** and set the source to **GitHub Actions** if it is not already enabled. The included workflow then publishes the app at `https://mdalam073.github.io/Lab/`. A `file://` URL or GitHub's raw file view cannot complete Google OAuth.
 2. In Google Cloud Console, create/select a project, enable the Google Drive API, and create an OAuth client ID of type **Web application**.
 3. Add `https://mdalam073.github.io` to **Authorized JavaScript origins**. Configure the OAuth consent screen and add your Google account as a test user if the app remains in testing.
 4. In **Data & backup**, enter the OAuth client ID ending in `.apps.googleusercontent.com`, save it, and connect Google Drive.
