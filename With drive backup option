@@ -527,3 +527,82 @@ if(put('lms:prod',L)){if(!bad)F('paste').value='';F('day').value='';F('msg').tex
 function known(){const K=[],R=Object.entries(reps());
 for(const x of get('lms:receive',[])){const h=R.find(([no,r])=>r.recv===x.id||(x.no&&r.item===x.cat&&c(no)===c(x.no)));K.push({o:[c(x.order),c(x.model)],a:c(x.art),col:c(x.color),d:x.date||'',done:!!x.done||!!(h&&resultOf(h[1])!=='Incomplete')})}
 for(const[,r]of R)K.push({o:[c(r.info['Order No'])],a:c(r.info['Article
+for(const[,r]of R)K.push({o:[c(r.info['Order No'])],a:c(r.info['Article No']),col:c(r.info['Color Name']),d:date(r.info['Log In Date']),done:resultOf(r)!=='Incomplete'});
+const like=(a,b)=>a&&b&&(a.startsWith(b)||b.startsWith(a));
+return x=>{const m=K.filter(k=>k.o.includes(c(x.order))&&like(k.a,c(x.art))&&like(k.col,c(x.color)));return m.length?{first:m.map(k=>k.d).sort()[0],done:m.some(k=>k.done)}:null}}
+const full0=x=>!!key(x.order,x.art,x.color);
+// A product marked Collected or Test report done gets one entry in Sample Receive.
+function send(k,st){const L=rows().filter(x=>key(x.order,x.art,x.color)===k);if(!L.length)return'';const x=L[0],R=get('lms:receive',[]),like=(a,b)=>a&&b&&(a.startsWith(b)||b.startsWith(a));
+let z=R.find(y=>y.pk===k)||R.find(y=>[c(y.order),c(y.model)].includes(c(x.order))&&like(c(y.art),c(x.art))&&like(c(y.color),c(x.color)));let added=false;
+if(!z){const j=f=>[...new Set(L.flatMap(y=>(y[f]||'').split(', ')).filter(Boolean))].sort().join(', ');z={id:'R'+k,pk:k,cat:F('cat').value,date:today(),model:x.order,art:x.art,color:x.color,size:j('size'),buyer:j('cust'),auto:true};R.push(z);added=true}
+if(st==='Test report done'&&!z.done)z.done=today();else if(!added)return'';
+return put('lms:receive',R)?(added?'Added to Sample Receive. Open that tab and press Edit to fill the remaining details.':'Marked done in Sample Receive.'):''}
+function unsend(k){const R=get('lms:receive',[]),z=R.find(y=>y.pk===k&&y.auto);if(!z||Object.values(reps()).some(r=>r.recv===z.id))return;if(confirm('Also remove its entry from Sample Receive? Details added there will be lost.'))put('lms:receive',R.filter(y=>y!==z))}
+function products(){const day=F('day').value,q=F('q').value.trim().toLowerCase(),K=known(),M=marks(),all=rows(),first={},g={};
+for(const x of all){const k=key(x.order,x.art,x.color)||x.id;if(!first[k]||x.date<first[k])first[k]=x.date}
+for(const x of all){if(!q&&day&&x.date!==day)continue;const k=key(x.order,x.art,x.color)||x.id;(g[k]||(g[k]=[])).push(x)}
+return Object.entries(g).map(([k,L])=>{const x=L[0],d=!q&&day?day:L.map(y=>y.date).sort().pop(),o=full0(x)?K(x):null,full=!!key(x.order,x.art,x.color);
+const other=uniq(all.filter(y=>c(y.art)===c(x.art)&&c(y.color)===c(x.color)&&c(y.order)!==c(x.order)).map(y=>y.order));
+const why=[first[k]<d?'first seen '+DMY(first[k]):o&&o.first<d?'sample record exists':'',other?'Same article and color in '+other:''].filter(Boolean).join('. ');
+const repeat=first[k]<d||(o&&o.first<d);
+return{k,x,L,d,full,kind:!full?'Missing details':repeat?'Repeat':'New',why,st:M[k]||(o?(o.done?'Test report done':'Collected'):'Not collected'),manual:!!M[k]}})
+.filter(p=>(!F('kind').value||p.kind===F('kind').value)&&(!F('st').value||p.st===F('st').value)&&(!q||q.split(/\s+/).every(w=>JSON.stringify(p.L).toLowerCase().includes(w)))).sort((a,b)=>b.d.localeCompare(a.d))}
+const sizes=L=>uniq(L.flatMap(y=>(y.size||'').split(', ')).sort());
+const uniq=a=>[...new Set(a.filter(Boolean))].join(', ');
+function list(){const P=products(),n=f=>P.filter(f).length;
+F('sum').textContent=`${P.length} products | New: ${n(p=>p.kind==='New')} | Repeat: ${n(p=>p.kind==='Repeat')} | New and not collected: ${n(p=>p.kind==='New'&&p.st==='Not collected')}`;
+F('list').innerHTML=P.length?`<table><tr><th>Date<th>Order No<th>Article No<th>Color<th>Customer<th>Sizes<th>Cartons<th>New / Repeat<th>Status${P.slice(0,500).map(p=>`<tr><td>${e(DMY(p.d))}<td>${e(p.x.order)}<td>${e(p.x.art)}<td>${e(p.x.color)}<td>${e(uniq(p.L.map(y=>y.cust)))}<td>${e(sizes(p.L))}<td><details><summary>${p.L.reduce((t,y)=>t+(y.n||1),0)}</summary>${p.L.map(y=>'<div>'+e([DMY(y.date),y.size,y.n&&y.n+' cartons',y.qty&&y.qty+' pcs',y.phase,y.more].filter(Boolean).join(' | '))+'</div>').join('')}</details><td><b>${p.kind}</b><div>${e(p.why)}</div><td>${p.full?`<select data-k="${e(p.k)}">${[['',p.manual?'Use records':p.st+' (auto)'],['Not collected'],['Collected'],['Test report done']].map(([v,t])=>`<option value="${v}" ${p.manual&&p.st===v?'selected':''}>${t||v}</option>`).join('')}</select>`:'Not matched'}`).join('')}</table>`+(P.length>500?'<p>Showing 500. Choose a day or search.</p>':''):'<p>No production rows for this view.</p>'}
+el.addEventListener('click',ev=>{const a=ev.target.dataset.p2;if(a==='add')add(F('paste').value.split(/\r?\n/).map(l=>l.split('\t').map(v=>v.trim())));if(a==='all'){F('day').value='';list()}
+if(a==='del'){const d=F('day').value;if(!d)return alert('Choose a day first.');if(confirm('Remove all production rows of '+DMY(d)+'?')&&put('lms:prod',rows().filter(x=>x.date!==d)))list()}
+if(a==='csv'){const cell=v=>{let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};save('\ufeff'+[['Date','Order No','Article No','Color','Customer','Sizes','Cartons','New / Repeat','Status','Note'],...products().map(p=>[DMY(p.d),p.x.order,p.x.art,p.x.color,uniq(p.L.map(y=>y.cust)),sizes(p.L),p.L.reduce((t,y)=>t+(y.n||1),0),p.kind,p.st,p.why])].map(r=>r.map(cell).join(',')).join('\r\n'),'Production tracking '+(F('day').value||'all days')+'.csv','text/csv')}});
+el.addEventListener('change',async ev=>{if(ev.target.id==='p_file'){const file=ev.target.files[0];if(!file)return;F('msg').textContent='Reading…';try{add(await sheet(file))}catch(x){F('msg').textContent='';alert('Could not read this file. Save it as .xlsx, or copy and paste the rows.')}ev.target.value='';return}const k=ev.target.dataset.k;if(k){const M=marks();const v=ev.target.value;if(v)M[k]=v;else delete M[k];if(put('lms:prodmark',M)){if(v==='Collected'||v==='Test report done')F('msg2').textContent=send(k,v);else if(v==='Not collected')unsend(k)}}list()});
+F('q').addEventListener('input',list);
+for(const[k,v]of Object.entries(marks()))if(v!=='Not collected')send(k,v);
+const tab=()=>{const gap=nav.querySelector('span');if(!nav.querySelector('[data-a="prod"]')){const b=document.createElement('button');b.dataset.a='prod';b.textContent='Production Tracking';b.style.fontWeight='700';nav.insertBefore(b,gap)}};
+new MutationObserver(tab).observe(nav,{childList:true});tab();
+nav.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const on=b.dataset.a==='prod';document.body.classList.toggle('pd',on);b.classList.toggle('on',on||b.classList.contains('on'));if(!on)nav.querySelector('[data-a="prod"]')?.classList.remove('on');else list()},true);
+nav.addEventListener('change',()=>document.body.classList.remove('pd'),true)})();
+</script>
+<script>
+// Delete a wrong saved report so its Report No can be used again. The last 10 deleted can be undone.
+(()=>{const nav=document.getElementById('nav'),n=v=>String(v||'').trim().toLowerCase();
+const write=v=>localStorage.setItem('reports',JSON.stringify(v)),what=(k,r)=>[k,r.item,r.info['Order No']||r.info['Lot No'],r.info['Color Name'],r.info['Article No']].filter(Boolean).join(' | ');
+function del(){const no=n(S.info['Report No']),R=reps(),k=Object.keys(R).find(k=>n(k)===no);
+if(!k)return alert('No saved report has the Report No on screen. Type the number, or use Open saved first.');
+if(!confirm('Delete this SAVED report?\n'+what(k,R[k])+(LOCK(R[k])?'\nWARNING: this report is already approved or issued.':'')))return;
+if(!put('lms:trash',[[k,R[k]],...get('lms:trash',[])].slice(0,10)))return;delete R[k];write(R);if(n(S.opened)===no)delete S.opened;render();alert('Deleted. Report No '+k+' is free. Press Save to save the report on screen with this number.')}
+function undo(){const T=get('lms:trash',[]);if(!T.length)return alert('There is no deleted report to bring back.');const[k,r]=T[0],R=reps();
+if(Object.keys(R).some(x=>n(x)===n(k)))return alert('Report No '+k+' is in use again, so the deleted one cannot be brought back.');
+if(confirm('Bring back this report?\n'+what(k,r))){R[k]=r;write(R);put('lms:trash',T.slice(1));render()}}
+const add=()=>{if(nav.querySelector('[data-a="rdel"]'))return;for(const[a,t,fn]of[['rdel','Delete report',del],['rundo','Undo delete',undo]]){const b=document.createElement('button');b.dataset.a=a;b.textContent=t;b.onclick=ev=>{ev.stopPropagation();fn()};nav.append(b)}};
+new MutationObserver(add).observe(nav,{childList:true});add()})();
+</script>
+<script>
+// Daily backup into a folder that Google Drive for desktop syncs. Same content as the Backup button.
+(()=>{const nav=document.getElementById('nav'),line=document.createElement('div');line.id='gd';line.style.cssText='max-width:200mm;margin:6px auto;font-weight:700';document.getElementById('find').before(line);
+const day=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('mde-drive',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=async(v)=>{const d=await db();return new Promise((ok,no)=>{const s=d.transaction('h',v?'readwrite':'readonly').objectStore('h'),r=v?s.put(v,'dir'):s.get('dir');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})};
+let dir,busy=false,asked=false;
+const data=()=>{const d={};for(const k in localStorage)if(k==='reports'||/^(def|doc|sheet|buy|mail|lms):/.test(k))d[k]=get(k);return JSON.stringify(d)};
+function show(msg){const t=get('drive:last',0);line.textContent=msg||(t?'Google Drive backup: last saved '+new Date(t).toLocaleString():dir?'Google Drive backup: not saved yet':'Google Drive backup is not set up. Press "Drive backup".');line.style.color=!msg&&t&&day(t)===day(Date.now())?'#1a7f37':'#c60'}
+async function write(force){if(!dir||busy)return;busy=true;
+try{if(await dir.queryPermission({mode:'readwrite'})!=='granted')return show('Google Drive backup is waiting: click "Drive backup" and allow access.');
+const text=data(),mark=text.length+':'+[...text].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,0),today=day(Date.now());
+if(!Object.keys(get('reports',{})).length)return show();
+if(!force&&mark===get('drive:mark','')&&day(get('drive:last',0))===today)return show();
+const f=await dir.getFileHandle('MDE-lab-backup '+today+'.json',{create:true}),w=await f.createWritable();await w.write(text);await w.close();
+put('drive:last',Date.now());put('drive:mark',mark);put('lastBackup',Date.now());remind();show()}
+catch(e){show('Google Drive backup FAILED ('+e.message+'). Check that Google Drive is running, then press "Drive backup".')}finally{busy=false}}
+async function setup(){if(!window.showDirectoryPicker)return alert('This browser cannot save to a folder automatically. Use Chrome or Edge on the computer.');
+try{if(dir&&confirm('OK = back up now to the chosen folder "'+dir.name+'".\nCancel = choose a different folder.')){await dir.requestPermission({mode:'readwrite'})}else{dir=await window.showDirectoryPicker({mode:'readwrite',id:'mde-backup'});await idb(dir)}await write(true)}
+catch(e){if(e.name!=='AbortError')show('Google Drive backup FAILED ('+e.message+').')}}
+const add=()=>{if(nav.querySelector('[data-a="gdrive"]'))return;const b=document.createElement('button');b.dataset.a='gdrive';b.textContent='Drive backup';b.onclick=ev=>{ev.stopPropagation();setup()};nav.append(b)};
+new MutationObserver(add).observe(nav,{childList:true});add();
+// Chrome may ask for folder access again after a restart; it can only ask after a click
+document.addEventListener('click',async ev=>{if(asked||!dir||ev.target.dataset?.a)return;asked=true;try{if(await dir.queryPermission({mode:'readwrite'})!=='granted')await dir.requestPermission({mode:'readwrite'});write()}catch(e){}},true);
+setInterval(write,3e5);document.addEventListener('visibilitychange',()=>write());
+idb().then(h=>{dir=h;show();write()}).catch(()=>show());window.driveBackupNow=write})();
+</script>
+
+</html>
