@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDE Laboratory Management System</title>
+<style>
+:root {
+  --bg:#f3f5f9;--panel:#fff;--ink:#172033;--muted:#718096;
+  --line:#e4e8ef;--brand:#183b66;--accent:#2674c8;
+  --green:#16845b;--red:#c43e4d;--orange:#c47b18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#142b49;color:white;padding:22px 14px;flex-shrink:0}
+.logo{font-size:19px;font-weight:800;padding:4px 10px 22px}
+.logo small{display:block;font-size:10px;color:#9fb3cd;margin-top:5px;letter-spacing:1px}
+.nav-label{font-size:10px;color:#8ea4c0;padding:15px 12px 7px;letter-spacing:1px}
+.nav button{display:block;width:100%;border:0;background:transparent;color:#d7e1ee;
+text-align:left;padding:11px 12px;border-radius:7px;margin:2px 0}
+.nav button:hover,.nav button.active{background:#28486e;color:white}
+.main{flex:1;min-width:0}
+.topbar{background:white;border-bottom:1px solid var(--line);padding:14px 25px;
+display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar strong{font-size:15px}
+.topright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.content{padding:25px;max-width:1500px;margin:auto}
+h1{font-size:24px;margin:0 0 6px}
+.subtitle{color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:17px}
+.metric{font-size:28px;font-weight:750;margin:10px 0 3px}
+.metric-label{color:var(--muted);font-size:12px}
+.card-title{font-weight:700;margin-bottom:14px}
+.section{margin-top:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.btn{border:0;border-radius:7px;padding:9px 13px;background:var(--brand);color:white;font-weight:600}
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{background:#eaf0f7;color:var(--brand)}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.orange{background:var(--orange)}
+.btn.small{padding:6px 9px;font-size:12px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #d8dee8;
+border-radius:7px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:75px;resize:vertical}
+label{display:block;font-size:12px;font-weight:650;color:#4b5565;margin-bottom:6px}
+.field{margin-bottom:13px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f8fafc;color:#5b6677;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+td{font-size:12px}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.pass{background:#e0f5e9;color:#14784d}
+.fail{background:#ffe5e7;color:#b52f40}
+.pending{background:#fff1d9;color:#98600c}
+.neutral{background:#eaf0f7;color:#405b7b}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.toolbar input{max-width:260px}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:35px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.notice{background:#fff8e9;border:1px solid #f0dfb9;color:#77551b;
+padding:12px;border-radius:8px;margin-bottom:15px;font-size:12px}
+.footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
+.actions{display:flex;gap:5px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.sidebar{width:205px}}
+@media(max-width:650px){
+ .layout{display:block}.sidebar{width:100%;padding:10px}
+ .logo{padding:5px 8px 10px}.nav{display:flex;overflow:auto;gap:4px}
+ .nav-label{display:none}.nav button{white-space:nowrap;width:auto;font-size:12px}
+ .topbar{padding:12px}.content{padding:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formgrid,.two-col{grid-template-columns:1fr}
+ h1{font-size:21px}
+}
+@media print{
+ .sidebar,.topbar,.no-print{display:none!important}
+ .content{padding:0}
+ body{background:white}
+ .card,.table-wrap{border:1px solid #aaa}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">MDE LABORATORY<small>MANAGEMENT SYSTEM · V1.0</small></div>
+  <div class="nav">
+    <div class="nav-label">WORKSPACE</div>
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="samples">◫ Sample Management</button>
+    <button data-page="tests">✓ Test Management</button>
+    <button data-page="reports">▤ Report Management</button>
+    <div class="nav-label">MASTER DATA</div>
+    <button data-page="buyers">◎ Buyer Requirements</button>
+    <button data-page="equipment">⚙ Equipment</button>
+    <button data-page="sops">▣ SOP & Methods</button>
+    <div class="nav-label">SYSTEM</div>
+    <button data-page="audit">◷ Audit History</button>
+    <button data-page="backup">⇅ Backup & Restore</button>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <strong id="pageTitle">Laboratory Dashboard</strong>
+  <div class="topright">
+    <select id="role" style="width:auto">
+      <option>Technician</option><option>Checker</option>
+      <option>Laboratory Manager</option><option>Viewer</option>
+    </select>
+    <span id="today" style="color:#718096;font-size:12px"></span>
+  </div>
+</header>
+<div class="content">
+
+<!-- DASHBOARD -->
+<section id="page-dashboard">
+<h1>Laboratory Dashboard</h1>
+<div class="subtitle">Overview of laboratory activities and test performance.</div>
+<div class="grid" id="metrics"></div>
+<div class="section two-col">
+ <div class="card">
+  <div class="card-title">Recent Samples</div>
+  <div id="recentSamples"></div>
+ </div>
+ <div class="card">
+  <div class="card-title">Test Status Summary</div>
+  <div id="statusSummary"></div>
+ </div>
+</div>
+<div class="section card">
+ <div class="card-title">Laboratory Sections</div>
+ <div class="grid">
+  <div>Fabric Laboratory</div><div>PU Foam / Foam Cup</div>
+  <div>Hook & Eye</div><div>Ring & Slider</div>
+  <div>Bow / Ribbon</div><div>Metal Hook & Eye</div>
+ </div>
+</div>
+</section>
+
+<!-- SAMPLES -->
+<section id="page-samples" class="hidden">
+<h1>Sample Management</h1>
+<div class="subtitle">Register and track incoming laboratory samples.</div>
+<div class="card">
+ <div class="card-title">Register New Sample</div>
+ <form id="sampleForm">
+ <div class="formgrid">
+  <div class="field"><label>Buyer *</label><input name="buyer" required></div>
+  <div class="field"><label>Product Category *</label>
+   <select name="category" required>
+    <option value="">Select category</option>
+    <option>Fabric</option><option>PU Foam</option><option>Foam Cup</option>
+    <option>Hook & Eye</option><option>Ring & Slider</option>
+    <option>Bow / Ribbon</option><option>Metal Hook & Eye</option>
+   </select>
+  </div>
+  <div class="field"><label>Article / Style</label><input name="article"></div>
+  <div class="field"><label>Invoice Number</label><input name="invoice"></div>
+  <div class="field"><label>Supplier</label><input name="supplier"></div>
+  <div class="field"><label>Material</label><input name="material"></div>
+  <div class="field"><label>Color</label><input name="color"></div>
+  <div class="field"><label>Lot / Batch</label><input name="lot"></div>
+  <div class="field"><label>Sample Quantity</label><input name="quantity" type="number" min="1"></div>
+  <div class="field"><label>Received Date *</label><input name="date" type="date" required></div>
+  <div class="field"><label>Assigned Technician</label><input name="technician"></div>
+  <div class="field"><label>Target Completion</label><input name="due" type="date"></div>
+ </div>
+ <div class="field"><label>Remarks</label><textarea name="remarks"></textarea></div>
+ <div class="form-actions"><button class="btn" type="submit">Register Sample</button><button class="btn secondary" type="reset">Clear</button></div>
+ </form>
+</div>
+<div class="section">
+ <div class="section-head"><h3>Registered Samples</h3></div>
+ <div class="toolbar"><input id="sampleSearch" placeholder="Search samples...">
+ <select id="sampleFilter" style="max-width:190px"><option value="">All categories</option>
+ <option>Fabric</option><option>PU Foam</option><option>Foam Cup</option>
+ <option>Hook & Eye</option><option>Ring & Slider</option><option>Bow / Ribbon</option><option>Metal Hook & Eye</option></select></div>
+ <div class="table-wrap"><table><thead><tr>
+ <th>Sample ID</th><th>Buyer</th><th>Category</th><th>Article</th>
+ <th>Invoice</th><th>Lot</th><th>Received</th><th>Action</th>
+ </tr></thead><tbody id="sampleRows"></tbody></table></div>
+</div>
+</section>
+
+<!-- TESTS -->
+<section id="page-tests" class="hidden">
+<h1>Test Management</h1>
+<div class="subtitle">Record, evaluate and submit laboratory test results.</div>
+<div class="card">
+ <div class="card-title">Enter Test Result</div>
+ <form id="testForm">
+ <div class="formgrid">
+  <div class="field"><label>Sample *</label><select name="sample" id="testSample" required></select></div>
+  <div class="field"><label>Test Name *</label><input name="name" required placeholder="e.g. Colorfastness to Washing"></div>
+  <div class="field"><label>Test Method</label><input name="method" placeholder="e.g. ISO 105-C06"></div>
+  <div class="field"><label>Measured Result *</label><input name="result" required placeholder="e.g. 4 or 5.8"></div>
+  <div class="field"><label>Acceptance Requirement</label><input name="requirement" placeholder="e.g. ≥ 4"></div>
+  <div class="field"><label>Tested By</label><input name="technician"></div>
+  <div class="field"><label>Equipment ID</label><input name="equipment"></div>
+  <div class="field"><label>Test Date</label><input name="date" type="date"></div>
+  <div class="field"><label>Result Status</label>
+   <select name="status"><option>Pending</option><option>Pass</option><option>Fail</option><option>Retest Required</option></select>
+  </div>
+ </div>
+ <div class="field"><label>Observations / Remarks</label><textarea name="remarks"></textarea></div>
+ <div class="form-actions"><button class="btn" type="submit">Save Test</button><button class="btn secondary" type="reset">Clear</button></div>
+ </form>
+</div>
+<div class="section">
+ <div class="section-head"><h3>Test Records</h3></div>
+ <div class="toolbar"><input id="testSearch" placeholder="Search tests..."></div>
+ <div class="table-wrap"><table><thead><tr>
+ <th>Test ID</th><th>Sample</th><th>Test</th><th>Method</th>
+ <th>Result</th><th>Requirement</th><th>Status</th><th>Action</th>
+ </tr></thead><tbody id="testRows"></tbody></table></div>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section id="page-reports" class="hidden">
+<h1>Report Management</h1>
+<div class="subtitle">Review test records and prepare printable laboratory reports.</div>
+<div class="notice">Standalone version: approval and role selection are workflow demonstrations, not secure server-enforced permissions.</div>
+<div class="toolbar"><input id="reportSearch" placeholder="Search report or sample...">
+<button class="btn secondary" onclick="exportCSV('tests')">Export Tests CSV</button></div>
+<div class="table-wrap"><table><thead><tr>
+<th>Report ID</th><th>Sample</th><th>Test</th><th>Result</th>
+<th>Status</th><th>Workflow</th><th>Action</th>
+</tr></thead><tbody id="reportRows"></tbody></table></div>
+</section>
+
+<!-- BUYERS -->
+<section id="page-buyers" class="hidden">
+<h1>Buyer Requirements</h1>
+<div class="subtitle">Maintain buyer-specific acceptance criteria. Verify every limit against the official buyer manual.</div>
+<div class="card">
+ <div class="card-title">Add Requirement</div>
+ <form id="buyerForm"><div class="formgrid">
+  <div class="field"><label>Buyer *</label><input name="buyer" required></div>
+  <div class="field"><label>Product Category</label><input name="category"></div>
+  <div class="field"><label>Test Name *</label><input name="test" required></div>
+  <div class="field"><label>Test Method</label><input name="method"></div>
+  <div class="field"><label>Acceptance Limit *</label><input name="limit" required></div>
+  <div class="field"><label>Effective Date</label><input name="effective" type="date"></div>
+ </div><button class="btn">Save Requirement</button></form>
+</div>
+<div class="section table-wrap"><table><thead><tr><th>Buyer</th><th>Category</th><th>Test</th><th>Method</th><th>Limit</th><th>Effective</th><th>Action</th></tr></thead><tbody id="buyerRows"></tbody></table></div>
+</section>
+
+<!-- EQUIPMENT -->
+<section id="page-equipment" class="hidden">
+<h1>Equipment Management</h1>
+<div class="subtitle">Equipment register and calibration monitoring.</div>
+<div class="card">
+ <div class="card-title">Register Equipment</div>
+ <form id="equipmentForm"><div class="formgrid">
+  <div class="field"><label>Equipment ID *</label><input name="id" required></div>
+  <div class="field"><label>Equipment Name *</label><input name="name" required></div>
+  <div class="field"><label>Model</label><input name="model"></div>
+  <div class="field"><label>Serial Number</label><input name="serial"></div>
+  <div class="field"><label>Laboratory Section</label><input name="section"></div>
+  <div class="field"><label>Last Calibration</label><input name="last" type="date"></div>
+  <div class="field"><label>Next Calibration Due</label><input name="due" type="date"></div>
+  <div class="field"><label>Status</label><select name="status"><option>Operational</option><option>Maintenance</option><option>Out of Service</option></select></div>
+ </div><button class="btn">Save Equipment</button></form>
+</div>
+<div class="section table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Model</th><th>Serial</th><th>Section</th><th>Calibration Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="equipmentRows"></tbody></table></div>
+</section>
+
+<!-- SOPS -->
+<section id="page-sops" class="hidden">
+<h1>SOP & Test Methods</h1>
+<div class="subtitle">Maintain controlled laboratory documents and method references.</div>
+<div class="card">
+ <div class="card-title">Add SOP / Method</div>
+ <form id="sopForm"><div class="formgrid">
+  <div class="field"><label>Document Number *</label><input name="number" required></div>
+  <div class="field"><label>Document Title *</label><input name="title" required></div>
+  <div class="field"><label>Standard Reference</label><input name="standard"></div>
+  <div class="field"><label>Revision</label><input name="revision"></div>
+  <div class="field"><label>Effective Date</label><input name="effective" type="date"></div>
+  <div class="field"><label>Status</label><select name="status"><option>Draft</option><option>Approved</option><option>Obsolete</option></select></div>
+ </div><button class="btn">Save Document</button></form>
+</div>
+<div class="section table-wrap"><table><thead><tr><th>Document No.</th><th>Title</th><th>Standard</th><th>Revision</th><th>Effective</th><th>Status</th><th>Action</th></tr></thead><tbody id="sopRows"></tbody></table></div>
+</section>
+
+<!-- AUDIT -->
+<section id="page-audit" class="hidden">
+<h1>Audit History</h1>
+<div class="subtitle">Application activity history.</div>
+<div class="notice">This standalone audit history is stored in the current browser and can be altered by someone with access to that browser. It is not a tamper-proof compliance audit trail.</div>
+<div class="toolbar"><input id="auditSearch" placeholder="Search activity..."></div>
+<div class="table-wrap"><table><thead><tr><th>Date / Time</th><th>User Role</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+</section>
+
+<!-- BACKUP -->
+<section id="page-backup" class="hidden">
+<h1>Backup & Restore</h1>
+<div class="subtitle">Protect and transfer your locally stored laboratory records.</div>
+<div class="notice">Your records are stored in this browser only. Clearing browser data or using another device will not automatically transfer records. Download backups regularly.</div>
+<div class="grid">
+ <div class="card"><div class="card-title">Export Full Backup</div><p>Download samples, tests, requirements, equipment, SOPs and audit history.</p><button class="btn" onclick="backup()">Download JSON Backup</button></div>
+ <div class="card"><div class="card-title">Restore Backup</div><p>Restore a previous JSON backup. This replaces the current local dataset.</p><input type="file" id="restoreFile" accept=".json,application/json"><button class="btn orange" onclick="restore()">Restore Data</button></div>
+ <div class="card"><div class="card-title">Export Sample Records</div><p>Download sample registration data as CSV.</p><button class="btn secondary" onclick="exportCSV('samples')">Export Samples CSV</button></div>
+ <div class="card"><div class="card-title">Export Test Records</div><p>Download test data as CSV.</p><button class="btn secondary" onclick="exportCSV('tests')">Export Tests CSV</button></div>
+</div>
+</section>
+
+<div class="footer">MDE Laboratory Management System · Standalone Test Version 1.0</div>
+</div>
+</main>
+</div>
+
+<script>
+"use strict";
+
+const KEY="mde_lms_v1";
+const emptyDB=()=>({samples:[],tests:[],buyers:[],equipment:[],sops:[],audit:[]});
+let db=loadDB();
+
+function loadDB(){
+ try{return {...emptyDB(),...JSON.parse(localStorage.getItem(KEY)||"{}")};}
+ catch(e){return emptyDB();}
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+ render();
+}
+function id(prefix){
+ return prefix+"-"+new Date().getFullYear()+"-"+Date.now().toString().slice(-7);
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function audit(action,record,details){
+ db.audit.unshift({date:new Date().toISOString(),role:role(),action,record,details});
+ if(db.audit.length>2000)db.audit.length=2000;
+}
+function role(){return document.getElementById("role").value;}
+function canEdit(){
+ return role()!=="Viewer";
+}
+function statusBadge(s){
+ let c=s==="Pass"?"pass":s==="Fail"?"fail":s==="Approved"?"pass":
+ s==="Pending"||s==="Draft"?"pending":"neutral";
+ return `<span class="badge ${c}">${esc(s||"Pending")}</span>`;
+}
+function sample(id){return db.samples.find(x=>x.id===id);}
+function formData(form){return Object.fromEntries(new FormData(form).entries());}
+
+function showPage(page){
+ document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+ document.getElementById("page-"+page).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const names={dashboard:"Laboratory Dashboard",samples:"Sample Management",tests:"Test Management",reports:"Report Management",buyers:"Buyer Requirements",equipment:"Equipment Management",sops:"SOP & Test Methods",audit:"Audit History",backup:"Backup & Restore"};
+ document.getElementById("pageTitle").textContent=names[page];
+ render();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+document.getElementById("today").textContent=new Date().toLocaleDateString();
+document.getElementById("role").addEventListener("change",render);
+
+document.getElementById("sampleForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!canEdit())return alert("Viewer access is read-only.");
+ const d=formData(e.target);
+ const rec={...d,id:id("SMP"),status:"Registered",created:new Date().toISOString()};
+ db.samples.unshift(rec);audit("Sample registered",rec.id,rec.buyer+" / "+rec.category);
+ e.target.reset();save();alert("Sample registered: "+rec.id);
+});
+
+document.getElementById("testForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!canEdit())return alert("Viewer access is read-only.");
+ const d=formData(e.target);
+ if(!sample(d.sample))return alert("Select a valid sample.");
+ const rec={...d,id:id("TST"),reportId:id("RPT"),workflow:"Draft",created:new Date().toISOString()};
+ db.tests.unshift(rec);audit("Test result saved",rec.id,rec.name);
+ e.target.reset();save();alert("Test saved: "+rec.id);
+});
+
+document.getElementById("buyerForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!canEdit())return alert("Viewer access is read-only.");
+ const d=formData(e.target);d.id=id("REQ");
+ db.buyers.unshift(d);audit("Buyer requirement added",d.id,d.buyer+" / "+d.test);
+ e.target.reset();save();
+});
+document.getElementById("equipmentForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!canEdit())return alert("Viewer access is read-only.");
+ const d=formData(e.target);
+ if(db.equipment.some(x=>x.id===d.id))return alert("Equipment ID already exists.");
+ db.equipment.unshift(d);audit("Equipment registered",d.id,d.name);
+ e.target.reset();save();
+});
+document.getElementById("sopForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!canEdit())return alert("Viewer access is read-only.");
+ const d=formData(e.target);d.id=id("SOP");
+ db.sops.unshift(d);audit("SOP added",d.number,d.title);
+ e.target.reset();save();
+});
+
+function removeRecord(type,key){
+ if(!canEdit())return alert("Viewer access is read-only.");
+ if(!confirm("Delete this record? This action is recorded in the local activity history."))return;
+ const x=db[type].find(r=>r.id===key);
+ db[type]=db[type].filter(r=>r.id!==key);
+ audit("Record deleted",key,x?.name||x?.title||x?.buyer||"");
+ save();
+}
+function changeWorkflow(key,next){
+ if(role()!=="Checker"&&role()!=="Laboratory Manager")
+ return alert("Only Checker or Laboratory Manager can change report workflow in this demonstration.");
+ const t=db.tests.find(x=>x.id===key);if(!t)return;
+ const allowed={
+ Draft:["Submitted for Checking"],
+ "Submitted for Checking":["Checked","Returned for Correction"],
+ "Returned for Correction":["Submitted for Checking"],
+ Checked:["Approved","Returned for Correction"],
+ Approved:["Report Issued"]
+ };
+ if(!(allowed[t.workflow]||[]).includes(next))return alert("Invalid workflow transition.");
+ if(next==="Approved"&&role()!=="Laboratory Manager")
+ return alert("Only Laboratory Manager can approve reports.");
+ if(next==="Report Issued"&&role()!=="Laboratory Manager")
+ return alert("Only Laboratory Manager can issue reports.");
+ if(next==="Returned for Correction"){
+  const reason=prompt("Enter correction reason:");
+  if(!reason)return;
+  t.remarks=(t.remarks||"")+" | Returned: "+reason;
+ }
+ t.workflow=next;
+ audit("Workflow changed",key,next);
+ save();
+}
+function printReport(key){
+ const t=db.tests.find(x=>x.id===key);if(!t)return;
+ const s=sample(t.sample)||{};
+ const w=window.open("","_blank");
+ if(!w)return alert("Allow pop-ups to print the report.");
+ w.document.write(`<!DOCTYPE html><html><head><title>${esc(t.reportId)}</title>
+ <style>body{font-family:Arial;padding:35px;color:#222}h1{text-align:center}
+ table{width:100%;border-collapse:collapse;margin:20px 0}td,th{border:1px solid #aaa;padding:10px;text-align:left}
+ .sign{display:flex;justify-content:space-between;margin-top:90px}</style></head><body>
+ <h1>MAHEEN DIZAYN ETIKET (BD) UNIT-2 LTD.</h1>
+ <h2 style="text-align:center">LABORATORY TEST REPORT</h2>
+ <p><b>Report No:</b> ${esc(t.reportId)} </p>
+ <p><b>Sample ID:</b> ${esc(s.id)} </p>
+ <p><b>Buyer:</b> ${esc(s.buyer)} </p>
+ <p><b>Category:</b> ${esc(s.category)} </p>
+ <p><b>Article:</b> ${esc(s.article)} </p>
+ <p><b>Invoice:</b> ${esc(s.invoice)} </p>
+ <p><b>Material:</b> ${esc(s.material)} </p>
+ <p><b>Color:</b> ${esc(s.color)} </p>
+ <table><tr><th>Test</th><th>Method</th><th>Result</th><th>Requirement</th><th>Status</th></tr>
+ <tr><td>${esc(t.name)}</td><td>${esc(t.method)}</td><td>${esc(t.result)}</td><td>${esc(t.requirement)}</td><td>${esc(t.status)}</td></tr></table>
+ <p><b>Tested by:</b> ${esc(t.technician)}</p>
+ <p><b>Remarks:</b> ${esc(t.remarks)}</p>
+ <p><b>Workflow:</b> ${esc(t.workflow)}</p>
+ <div class="sign"><span>Tested By: __________________</span><span>Checked By: __________________</span><span>Approved By: __________________</span></div>
+ <script>window.onload=()=>window.print();<\/script></body></html>`);
+ w.document.close();
+}
+
+function render(){
+ renderDashboard();renderSamples();renderTests();renderReports();
+ renderBuyers();renderEquipment();renderSops();renderAudit();
+ const sel=document.getElementById("testSample");
+ if(sel){
+  const current=sel.value;
+  sel.innerHTML='<option value="">Select sample</option>'+
+  db.samples.map(s=>`<option value="${esc(s.id)}">${esc(s.id)} — ${esc(s.buyer)} — ${esc(s.article)}</option>`).join("");
+  if(db.samples.some(s=>s.id===current))sel.value=current;
+ }
+}
+function renderDashboard(){
+ const counts=[
+ ["Samples",db.samples.length],
+ ["Tests",db.tests.length],
+ ["Passed",db.tests.filter(t=>t.status==="Pass").length],
+ ["Failed",db.tests.filter(t=>t.status==="Fail").length],
+ ["Pending",db.tests.filter(t=>t.status==="Pending").length],
+ ["Retest",db.tests.filter(t=>t.status==="Retest Required").length],
+ ["Awaiting Approval",db.tests.filter(t=>t.workflow==="Checked").length],
+ ["Reports Issued",db.tests.filter(t=>t.workflow==="Report Issued").length]
+ ];
+ document.getElementById("metrics").innerHTML=counts.map(([a,b])=>
+ `<div class="card"><div class="metric-label">${a}</div><div class="metric">${b}</div></div>`).join("");
+ document.getElementById("recentSamples").innerHTML=db.samples.slice(0,6).map(s=>
+ `<p><b>${esc(s.id)}</b> · ${esc(s.buyer)} <span style="color:#718096">(${esc(s.category)})</span></p>`).join("")||'<div class="empty">No samples registered yet.</div>';
+ document.getElementById("statusSummary").innerHTML=counts.slice(2).map(([a,b])=>
+ `<p style="display:flex;justify-content:space-between"><span>${a}</span><b>${b}</b></p>`).join("");
+}
+function renderSamples(){
+ const q=(document.getElementById("sampleSearch")?.value||"").toLowerCase();
+ const f=document.getElementById("sampleFilter")?.value||"";
+ const rows=db.samples.filter(s=>(!f||s.category===f)&&JSON.stringify(s).toLowerCase().includes(q));
+ document.getElementById("sampleRows").innerHTML=rows.map(s=>`<tr>
+ <td><b>${esc(s.id)}</b></td><td>${esc(s.buyer)}</td><td>${esc(s.category)}</td>
+ <td>${esc(s.article)}</td><td>${esc(s.invoice)}</td><td>${esc(s.lot)}</td>
+ <td>${esc(s.date)}</td><td><button class="btn small red" onclick="removeRecord('samples','${esc(s.id)}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="8" class="empty">No samples found.</td></tr>';
+}
+function renderTests(){
+ const q=(document.getElementById("testSearch")?.value||"").toLowerCase();
+ const rows=db.tests.filter(t=>JSON.stringify(t).toLowerCase().includes(q));
+ document.getElementById("testRows").innerHTML=rows.map(t=>`<tr>
+ <td>${esc(t.id)}</td><td>${esc(t.sample)}</td><td>${esc(t.name)}</td>
+ <td>${esc(t.method)}</td><td>${esc(t.result)}</td><td>${esc(t.requirement)}</td>
+ <td>${statusBadge(t.status)}</td><td><button class="btn small red" onclick="removeRecord('tests','${esc(t.id)}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="8" class="empty">No tests found.</td></tr>';
+}
+function renderReports(){
+ const q=(document.getElementById("reportSearch")?.value||"").toLowerCase();
+ const rows=db.tests.filter(t=>JSON.stringify(t).toLowerCase().includes(q));
+ document.getElementById("reportRows").innerHTML=rows.map(t=>{
+ const options={
+ Draft:["Submitted for Checking"],
+ "Submitted for Checking":["Checked","Returned for Correction"],
+ "Returned for Correction":["Submitted for Checking"],
+ Checked:["Approved","Returned for Correction"],
+ Approved:["Report Issued"]
+ }[t.workflow]||[];
+ return `<tr><td>${esc(t.reportId)}</td><td>${esc(t.sample)}</td><td>${esc(t.name)}</td>
+ <td>${esc(t.result)}</td><td>${statusBadge(t.status)}</td><td>${statusBadge(t.workflow)}</td>
+ <td><div class="actions"><button class="btn small secondary" onclick="printReport('${esc(t.id)}')">Print</button>
+ ${options.map(o=>`<button class="btn small" onclick="changeWorkflow('${esc(t.id)}','${o}')">${o}</button>`).join("")}</div></td></tr>`;
+ }).join("")||'<tr><td colspan="7" class="empty">No reports available.</td></tr>';
+}
+function renderBuyers(){
+ document.getElementById("buyerRows").innerHTML=db.buyers.map(x=>`<tr>
+ <td>${esc(x.buyer)}</td><td>${esc(x.category)}</td><td>${esc(x.test)}</td>
+ <td>${esc(x.method)}</td><td>${esc(x.limit)}</td><td>${esc(x.effective)}</td>
+ <td><button class="btn small red" onclick="removeRecord('buyers','${esc(x.id)}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No requirements entered.</td></tr>';
+}
+function renderEquipment(){
+ document.getElementById("equipmentRows").innerHTML=db.equipment.map(x=>`<tr>
+ <td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.model)}</td><td>${esc(x.serial)}</td>
+ <td>${esc(x.section)}</td><td>${esc(x.due)}</td><td>${statusBadge(x.status)}</td>
+ <td><button class="btn small red" onclick="removeRecord('equipment','${esc(x.id)}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="8" class="empty">No equipment registered.</td></tr>';
+}
+function renderSops(){
+ document.getElementById("sopRows").innerHTML=db.sops.map(x=>`<tr>
+ <td>${esc(x.number)}</td><td>${esc(x.title)}</td><td>${esc(x.standard)}</td>
+ <td>${esc(x.revision)}</td><td>${esc(x.effective)}</td><td>${statusBadge(x.status)}</td>
+ <td><button class="btn small red" onclick="removeRecord('sops','${esc(x.id)}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">No documents registered.</td></tr>';
+}
+function renderAudit(){
+ const q=(document.getElementById("auditSearch")?.value||"").toLowerCase();
+ document.getElementById("auditRows").innerHTML=db.audit.filter(x=>JSON.stringify(x).toLowerCase().includes(q)).map(x=>
+ `<tr><td>${esc(new Date(x.date).toLocaleString())}</td><td>${esc(x.role)}</td><td>${esc(x.action)}</td><td>${esc(x.record)}</td><td>${esc(x.details)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No activity recorded.</td></tr>';
+}
+
+["sampleSearch","sampleFilter","testSearch","reportSearch","auditSearch"].forEach(k=>
+ document.getElementById(k).addEventListener("input",render));
+
+function exportCSV(type){
+ const rows=db[type]||[];
+ if(!rows.length)return alert("No records to export.");
+ const cols=[...new Set(rows.flatMap(x=>Object.keys(x)))];
+ const csv=[cols.join(","),...rows.map(r=>cols.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\r\n");
+ download(csv,type+"_"+new Date().toISOString().slice(0,10)+".csv","text/csv");
+}
+function download(content,name,type){
+ const a=document.createElement("a");
+ const u=URL.createObjectURL(new Blob([content],{type}));
+ a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function backup(){
+ download(JSON.stringify({version:1,exported:new Date().toISOString(),data:db},null,2),
+ "MDE_LMS_Backup_"+new Date().toISOString().slice(0,10)+".json","application/json");
+}
+function restore(){
+ const f=document.getElementById("restoreFile").files[0];
+ if(!f)return alert("Select a JSON backup first.");
+ if(!confirm("This will replace all current records. Continue?"))return;
+ const r=new FileReader();
+ r.onload=()=>{
+  try{
+   const obj=JSON.parse(r.result);
+   const incoming=obj.data||obj;
+   for(const k of Object.keys(emptyDB()))if(!Array.isArray(incoming[k]))throw Error("Invalid backup section: "+k);
+   db={...emptyDB(),...incoming};
+   audit("Backup restored","SYSTEM",f.name);
+   save();alert("Backup restored successfully.");
+  }catch(e){alert("Restore failed: "+e.message);}
+ };
+ r.readAsText(f);
+}
+render();
+</script>
+</body>
+</html>
